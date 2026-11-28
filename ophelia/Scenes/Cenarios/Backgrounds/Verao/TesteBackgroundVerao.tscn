@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://b11wntrbmlp34"]
+
+[ext_resource type="Script" uid="uid://bq85ql75lhw42" path="res://Scenes/Cenarios/Backgrounds/Verao/TesteBackgroundVerao.gd" id="1_teste"]
+[ext_resource type="PackedScene" uid="uid://b3vehoj71rasj" path="res://Scenes/Cenarios/Backgrounds/Verao/BackgroundVerao.tscn" id="2_bg"]
+
+[node name="TesteBackgroundVerao" type="Node2D" unique_id=305510341]
+script = ExtResource("1_teste")
+
+[node name="BackgroundVerao" parent="." unique_id=1191560039 instance=ExtResource("2_bg")]
+
+[node name="CameraTeste" type="Camera2D" parent="." unique_id=532014569]
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=319602359]
+layer = 50
+
+[node name="Info" type="Label" parent="HUD" unique_id=1721796204]
+offset_left = 16.0
+offset_top = 12.0
+offset_right = 900.0
+offset_bottom = 60.0
+theme_override_colors/font_color = Color(1, 1, 1, 0.9)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.7)
+theme_override_constants/outline_size = 4

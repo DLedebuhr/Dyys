@@ -13,6 +13,12 @@ uniform float brilho_vivo = 0.3;
 uniform float dobra_px = 3.5;
 uniform float movimento_vel = 1.0;
 
+// Extração da centelha (cinemática). Desligada por padrão: extracao < 0.
+// extracao: 0 = brilho na ponta ... 1 = brilho na origem. extracao_forca: intensidade geral.
+uniform float extracao = -1.0;
+uniform float extracao_forca = 0.0;
+uniform float extracao_largura = 0.24;
+
 varying vec2 pos_local;
 
 void vertex() {
@@ -46,5 +52,14 @@ void fragment() {
 	float extra = (brilho_geral + vivo) * visivel;
 
 	COLOR.rgb = base.rgb + cor_brilho.rgb * (brilho * intensidade_brilho + extra);
+
+	// Brilho branco que corre da ponta até a origem; atrás da frente fica um rastro mais fraco
+	if (extracao >= 0.0) {
+		float frente_ext = 1.0 - clamp(extracao, 0.0, 1.0);
+		float pico = 1.0 - smoothstep(0.0, extracao_largura, abs(d - frente_ext));
+		float rastro = smoothstep(frente_ext - 0.02, frente_ext + extracao_largura, d) * 0.45;
+		COLOR.rgb += vec3(1.0) * (pico * 1.6 + rastro) * extracao_forca;
+	}
+
 	COLOR.a = base.a * clamp(visivel + brilho, 0.0, 1.0);
 }

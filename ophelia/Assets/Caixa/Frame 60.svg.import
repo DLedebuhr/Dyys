@@ -1,0 +1,20 @@
+[remap]
+
+importer="svg"
+type="DPITexture"
+uid="uid://32js3oergjfa"
+path="res://.godot/imported/Frame 60.svg-68bde63643e7977a64a7b0cd2e8d2e64.dpitex"
+
+[deps]
+
+source_file="res://Assets/Caixa/Frame 60.svg"
+dest_files=["res://.godot/imported/Frame 60.svg-68bde63643e7977a64a7b0cd2e8d2e64.dpitex"]
+
+[params]
+
+base_scale=1.0
+saturation=1.0
+color_map={}
+fix_alpha_border=false
+premult_alpha=false
+compress=true

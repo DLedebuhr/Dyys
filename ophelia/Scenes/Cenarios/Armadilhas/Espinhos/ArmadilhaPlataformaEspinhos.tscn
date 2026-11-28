@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://bob1jgftanobf"]
+
+[ext_resource type="Script" uid="uid://p0oamymu2e4g" path="res://Scenes/Cenarios/Armadilhas/Espinhos/ArmadilhaPlataformaEspinhos.gd" id="1_8x7o1"]
+[ext_resource type="Texture2D" uid="uid://civo6pwvnyfd0" path="res://Assets/Caixa/Frame 80.svg" id="2_c4i45"]
+[ext_resource type="Texture2D" uid="uid://xgf6dje7hn3y" path="res://Assets/Caixa/Frame 81.svg" id="3_nrs0f"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sensor"]
+size = Vector2(300, 17)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dano"]
+size = Vector2(263, 79)
+
+[node name="ArmadilhaPlataformaEspinhos" type="StaticBody2D" unique_id=1362728495]
+collision_mask = 0
+script = ExtResource("1_8x7o1")
+
+[node name="Artes" type="Node2D" parent="." unique_id=293251188]
+
+[node name="Plataforma" type="Sprite2D" parent="Artes" unique_id=1326994522]
+
+[node name="EspinhosPivot" type="Node2D" parent="Artes" unique_id=1334965370]
+position = Vector2(0, 14)
+
+[node name="EspinhosRecolhidos" type="Sprite2D" parent="Artes/EspinhosPivot" unique_id=1272388070]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_c4i45")
+
+[node name="EspinhosAtivos" type="Sprite2D" parent="Artes/EspinhosPivot" unique_id=2076174232]
+position = Vector2(0, -41)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("3_nrs0f")
+
+[node name="ColisaoPlataforma_01" type="CollisionPolygon2D" parent="." unique_id=1922032523]
+position = Vector2(21, -5)
+polygon = PackedVector2Array(129, 11, 129, 19, 121, 27, -163, 27, -171, 19, -171, 11)
+
+[node name="SensorAtivacao" type="Area2D" parent="." unique_id=1198398079]
+collision_layer = 0
+collision_mask = 3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SensorAtivacao" unique_id=1203758204]
+position = Vector2(0, -5)
+shape = SubResource("RectangleShape2D_sensor")
+
+[node name="AreaDano" type="Area2D" parent="." unique_id=2041184379]
+collision_layer = 0
+monitoring = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AreaDano" unique_id=750852179]
+position = Vector2(2.5, -35.5)
+shape = SubResource("RectangleShape2D_dano")

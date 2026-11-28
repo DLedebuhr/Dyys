@@ -1,3 +1,170 @@
 [gd_scene format=3 uid="uid://cgly85gl0dl12"]
 
+[ext_resource type="PackedScene" uid="uid://cn288il5ik5ex" path="res://Ophelia/OPHELIA.tscn" id="1_fqn27"]
+[ext_resource type="PackedScene" uid="uid://blnfiruyo4s28" path="res://addons/grid_display/grid_display_scene.tscn" id="2_0xeiq"]
+[ext_resource type="Texture2D" uid="uid://dfyjlehtjrd1j" path="res://Assets/Textures/Scenario/Ornamentos/Frame 69.svg" id="3_lllro"]
+[ext_resource type="PackedScene" path="res://Scenes/Interactables/Flowers/Cosmos/Cosmos.tscn" id="4_cawbv"]
+[ext_resource type="PackedScene" uid="uid://bgr2cm7yllk3e" path="res://Scenes/Cameras/CameraJogador.tscn" id="5_dwpam"]
+[ext_resource type="PackedScene" uid="uid://clwbek1ios8o7" path="res://Scenes/Interactables/Flowers/Lavanda/Lavanda.tscn" id="6_yqbbk"]
+
 [node name="Verao" type="Node2D" unique_id=1333931266]
+
+[node name="OPHELIA" parent="." unique_id=511665532 instance=ExtResource("1_fqn27")]
+gravidade_multiplicador_queda = 1.5
+coyote_time_limite = 0.15
+jump_buffer_limite = 0.15
+duracao_irritada = 2.0
+duracao_agradecer = 2.0
+espera_maxima_reacao = 3.0
+mascara_sensor = 64
+imprimir_reacoes = true
+quadros_transicao_base = Array[Texture2D]([])
+quadros_transicao_chapeu = Array[Texture2D]([])
+brilho_batida_ativo = true
+deslocamento_pe_batida = Vector2(0, 0)
+quantidade_brilho_batida = 10
+alcance_brilho_batida = 60.0
+duracao_brilho_batida = 0.5
+tamanho_brilho_batida = 0.7
+espalhamento_brilho_batida = 75.0
+limite_fila_acoes = 12
+catalogo_completo = false
+
+[node name="GridDisplayScene" parent="." unique_id=1123092988 instance=ExtResource("2_0xeiq")]
+position = Vector2(0, -6400)
+grid_size = Vector2(500, 100)
+border_color = Color(1, 1, 1, 0.60784316)
+vline_color = Color(1, 1, 1, 0.59607846)
+hline_color = Color(1, 1, 1, 0.5058824)
+
+[node name="OrnamentoFlores" type="StaticBody2D" parent="." unique_id=1170832299]
+position = Vector2(4662, -2554)
+
+[node name="Ornamento" type="Sprite2D" parent="OrnamentoFlores" unique_id=1744425503]
+z_index = 10
+position = Vector2(266.39954, -220.5)
+texture = ExtResource("3_lllro")
+
+[node name="Inferior" type="CollisionPolygon2D" parent="OrnamentoFlores" unique_id=213617993]
+position = Vector2(-85.600464, 263.5)
+scale = Vector2(0.9978951, 1)
+polygon = PackedVector2Array(705.485, -0.5, 705.485, 15.5, 721.519, 15.5, 737.552, 31.5, 737.552, 47.5, -32.068, 47.5, -32.068, 31.5, -16.034, 15.5, 0, 15.5, 0, -0.5)
+
+[node name="Superior" type="CollisionPolygon2D" parent="OrnamentoFlores" unique_id=607294686]
+position = Vector2(608.39954, -426.5)
+rotation = 3.1415927
+scale = Vector2(0.9978951, 1)
+polygon = PackedVector2Array(705.485, -0.5, 705.485, 15.5, 721.519, 15.5, 737.552, 31.5, 737.552, 47.5, -32.068, 47.5, -32.068, 31.5, -16.034, 15.5, 0, 15.5, 0, -0.5)
+
+[node name="Line" type="Line2D" parent="OrnamentoFlores" unique_id=1364802381]
+position = Vector2(267, -990)
+points = PackedVector2Array(-1, -4821, -1, 132)
+width = 4.0
+
+[node name="Cosmos" parent="OrnamentoFlores" unique_id=651300692 instance=ExtResource("4_cawbv")]
+position = Vector2(266, 263)
+
+[node name="CameraJogador" parent="." unique_id=701648686 instance=ExtResource("5_dwpam")]
+zoom = Vector2(0.7, 0.7)
+drag_vertical_offset = -1.0
+
+[node name="OrnamentoFlores2" type="StaticBody2D" parent="." unique_id=277029667]
+position = Vector2(1761, -5121)
+scale = Vector2(1.3, 1.3)
+
+[node name="Ornamento" type="Sprite2D" parent="OrnamentoFlores2" unique_id=365708742]
+z_index = 10
+position = Vector2(266.39954, -220.5)
+texture = ExtResource("3_lllro")
+
+[node name="Inferior" type="CollisionPolygon2D" parent="OrnamentoFlores2" unique_id=491732000]
+position = Vector2(-85.600464, 263.5)
+scale = Vector2(0.9978951, 1)
+polygon = PackedVector2Array(705.485, -0.5, 705.485, 15.5, 721.519, 15.5, 737.552, 31.5, 737.552, 47.5, -32.068, 47.5, -32.068, 31.5, -16.034, 15.5, 0, 15.5, 0, -0.5)
+
+[node name="Superior" type="CollisionPolygon2D" parent="OrnamentoFlores2" unique_id=859183502]
+position = Vector2(608.39954, -426.5)
+rotation = 3.1415927
+scale = Vector2(0.9978951, 1)
+polygon = PackedVector2Array(705.485, -0.5, 705.485, 15.5, 721.519, 15.5, 737.552, 31.5, 737.552, 47.5, -32.068, 47.5, -32.068, 31.5, -16.034, 15.5, 0, 15.5, 0, -0.5)
+
+[node name="Line" type="Line2D" parent="OrnamentoFlores2" unique_id=172255144]
+position = Vector2(267, -990)
+points = PackedVector2Array(-1, -4821, -1, 132)
+width = 4.0
+
+[node name="Lavanda" parent="OrnamentoFlores2" unique_id=899507789 instance=ExtResource("6_yqbbk")]
+position = Vector2(265, 265)
+scale = Vector2(0.75, 0.75)
+
+[node name="OrnamentoFlores3" type="StaticBody2D" parent="." unique_id=247447239]
+position = Vector2(4540, -10755)
+
+[node name="Ornamento" type="Sprite2D" parent="OrnamentoFlores3" unique_id=1128560374]
+z_index = 10
+position = Vector2(266.39954, -220.5)
+texture = ExtResource("3_lllro")
+
+[node name="Inferior" type="CollisionPolygon2D" parent="OrnamentoFlores3" unique_id=1945437597]
+position = Vector2(-85.600464, 263.5)
+scale = Vector2(0.9978951, 1)
+polygon = PackedVector2Array(705.485, -0.5, 705.485, 15.5, 721.519, 15.5, 737.552, 31.5, 737.552, 47.5, -32.068, 47.5, -32.068, 31.5, -16.034, 15.5, 0, 15.5, 0, -0.5)
+
+[node name="Superior" type="CollisionPolygon2D" parent="OrnamentoFlores3" unique_id=1223332147]
+position = Vector2(608.39954, -426.5)
+rotation = 3.1415927
+scale = Vector2(0.9978951, 1)
+polygon = PackedVector2Array(705.485, -0.5, 705.485, 15.5, 721.519, 15.5, 737.552, 31.5, 737.552, 47.5, -32.068, 47.5, -32.068, 31.5, -16.034, 15.5, 0, 15.5, 0, -0.5)
+
+[node name="Line" type="Line2D" parent="OrnamentoFlores3" unique_id=1820777408]
+position = Vector2(267, -990)
+points = PackedVector2Array(-1, -4821, -1, 132)
+width = 4.0
+
+[node name="OrnamentoFlores4" type="StaticBody2D" parent="." unique_id=1797957790]
+position = Vector2(8958, -4776)
+
+[node name="Ornamento" type="Sprite2D" parent="OrnamentoFlores4" unique_id=1012321019]
+z_index = 10
+position = Vector2(266.39954, -220.5)
+texture = ExtResource("3_lllro")
+
+[node name="Inferior" type="CollisionPolygon2D" parent="OrnamentoFlores4" unique_id=2006379742]
+position = Vector2(-85.600464, 263.5)
+scale = Vector2(0.9978951, 1)
+polygon = PackedVector2Array(705.485, -0.5, 705.485, 15.5, 721.519, 15.5, 737.552, 31.5, 737.552, 47.5, -32.068, 47.5, -32.068, 31.5, -16.034, 15.5, 0, 15.5, 0, -0.5)
+
+[node name="Superior" type="CollisionPolygon2D" parent="OrnamentoFlores4" unique_id=1615721788]
+position = Vector2(608.39954, -426.5)
+rotation = 3.1415927
+scale = Vector2(0.9978951, 1)
+polygon = PackedVector2Array(705.485, -0.5, 705.485, 15.5, 721.519, 15.5, 737.552, 31.5, 737.552, 47.5, -32.068, 47.5, -32.068, 31.5, -16.034, 15.5, 0, 15.5, 0, -0.5)
+
+[node name="Line" type="Line2D" parent="OrnamentoFlores4" unique_id=790052869]
+position = Vector2(267, -990)
+points = PackedVector2Array(-1, -4821, -1, 132)
+width = 4.0
+
+[node name="OrnamentoFlores5" type="StaticBody2D" parent="." unique_id=57439051]
+position = Vector2(10194, -8584)
+
+[node name="Ornamento" type="Sprite2D" parent="OrnamentoFlores5" unique_id=1757387735]
+z_index = 10
+position = Vector2(266.39954, -220.5)
+texture = ExtResource("3_lllro")
+
+[node name="Inferior" type="CollisionPolygon2D" parent="OrnamentoFlores5" unique_id=1770035786]
+position = Vector2(-85.600464, 263.5)
+scale = Vector2(0.9978951, 1)
+polygon = PackedVector2Array(705.485, -0.5, 705.485, 15.5, 721.519, 15.5, 737.552, 31.5, 737.552, 47.5, -32.068, 47.5, -32.068, 31.5, -16.034, 15.5, 0, 15.5, 0, -0.5)
+
+[node name="Superior" type="CollisionPolygon2D" parent="OrnamentoFlores5" unique_id=84597689]
+position = Vector2(608.39954, -426.5)
+rotation = 3.1415927
+scale = Vector2(0.9978951, 1)
+polygon = PackedVector2Array(705.485, -0.5, 705.485, 15.5, 721.519, 15.5, 737.552, 31.5, 737.552, 47.5, -32.068, 47.5, -32.068, 31.5, -16.034, 15.5, 0, 15.5, 0, -0.5)
+
+[node name="Line" type="Line2D" parent="OrnamentoFlores5" unique_id=1951769505]
+position = Vector2(267, -990)
+points = PackedVector2Array(-1, -4821, -1, 132)
+width = 4.0

@@ -1,8 +1,7 @@
 [gd_scene format=3 uid="uid://bk73doqo5ffv8"]
 
-
-
 [node name="Control" type="Control" unique_id=311582631]
+visible = false
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0

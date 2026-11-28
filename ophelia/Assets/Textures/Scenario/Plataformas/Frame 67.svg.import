@@ -1,0 +1,20 @@
+[remap]
+
+importer="svg"
+type="DPITexture"
+uid="uid://ckmgr2re30kea"
+path="res://.godot/imported/Frame 67.svg-7b41ce96f687d07f691644c47fb542dc.dpitex"
+
+[deps]
+
+source_file="res://Assets/Textures/Scenario/Plataformas/Frame 67.svg"
+dest_files=["res://.godot/imported/Frame 67.svg-7b41ce96f687d07f691644c47fb542dc.dpitex"]
+
+[params]
+
+base_scale=1.0
+saturation=1.0
+color_map={}
+fix_alpha_border=false
+premult_alpha=false
+compress=true

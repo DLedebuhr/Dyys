@@ -1,0 +1,200 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scenes/Interactables/PortalInicial/PortalInicial.gd" id="1_2m1tr"]
+[ext_resource type="Script" path="res://Scenes/Interactables/PortalInicial/EfeitoRouboPortal.gd" id="10_fx"]
+[ext_resource type="Texture2D" uid="uid://ydriuclja326" path="res://Assets/Textures/Interativeis/Portal/Fundo.png" id="2_eq7ex"]
+[ext_resource type="Texture2D" uid="uid://dyhukousxinqw" path="res://Assets/Textures/Interativeis/Portal/MacaraPortas.png" id="3_mggvd"]
+[ext_resource type="Texture2D" uid="uid://dpmt64fl5ilg3" path="res://Assets/Textures/Interativeis/Portal/Gambiarra.png" id="4_q6su6"]
+[ext_resource type="Texture2D" uid="uid://bcehesnwrshwj" path="res://Assets/Textures/Interativeis/Portal/FundoPortas.png" id="5_2vy3g"]
+[ext_resource type="Texture2D" uid="uid://6dg1ijq8t45c" path="res://Assets/Textures/Interativeis/Portal/PortaEsquerda.png" id="6_ucupg"]
+[ext_resource type="Texture2D" uid="uid://buwtocn6wry75" path="res://Assets/Textures/Interativeis/Portal/PortaDireita.png" id="7_d68er"]
+[ext_resource type="Texture2D" uid="uid://c20r3djhk7l3h" path="res://Assets/Textures/Interativeis/Portal/BordaDireita.png" id="8_tf30v"]
+[ext_resource type="Texture2D" uid="uid://dsf3jkp14rcg8" path="res://Assets/Textures/Interativeis/Portal/BordaEsquerda.png" id="9_tiuq2"]
+
+[sub_resource type="Gradient" id="Gradient_bdmtu"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_ludo5"]
+gradient = SubResource("Gradient_bdmtu")
+width = 380
+height = 950
+fill = 1
+fill_from = Vector2(0.5, 1)
+
+[sub_resource type="Gradient" id="grad_luz"]
+offsets = PackedFloat32Array(0.007211566, 1)
+colors = PackedColorArray(0.083911635, 0.08391168, 0.08391165, 1, 1, 0.97, 0.88, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_2m1tr"]
+gradient = SubResource("grad_luz")
+width = 370
+height = 935
+fill_from = Vector2(0.5, 1)
+fill_to = Vector2(0.5131676, 0)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_f2yoi"]
+size = Vector2(881.2756, 476.3877)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ativar"]
+size = Vector2(165.0, 240.0)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8mx57"]
+size = Vector2(136.46484, 234.99998)
+
+[node name="PortalInicial" type="Node2D" unique_id=1448505995]
+script = ExtResource("1_2m1tr")
+deslize_px = 130.0
+fechar_ao_sair = false
+andar_sozinho = false
+travar_jogador = true
+duracao = 1.75
+cena_destino = "res://Scenes/Levels/Tutorial/Tutorial.tscn"
+escala_aberta = 0.3
+cor_clarao = Color(0.97, 0.98, 1, 1)
+
+[node name="Fundo" type="Node2D" parent="." unique_id=1959902859]
+
+[node name="Fundo" type="TextureRect" parent="Fundo" unique_id=562153526]
+offset_left = -332.0
+offset_top = -1200.0
+offset_right = 319.0
+texture = ExtResource("2_eq7ex")
+
+[node name="ColorRect" type="ColorRect" parent="Fundo" unique_id=573687841]
+offset_left = -454.0
+offset_top = -25.0
+offset_right = 452.0
+color = Color(0.8117647, 0.8117647, 0.8117647, 1)
+
+[node name="Interior" type="Node2D" parent="." unique_id=500977733]
+
+[node name="TextureRect" type="TextureRect" parent="Interior" unique_id=1124074362]
+offset_left = -190.0
+offset_top = -1060.0
+offset_right = 190.0
+texture = ExtResource("3_mggvd")
+
+[node name="Luza" type="Sprite2D" parent="Interior" unique_id=1876260301]
+visible = false
+modulate = Color(1, 1, 1, 0)
+position = Vector2(0, -475)
+texture = SubResource("GradientTexture2D_ludo5")
+
+[node name="Luzv" type="Sprite2D" parent="Interior" unique_id=1685238263]
+visible = false
+modulate = Color(1, 1, 1, 0)
+position = Vector2(0, -475)
+texture = SubResource("GradientTexture2D_ludo5")
+
+[node name="Luz" type="Sprite2D" parent="Interior" unique_id=1305387036]
+modulate = Color(1, 1, 1, 0)
+position = Vector2(0, -466.25)
+scale = Vector2(1, 0.9973262)
+texture = SubResource("GradientTexture2D_2m1tr")
+
+[node name="Gambiarra" type="Node2D" parent="." unique_id=1243219226]
+
+[node name="Fundo2" type="TextureRect" parent="Gambiarra" unique_id=257629508]
+offset_left = 349.0
+offset_top = -931.8211
+offset_right = 1005.3544
+offset_bottom = 269.23773
+scale = Vector2(-0.30668297, 0.7754588)
+texture = ExtResource("4_q6su6")
+
+[node name="Fundo" type="TextureRect" parent="Gambiarra" unique_id=514559755]
+offset_left = -132.0
+offset_top = -931.00006
+offset_right = 519.0
+offset_bottom = 268.99994
+scale = Vector2(-0.30668297, 0.7754588)
+texture = ExtResource("4_q6su6")
+
+[node name="MascaraPortas" type="TextureRect" parent="." unique_id=1488349035]
+clip_children = 1
+offset_left = -190.0
+offset_top = -1060.0
+offset_right = 190.0
+texture = ExtResource("5_2vy3g")
+
+[node name="PortaEsquerda" type="Node2D" parent="MascaraPortas" unique_id=2136833049]
+position = Vector2(185, 940)
+
+[node name="PortaEsq" type="TextureRect" parent="MascaraPortas/PortaEsquerda" unique_id=1257887418]
+offset_left = -185.0
+offset_top = -940.0
+offset_right = 5.0
+offset_bottom = 10.0
+texture = ExtResource("6_ucupg")
+
+[node name="PortaDireita" type="Node2D" parent="MascaraPortas" unique_id=1372806979]
+position = Vector2(185, 940)
+
+[node name="PortaDir" type="TextureRect" parent="MascaraPortas/PortaDireita" unique_id=1125190313]
+offset_left = 5.0
+offset_top = -940.0
+offset_right = 195.0
+offset_bottom = 120.0
+texture = ExtResource("7_d68er")
+
+[node name="Adorno" type="Node2D" parent="." unique_id=406265211]
+
+[node name="A" type="TextureRect" parent="Adorno" unique_id=1595298085]
+offset_top = -1300.0
+offset_right = 459.0
+texture = ExtResource("8_tf30v")
+
+[node name="B" type="TextureRect" parent="Adorno" unique_id=1343940061]
+offset_left = -459.0
+offset_top = -1300.0
+texture = ExtResource("9_tiuq2")
+
+[node name="PontoEntrada" type="Marker2D" parent="Adorno" unique_id=1390892353]
+position = Vector2(0, -156)
+
+[node name="ZonaAbrir" type="Area2D" parent="." unique_id=888624028]
+position = Vector2(0, -30)
+scale = Vector2(1.3923002, 1)
+collision_layer = 64
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ZonaAbrir" unique_id=1861178112]
+position = Vector2(-0.71823597, -206)
+scale = Vector2(0.99999994, 1)
+shape = SubResource("RectangleShape2D_f2yoi")
+
+[node name="ZonaEntrada" type="Area2D" parent="." unique_id=2015966356]
+position = Vector2(0, -54)
+scale = Vector2(1.3923002, 1)
+collision_layer = 64
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ZonaEntrada" unique_id=1056314502]
+position = Vector2(68.232414, -64.5)
+scale = Vector2(1, 1.0000001)
+shape = SubResource("RectangleShape2D_8mx57")
+
+[node name="ZonaAtivarCinematica" type="Area2D" parent="."]
+position = Vector2(-300, -55)
+collision_layer = 0
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ZonaAtivarCinematica"]
+shape = SubResource("RectangleShape2D_ativar")
+
+[node name="EstrelaCinematica" type="Marker2D" parent="."]
+position = Vector2(0, -510)
+
+[node name="EfeitoRouboPortal" type="Node2D" parent="."]
+z_as_relative = false
+z_index = 25
+script = ExtResource("10_fx")
+cor_luz = Color(1, 1, 1, 1)
+
+[node name="PontosCinematica" type="Node2D" parent="."]
+
+[node name="FimEntrada" type="Marker2D" parent="PontosCinematica"]
+position = Vector2(115, -55)
+
+[node name="AudioCinematica" type="AudioStreamPlayer2D" parent="."]
+position = Vector2(0, -500)

@@ -35,7 +35,7 @@ func _ready() -> void:
 		push_error("CicloVida deve ser filho da OPHELIA e receber Vitalidade.")
 		return
 
-	for caminho in ["Visual/SpritePersonagem", "Visual/Asas", "Visual/Sombra", "Visual/FitaTras", "Visual/FitaFrente", "Visual/EfeitosTras", "Lenco"]:
+	for caminho in ["Visual/SpritePersonagem", "Visual/Asas", "Visual/Sombra", "Visual/FitaTras", "Visual/FitaFrente", "Visual/PontaTras", "Visual/PontaFrente", "Visual/EfeitosTras", "Lenco"]:
 
 		var visual: CanvasItem = _corpo.get_node_or_null(caminho) as CanvasItem
 
@@ -122,6 +122,9 @@ func _limpar_estado() -> void:
 	if _corpo.has_method("limpar_comandos"):
 
 		_corpo.call("limpar_comandos")
+	# Resetar também o estado interno do segundo Espaço.
+	if "movimento" in _corpo and _corpo.movimento != null:
+		_corpo.movimento.reiniciar_estado_planar()
 
 	var lenco: Node = _corpo.get_node_or_null("Lenco")
 

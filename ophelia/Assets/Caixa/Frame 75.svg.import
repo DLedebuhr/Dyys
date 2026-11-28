@@ -1,0 +1,20 @@
+[remap]
+
+importer="svg"
+type="DPITexture"
+uid="uid://c6sodgurccony"
+path="res://.godot/imported/Frame 75.svg-11a2636d964502a26b0ce44c5d15a9b8.dpitex"
+
+[deps]
+
+source_file="res://Assets/Caixa/Frame 75.svg"
+dest_files=["res://.godot/imported/Frame 75.svg-11a2636d964502a26b0ce44c5d15a9b8.dpitex"]
+
+[params]
+
+base_scale=10.0
+saturation=1.0
+color_map={}
+fix_alpha_border=false
+premult_alpha=false
+compress=true

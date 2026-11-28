@@ -1,0 +1,41 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scenes/Levels/Tutorial/Janela/JanelaLuz.gd" id="1_janela"]
+[ext_resource type="Shader" path="res://Scenes/Levels/Tutorial/Janela/JanelaVidro.gdshader" id="2_vidro"]
+[ext_resource type="Shader" path="res://Scenes/Levels/Tutorial/Janela/FeixeLuz.gdshader" id="3_feixe"]
+[ext_resource type="Script" path="res://Scenes/Levels/Tutorial/Janela/JanelaLuzCamada.gd" id="4_camada"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_vidro"]
+shader = ExtResource("2_vidro")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_feixe"]
+shader = ExtResource("3_feixe")
+
+[node name="JanelaLuz" type="Node2D"]
+script = ExtResource("1_janela")
+
+[node name="Vidro" type="ColorRect" parent="."]
+material = SubResource("ShaderMaterial_vidro")
+offset_left = -330.0
+offset_top = -770.0
+offset_right = 270.0
+offset_bottom = 120.0
+mouse_filter = 2
+
+[node name="ArteJanela" type="Sprite2D" parent="."]
+centered = false
+
+[node name="Brilhos" type="Node2D" parent="."]
+script = ExtResource("4_camada")
+modo = 1
+
+[node name="Feixe" type="ColorRect" parent="."]
+material = SubResource("ShaderMaterial_feixe")
+offset_left = -240.0
+offset_top = -140.0
+offset_right = 420.0
+offset_bottom = 144.0
+mouse_filter = 2
+
+[node name="Motas" type="Node2D" parent="."]
+script = ExtResource("4_camada")

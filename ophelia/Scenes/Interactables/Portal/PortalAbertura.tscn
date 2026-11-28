@@ -1,0 +1,84 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://Scenes/Interactables/Portal/Portal.tscn" id="1_portal"]
+[ext_resource type="Script" path="res://Scenes/Interactables/Portal/PortalAbertura.gd" id="2_script"]
+[ext_resource type="Script" path="res://Scenes/Interactables/Portal/EntradaPortalAbertura.gd" id="3_entrada"]
+[ext_resource type="Texture2D" path="res://Assets/Textures/Interativeis/Portal/EstrelaMascara.png" id="4_mascara"]
+[ext_resource type="Texture2D" path="res://Assets/Textures/Interativeis/Portal/EstrelaHalo.png" id="5_halo"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_aditivo"]
+blend_mode = 1
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ativar"]
+size = Vector2(200, 300)
+
+[node name="PortalAbertura" unique_id=0 instance=ExtResource("1_portal")]
+script = ExtResource("2_script")
+cena_destino = "res://Scenes/Levels/Tutorial/Tutorial.tscn"
+duracao = 1.2
+duracao_entrada = 1.4
+origem_clarao_offset = Vector2(0, -250)
+
+[node name="EstrelaNucleo" type="Sprite2D" parent="MascaraPortas/PortaEsquerda" index="1"]
+visible = false
+modulate = Color(1, 1, 1, 0)
+material = SubResource("CanvasItemMaterial_aditivo")
+position = Vector2(5, -392)
+texture = ExtResource("4_mascara")
+centered = false
+offset = Vector2(-100, -100)
+region_enabled = true
+region_rect = Rect2(0, 0, 100, 200)
+
+[node name="EstrelaNucleo" type="Sprite2D" parent="MascaraPortas/PortaDireita" index="1"]
+visible = false
+modulate = Color(1, 1, 1, 0)
+material = SubResource("CanvasItemMaterial_aditivo")
+position = Vector2(5, -392)
+texture = ExtResource("4_mascara")
+centered = false
+offset = Vector2(0, -100)
+region_enabled = true
+region_rect = Rect2(100, 0, 100, 200)
+
+[node name="HaloEsq" type="Sprite2D" parent="." index="8"]
+visible = false
+modulate = Color(1, 1, 1, 0)
+z_index = 1
+material = SubResource("CanvasItemMaterial_aditivo")
+texture = ExtResource("5_halo")
+
+[node name="HaloDir" type="Sprite2D" parent="." index="9"]
+visible = false
+modulate = Color(1, 1, 1, 0)
+z_index = 1
+material = SubResource("CanvasItemMaterial_aditivo")
+texture = ExtResource("5_halo")
+
+[node name="ParticulasEstrela" type="CPUParticles2D" parent="." index="10"]
+z_index = 1
+position = Vector2(0, -512)
+emitting = false
+amount = 26
+lifetime = 1.8
+local_coords = false
+emission_shape = 2
+emission_sphere_radius = 85.0
+direction = Vector2(0, -1)
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 6.0
+initial_velocity_max = 20.0
+scale_amount_min = 0.5
+scale_amount_max = 1.0
+
+[node name="ZonaAtivarCinematica" type="Area2D" parent="." index="11"]
+position = Vector2(-250, -150)
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ZonaAtivarCinematica" index="0"]
+shape = SubResource("RectangleShape2D_ativar")
+
+[node name="EntradaPortalAbertura" type="Node" parent="." index="12"]
+script = ExtResource("3_entrada")

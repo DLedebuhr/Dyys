@@ -71,6 +71,8 @@ var tempo_transicao_pose: float = 0.0       # Tempo restante da Transição
 var reacao_pendente: StringName = &""  # Pedido esperando ela ficar livre
 var tempo_espera_reacao: float = 0.0         # Quanto tempo o pedido ainda espera
 var tempo_ocioso: float = 0.0          # Há quantos segundos ela está sem agir
+# Cinemáticas: true impede que ela se sente por inatividade (ver ReacoesOphelia)
+var bloquear_inatividade: bool = false
 @onready var _sensor: Area2D = %SensorInteracao              # Detecta as áreas do cenário (AreaPrePortal)
 # Contadores dos assistentes de pulo
 var tempo_coyote: float = 0.0

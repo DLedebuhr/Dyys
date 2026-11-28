@@ -36,6 +36,8 @@ extends AnimatedSprite2D
 @export var testar_ciclo: bool = false              # Abre e fecha as asas sozinhas (sem planar) para ajustar o surgir/sumir
 @export var intervalo_ciclo: float = 2.5            # Segundos entre abrir e fechar no teste de ciclo
 @export var debug: bool = true
+# Emitido quando o surgir/sumir das asas termina (true = terminou de aparecer, false = terminou de sumir)
+signal transicao_concluida(visivel: bool)
 const SHADER = preload("res://Ophelia/Efeitos/RevelacaoAsas.gdshader")
 class Brilho:
 
@@ -46,6 +48,9 @@ class Brilho:
 	var tam: float
 	var fase: float
 
+# Estado visual de cinemática: mantém as asas abertas mesmo parada/andando/pulando.
+# Desligado (padrão), as asas obedecem só ao planar, como no jogo normal.
+var forcar_visivel: bool = false
 var _mat: ShaderMaterial
 var _progresso: float = 0.0
 var _tween: Tween
@@ -179,7 +184,7 @@ func _process(delta: float) -> void:
 		return
 	# Começou ou terminou de planar
 
-	var planando: bool = jogador.planando
+	var planando: bool = jogador.planando or forcar_visivel
 
 	if testar_ciclo:
 
@@ -344,6 +349,8 @@ func _ao_terminar(apareceu: bool) -> void:
 		_explosao_brilhos(20)
 		_pulso_brilho()
 
+	transicao_concluida.emit(apareceu)
+
 # Pulso brilho
 # ---------------------
 # Processa pulso brilho.
@@ -362,6 +369,73 @@ func _pulso_brilho() -> void:
 func _definir_brilho_geral(valor: float) -> void:
 
 	_mat.set_shader_parameter("brilho_geral", valor)
+# --- CINEMÁTICA: ESTADO FORÇADO E EXTRAÇÃO DA CENTELHA ---
+# Usados só pela abertura do jogo. Nada aqui muda o comportamento normal das asas.
+
+# Definir forcar visivel
+# ---------------------
+# Liga/desliga o estado visual de cinemática (asas sempre abertas).
+func definir_forcar_visivel(valor: bool) -> void:
+
+	forcar_visivel = valor
+
+# Asas visíveis e estáveis
+# ---------------------
+# true quando as asas terminaram de abrir (e não estão sumindo).
+func esta_aberta() -> bool:
+
+	return _alvo_visivel and not _transicionando and visible
+
+# Definir extração
+# ---------------------
+# Controla o brilho branco que percorre as asas. progresso 0 = ponta, 1 = origem.
+# forca 0 desliga o brilho (valor padrão do jogo normal).
+func definir_extracao(progresso: float, forca: float) -> void:
+
+	if _mat == null:
+
+		return
+
+	_mat.set_shader_parameter("extracao", progresso if forca > 0.0 else -1.0)
+	_mat.set_shader_parameter("extracao_forca", forca)
+
+# Posição global ao longo das asas
+# ---------------------
+# t = 0 na origem das asas (onde elas nascem) e t = 1 na ponta.
+func posicao_global_ao_longo(t: float) -> Vector2:
+
+	return to_global(_origem.lerp(_ponta, clampf(t, 0.0, 1.0)))
+
+# Origem global das asas
+# ---------------------
+# Ponto de onde nascem as asas: é aqui que a centelha se concentra.
+func posicao_global_origem() -> Vector2:
+
+	return to_global(_origem)
+
+# Faíscas brancas ao longo das asas
+# ---------------------
+# Cria faíscas nos pixels visíveis das asas, perto da distância normalizada d (0 origem, 1 ponta).
+func emitir_faiscas_em(d: float, quantidade: int) -> void:
+
+	if _pontos.is_empty() or not visible:
+
+		return
+
+	var alvo: float = clampf(d, 0.0, 1.0) * _alcance
+	var banda: float = maxf(0.16 * _alcance, 4.0)
+
+	for i in quantidade:
+
+		for tentativa in 10:
+
+			var idx: int = randi() % _pontos.size()
+
+			if absf(_distancias[idx] - alvo) <= banda:
+
+				_criar_brilho(_pontos[idx])
+				break
+
 # --- FAÍSCAS E ALCANCE ---
 # Guarda pontos sobre os pixels visíveis da imagem, para as faíscas nascerem em cima das asas.
 # Também calcula o alcance: a distância (mesma conta do shader) até o pixel visível mais distante,

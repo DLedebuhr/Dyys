@@ -1,0 +1,23 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://Scenes/Interactables/PortalInicial/TrajetoriaVooInicial.gd" id="1_voo"]
+
+[node name="TrajetoriaVooInicial" type="Node2D"]
+script = ExtResource("1_voo")
+
+[node name="PontosVoo" type="Node2D" parent="."]
+
+[node name="Inicio" type="Marker2D" parent="PontosVoo"]
+position = Vector2(-2050, -650)
+
+[node name="VoltaUm" type="Marker2D" parent="PontosVoo"]
+position = Vector2(-1310, -670)
+
+[node name="VoltaDois" type="Marker2D" parent="PontosVoo"]
+position = Vector2(-1080, -950)
+
+[node name="Pouso" type="Marker2D" parent="PontosVoo"]
+position = Vector2(-510, -55)
+
+[node name="FimPassos" type="Marker2D" parent="PontosVoo"]
+position = Vector2(-295, -55)

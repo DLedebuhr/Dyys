@@ -1,0 +1,4 @@
+Coloque aqui as artes próprias do Outono (opcional):
+  - folhas (PNG com fundo transparente) -> arraste para "texturas_folhas" na BrisaOutono ou no GerenciadorBrisas;
+  - nuvens (PNG) -> arraste para "nuvens_texturas" no FundoOutono.
+Sem texturas, o fundo usa silhuetas vetoriais provisórias.

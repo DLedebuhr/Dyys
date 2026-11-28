@@ -1,0 +1,35 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scenes/Cenarios/Armadilhas/Outono/Galhos/GalhosEntrelacados.gd" id="1_script"]
+
+[node name="GalhosEntrelacados" type="StaticBody2D"]
+collision_layer = 17
+collision_mask = 0
+script = ExtResource("1_script")
+
+[node name="Artes" type="Node2D" parent="."]
+
+[node name="ArtesIntactas" type="Node2D" parent="Artes"]
+
+[node name="Provisorio" type="Polygon2D" parent="Artes/ArtesIntactas"]
+color = Color(0.43, 0.29, 0.14, 1)
+polygon = PackedVector2Array(-45, -300, 45, -300, 45, 0, -45, 0)
+
+[node name="ArtesDanificadas" type="Node2D" parent="Artes"]
+visible = false
+
+[node name="Provisorio" type="Polygon2D" parent="Artes/ArtesDanificadas"]
+color = Color(0.33, 0.22, 0.12, 1)
+polygon = PackedVector2Array(-45, -300, 45, -300, 45, 0, -45, 0)
+
+[node name="ArtesQuebradas" type="Node2D" parent="Artes"]
+visible = false
+
+[node name="Provisorio" type="Polygon2D" parent="Artes/ArtesQuebradas"]
+color = Color(0.33, 0.22, 0.12, 1)
+polygon = PackedVector2Array(-45, -20, -22, -34, 0, -16, 22, -30, 45, -12, 45, 0, -45, 0)
+
+[node name="ColisaoGalhos" type="CollisionPolygon2D" parent="."]
+polygon = PackedVector2Array(-45, -300, 45, -300, 45, 0, -45, 0)
+
+[node name="Efeitos" type="Node2D" parent="."]

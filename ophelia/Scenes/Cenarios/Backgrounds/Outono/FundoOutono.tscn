@@ -1,0 +1,74 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scenes/Cenarios/Backgrounds/Outono/FundoOutono.gd" id="1_fundo"]
+[ext_resource type="Shader" path="res://Scenes/Cenarios/Backgrounds/Outono/FundoOutono.gdshader" id="2_shader"]
+[ext_resource type="Script" path="res://Scenes/Cenarios/Backgrounds/Outono/NuvensOutono.gd" id="3_nuvens"]
+[ext_resource type="Script" path="res://Scenes/Cenarios/Backgrounds/Outono/Brisas/GerenciadorBrisas.gd" id="4_brisas"]
+[ext_resource type="Shader" path="res://Scenes/Cenarios/Backgrounds/Outono/FundoOutonoRaios.gdshader" id="5_raios"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ceu"]
+resource_local_to_scene = true
+shader = ExtResource("2_shader")
+shader_parameter/c0 = Color(0.9686275, 0.49019608, 0.29411766, 1)
+shader_parameter/c1 = Color(1, 0.70980394, 0.39215687, 1)
+shader_parameter/c2 = Color(1, 0.81960785, 0.6156863, 1)
+shader_parameter/c3 = Color(1, 0.81960785, 0.6156863, 1)
+shader_parameter/p0 = 0.0
+shader_parameter/p1 = 0.42
+shader_parameter/p2 = 0.8
+shader_parameter/p3 = 1.0
+shader_parameter/suavidade = 0.85
+shader_parameter/luz_uv = Vector2(0.22, 0.14)
+shader_parameter/luz_tamanho = 0.9
+shader_parameter/luz_difusao = 0.75
+shader_parameter/luz_intensidade = 0.9
+shader_parameter/cor_luz = Color(1, 0.9098039, 0.80784315, 1)
+shader_parameter/nevoa = 0.3
+shader_parameter/vinheta = 0.12
+shader_parameter/pinceladas = 0.3
+shader_parameter/velocidade = 0.02
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_raios"]
+resource_local_to_scene = true
+shader = ExtResource("5_raios")
+shader_parameter/luz_uv = Vector2(0.22, 0.14)
+shader_parameter/cor = Color(1, 0.9098039, 0.80784315, 1)
+shader_parameter/intensidade = 0.5
+shader_parameter/quantidade = 9.0
+shader_parameter/alcance = 1.6
+shader_parameter/largura = 0.45
+shader_parameter/velocidade = 0.06
+
+[node name="FundoOutono" type="Node2D"]
+script = ExtResource("1_fundo")
+
+[node name="Camada" type="CanvasLayer" parent="."]
+layer = -100
+
+[node name="Ceu" type="ColorRect" parent="Camada"]
+material = SubResource("ShaderMaterial_ceu")
+offset_right = 1920.0
+offset_bottom = 1080.0
+mouse_filter = 2
+
+[node name="NuvensFundo" type="Node2D" parent="Camada"]
+script = ExtResource("3_nuvens")
+
+[node name="Raios" type="ColorRect" parent="Camada"]
+material = SubResource("ShaderMaterial_raios")
+offset_right = 1920.0
+offset_bottom = 1080.0
+mouse_filter = 2
+
+[node name="NuvensFrente" type="Node2D" parent="Camada"]
+script = ExtResource("3_nuvens")
+
+[node name="Particulas" type="CPUParticles2D" parent="Camada"]
+amount = 26
+lifetime = 16.0
+preprocess = 16.0
+
+[node name="Brisas" type="Node2D" parent="."]
+script = ExtResource("4_brisas")
+
+[node name="RegioesSurgimento" type="Node2D" parent="Brisas"]

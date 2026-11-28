@@ -95,7 +95,7 @@ func _processar_reacoes(delta: float) -> void:
 			corpo.reacao_pendente = &""
 			corpo._iniciar_reacao(pedido)
 
-	if corpo.estado_pose == corpo.EstadoPose.Normal and corpo.reacao_pendente == &"" and corpo._livre_para_reagir() and not agindo:
+	if corpo.estado_pose == corpo.EstadoPose.Normal and corpo.reacao_pendente == &"" and corpo._livre_para_reagir() and not agindo and not corpo.bloquear_inatividade:
 
 		corpo.tempo_ocioso += delta
 

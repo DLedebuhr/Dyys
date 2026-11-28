@@ -1,6 +1,9 @@
 extends RefCounted
 ## Componente especializado; o coordenador fornece o estado e as referências.
 var corpo
+# A planagem precisa de um NOVO pressionamento do Espaço depois do salto.
+var _espaco_soltou_no_ar: bool = false
+var _segundo_espaco_ativo: bool = false
 # Levanta rapidamente antes de andar; pular pode interromper essa transição.
 const DURACAO_LEVANTAR: float = 0.22
 
@@ -115,20 +118,35 @@ func _definir_estado_sentada(sentar: bool) -> void:
 # Processar planar
 # ---------------------
 # Processa planar.
+func reiniciar_estado_planar() -> void:
+	_espaco_soltou_no_ar = false
+	_segundo_espaco_ativo = false
+
 func _processar_planar() -> void:
-
-	if corpo._reacao_trava():
-
+	# Segurar o Espaço desde o chão nunca ativa planar.
+	# O segundo aperto pode ocorrer na subida, mas a asa só sustenta na queda.
+	if corpo.is_on_floor():
+		reiniciar_estado_planar()
+		if corpo.planando:
+			corpo._encerrar_planar()
 		return
 
-	# Brisa usa Espaço sustentado na queda; W continua dedicado à câmera.
-	var pode_planar: bool = not corpo.is_on_floor() \
+	if corpo.entrada.soltou(&"ControlePular"):
+		_espaco_soltou_no_ar = true
+		_segundo_espaco_ativo = false
+
+	if _espaco_soltou_no_ar and corpo.entrada.pressionou(&"ControlePular"):
+		_segundo_espaco_ativo = true
+
+	if not Input.is_action_pressed(&"ControlePular"):
+		_segundo_espaco_ativo = false
+
+	var pode_planar: bool = _segundo_espaco_ativo \
+		and not corpo._reacao_trava() \
 		and corpo.velocity.y >= 0.0 \
 		and corpo.tempo_coyote <= 0.0 \
 		and not corpo._em_gancho() \
 		and corpo.pode_usar(OpheliaHabilidades.PLANAR) \
-		and InputMap.has_action(&"ControlePular") \
-		and Input.is_action_pressed(&"ControlePular") \
 		and corpo.lenco.estado_atual != corpo.lenco.EstadoLenco.PROPULSOR
 	if corpo.planando and not pode_planar:
 		corpo._encerrar_planar()

@@ -146,7 +146,16 @@ func _anim_da_reacao(id: StringName) -> String:
 func definir_chapeu(usar: bool) -> void:
 
 	if corpo.usando_chapeu == usar:
-
+		# Após a morte a animação pode estar em outra variante apesar do estado correto.
+		if corpo.sprite != null:
+			var atual: String = String(corpo.sprite.animation)
+			if atual.ends_with("Chapeu") != usar and (atual.ends_with("Base") or atual.ends_with("Chapeu")):
+				var nome_base: String = atual.trim_suffix("Chapeu").trim_suffix("Base")
+				var nome_correto: String = corpo._nome_anim(nome_base)
+				if corpo._tem_anim(nome_correto):
+					var quadro: int = corpo.sprite.frame
+					corpo.sprite.play(nome_correto)
+					corpo.sprite.frame = mini(quadro, corpo.sprite.sprite_frames.get_frame_count(nome_correto) - 1)
 		return
 
 	var antigo = String(corpo.sprite.animation) if corpo.sprite else ""

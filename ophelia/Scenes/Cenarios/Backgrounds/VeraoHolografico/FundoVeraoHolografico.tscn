@@ -1,0 +1,61 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scenes/Cenarios/Backgrounds/VeraoHolografico/FundoVeraoHolografico.gd" id="1_fundo"]
+[ext_resource type="Shader" path="res://Scenes/Cenarios/Backgrounds/VeraoHolografico/FundoHoloBase.gdshader" id="2_base"]
+[ext_resource type="Shader" path="res://Scenes/Cenarios/Backgrounds/VeraoHolografico/FundoHoloPrisma.gdshader" id="3_prisma"]
+[ext_resource type="Shader" path="res://Scenes/Cenarios/Backgrounds/VeraoHolografico/FundoHoloCamadas.gdshader" id="4_camadas"]
+[ext_resource type="Shader" path="res://Scenes/Cenarios/Backgrounds/VeraoHolografico/FundoHoloLuz.gdshader" id="5_luz"]
+[ext_resource type="Script" path="res://Scenes/Cenarios/Backgrounds/VeraoHolografico/FundoHoloNuvens.gd" id="6_nuvens"]
+[ext_resource type="Script" path="res://Scenes/Cenarios/Backgrounds/VeraoHolografico/FundoHoloBrilhos.gd" id="7_brilhos"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_base"]
+resource_local_to_scene = true
+shader = ExtResource("2_base")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_prisma"]
+resource_local_to_scene = true
+shader = ExtResource("3_prisma")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_camadas"]
+resource_local_to_scene = true
+shader = ExtResource("4_camadas")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_luz"]
+resource_local_to_scene = true
+shader = ExtResource("5_luz")
+
+[node name="FundoVeraoHolografico" type="Node2D"]
+script = ExtResource("1_fundo")
+
+[node name="Camada" type="CanvasLayer" parent="."]
+layer = -100
+
+[node name="Base" type="ColorRect" parent="Camada"]
+material = SubResource("ShaderMaterial_base")
+offset_right = 1152.0
+offset_bottom = 648.0
+mouse_filter = 2
+
+[node name="Prisma" type="ColorRect" parent="Camada"]
+material = SubResource("ShaderMaterial_prisma")
+offset_right = 1152.0
+offset_bottom = 648.0
+mouse_filter = 2
+
+[node name="Camadas" type="ColorRect" parent="Camada"]
+material = SubResource("ShaderMaterial_camadas")
+offset_right = 1152.0
+offset_bottom = 648.0
+mouse_filter = 2
+
+[node name="Nuvens" type="Node2D" parent="Camada"]
+script = ExtResource("6_nuvens")
+
+[node name="Luz" type="ColorRect" parent="Camada"]
+material = SubResource("ShaderMaterial_luz")
+offset_right = 1152.0
+offset_bottom = 648.0
+mouse_filter = 2
+
+[node name="Brilhos" type="Node2D" parent="Camada"]
+script = ExtResource("7_brilhos")

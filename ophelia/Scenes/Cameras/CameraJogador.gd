@@ -6,7 +6,7 @@ extends Camera2D
 @export var acao_olhar_baixo: StringName = &"ControleOlharBaixo"
 @export_range(0.0, 500.0, 1.0) var deslocamento_olhar_cima: float = 130.0
 @export_range(0.0, 500.0, 1.0) var deslocamento_olhar_baixo: float = 105.0
-@export_range(0.1, 20.0, 0.1) var suavidade_olhar: float = 5.0
+@export_range(0.1, 20.0, 0.1) var suavidade_olhar: float = 8.0
 var deslocamento_vertical_atual: float = 0.0
 
 # Preparar o nó

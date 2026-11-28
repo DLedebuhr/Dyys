@@ -1,0 +1,30 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scenes/Cenarios/Backgrounds/Outono/Brisas/BrisaOutono.gd" id="1_brisa"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_sensor"]
+radius = 340.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ataque"]
+radius = 26.0
+
+[node name="BrisaOutono" type="Node2D"]
+script = ExtResource("1_brisa")
+
+[node name="Sensor" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+monitoring = false
+monitorable = false
+
+[node name="Forma" type="CollisionShape2D" parent="Sensor"]
+shape = SubResource("CircleShape2D_sensor")
+
+[node name="AreaAtaque" type="Area2D" parent="."]
+collision_layer = 2048
+collision_mask = 2
+monitoring = false
+monitorable = false
+
+[node name="Forma" type="CollisionShape2D" parent="AreaAtaque"]
+shape = SubResource("CircleShape2D_ataque")

@@ -49,6 +49,7 @@ elementos = ExtResource("9_46wvk")
 metadata/_custom_type_script = "uid://ds831agbwpgfj"
 
 [node name="HabilitarHabilidade" type="Area2D" unique_id=167693267]
+visible = false
 z_index = 5
 collision_layer = 64
 collision_mask = 2

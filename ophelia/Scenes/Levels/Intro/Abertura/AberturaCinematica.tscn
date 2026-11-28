@@ -1,0 +1,82 @@
+[gd_scene format=3 uid="uid://70fkh83irsbe"]
+
+[ext_resource type="PackedScene" path="res://Scenes/Cenarios/Backgrounds/VeraoHolografico/FundoVeraoHolografico.tscn" id="1_6m8mg"]
+[ext_resource type="PackedScene" path="res://Scenes/Levels/Intro/Abertura/PlataformasAbertura.tscn" id="1_plat"]
+[ext_resource type="Texture2D" uid="uid://byvkat8qyxlgx" path="res://Assets/Caixa/Frame 73.svg" id="1_v8cy2"]
+[ext_resource type="Script" uid="uid://7gaqo2a00wxo" path="res://Scenes/Levels/Intro/Abertura/TrajetoriaVoo.gd" id="2_traj"]
+[ext_resource type="Script" uid="uid://cge52yvujc6lk" path="res://Scenes/Levels/Intro/Abertura/SequenciadorPlataformas.gd" id="3_seq"]
+[ext_resource type="PackedScene" path="res://Scenes/Interactables/Portal/PortalAbertura.tscn" id="4_portal"]
+[ext_resource type="Script" uid="uid://cbw32vg7ouhn8" path="res://Scenes/Levels/Intro/Abertura/PontoCinematica.gd" id="5_ponto"]
+[ext_resource type="Script" uid="uid://32c57dpok645" path="res://Scenes/Levels/Intro/Abertura/EfeitoRouboCentelha.gd" id="6_efeito"]
+[ext_resource type="Script" uid="uid://ncg30xljuv1f" path="res://Scenes/Levels/Intro/Abertura/ControladorAbertura.gd" id="7_ctrl"]
+
+[sub_resource type="Curve2D" id="Curve2D_voo"]
+_data = {
+"points": PackedVector2Array(-712.95447, -544.97284, 712.95447, 544.97284, 126.8, 808.6, -302.13608, 47.030685, 302.13608, -47.030685, 1854, 1297, -125.04759, 100.376495, 125.04759, -100.376495, 2495, 1089, 106.219055, 203.24185, -106.219055, -203.24185, 2615, 612, 146.95665, -150.43616, -146.95665, 150.43616, 2074, 555, -42.07459, -79.84005, 42.07459, 79.84005, 2045, 1018, -317.9494, -100.37985, 317.9494, 100.37985, 2522, 1397, -381.39752, -98.69106, 381.39752, 98.69106, 3565.4, 1313.9, -775.3131, 436.97647, 0, 0, 4853, 1584)
+}
+point_count = 9
+
+[node name="AberturaCinematica" type="Node2D" unique_id=834819241]
+
+[node name="FundoVeraoHolografico" parent="." unique_id=2094610002 instance=ExtResource("1_6m8mg")]
+paleta = 3
+brilhos_quantidade = 50
+brilhos_tamanho = 0.4
+brilhos_intensidade = 0.31
+brilhos_concentracao = 0.05
+brilhos_semente = 5020
+mostrar_nuvens = false
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1481475744]
+position = Vector2(7200, 1272)
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("1_v8cy2")
+
+[node name="PlataformasAbertura" parent="." unique_id=1162350486 instance=ExtResource("1_plat")]
+
+[node name="TrajetoriaVoo" type="Path2D" parent="." unique_id=1063963157]
+curve = SubResource("Curve2D_voo")
+script = ExtResource("2_traj")
+
+[node name="SequenciadorPlataformas" type="Node2D" parent="." unique_id=160191005]
+script = ExtResource("3_seq")
+
+[node name="2_CaminharAteOPortal" type="Marker2D" parent="SequenciadorPlataformas" unique_id=1138327539]
+position = Vector2(6772, 1797)
+script = ExtResource("5_ponto")
+tempo_limite = 30.0
+velocidade_caminhada = 0.55
+
+[node name="PortalAbertura" parent="." unique_id=2035167438 instance=ExtResource("4_portal")]
+position = Vector2(7200, 1797)
+z_fundo_entrada = -10
+z_interior_entrada = -9
+z_jogador_entrando = -7
+z_gambiarra_entrada = -3
+z_mascara_entrada = -2
+z_adorno_entrada = -1
+centro_estrela_na_mascara = Vector2(190, 548)
+duracao_acender = 1.8
+brilho_acordada = 0.55
+duracao_pulso = 0.5
+duracao_pulso_absorcao = 0.6
+duracao_apagar = 1.6
+particulas = 26
+duracao = 1.4
+
+[node name="PontoAtravessarPortal" type="Marker2D" parent="." unique_id=1123756592]
+position = Vector2(7349, 1797)
+script = ExtResource("5_ponto")
+pausa_depois = 0.0
+tempo_limite = 12.0
+
+[node name="EfeitoRouboCentelha" type="Node2D" parent="." unique_id=202103801]
+script = ExtResource("6_efeito")
+
+[node name="ControladorAbertura" type="Node" parent="." unique_id=1472805716 node_paths=PackedStringArray("trajetoria", "sequenciador", "portal", "efeito", "ponto_atravessar")]
+script = ExtResource("7_ctrl")
+trajetoria = NodePath("../TrajetoriaVoo")
+sequenciador = NodePath("../SequenciadorPlataformas")
+portal = NodePath("../PortalAbertura")
+efeito = NodePath("../EfeitoRouboCentelha")
+ponto_atravessar = NodePath("../PontoAtravessarPortal")

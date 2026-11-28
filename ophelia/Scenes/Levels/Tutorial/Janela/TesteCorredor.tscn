@@ -1,0 +1,66 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://Scenes/Levels/Tutorial/Janela/JanelaLuz.tscn" id="1_janela"]
+[ext_resource type="PackedScene" path="res://Ophelia/OPHELIA.tscn" id="2_ophelia"]
+[ext_resource type="PackedScene" path="res://Scenes/Cameras/CameraJogador.tscn" id="3_camera"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_chao"]
+size = Vector2(4400, 80)
+
+[node name="TesteCorredor" type="Node2D"]
+
+[node name="Parede" type="ColorRect" parent="."]
+z_index = -10
+offset_left = -1200.0
+offset_top = -1500.0
+offset_right = 3200.0
+offset_bottom = 0.0
+color = Color(0.1, 0.09, 0.15, 1)
+
+[node name="Rodape" type="ColorRect" parent="."]
+z_index = -9
+offset_left = -1200.0
+offset_top = -90.0
+offset_right = 3200.0
+offset_bottom = 0.0
+color = Color(0.16, 0.15, 0.23, 1)
+
+[node name="Chao" type="StaticBody2D" parent="."]
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Chao"]
+position = Vector2(1000, 40)
+shape = SubResource("RectangleShape2D_chao")
+
+[node name="Piso" type="ColorRect" parent="Chao"]
+offset_left = -1200.0
+offset_right = 3200.0
+offset_bottom = 80.0
+color = Color(0.07, 0.065, 0.1, 1)
+
+[node name="Janela1" parent="." instance=ExtResource("1_janela")]
+z_index = -8
+position = Vector2(150, -330)
+largura = 260.0
+altura = 560.0
+distancia_ate_o_chao = 330.0
+
+[node name="Janela2" parent="." instance=ExtResource("1_janela")]
+z_index = -8
+position = Vector2(850, -330)
+largura = 260.0
+altura = 560.0
+distancia_ate_o_chao = 330.0
+
+[node name="Janela3" parent="." instance=ExtResource("1_janela")]
+z_index = -8
+position = Vector2(1550, -330)
+largura = 260.0
+altura = 560.0
+distancia_ate_o_chao = 330.0
+
+[node name="OPHELIA" parent="." instance=ExtResource("2_ophelia")]
+position = Vector2(330, -100)
+
+[node name="CameraJogador" parent="." instance=ExtResource("3_camera")]

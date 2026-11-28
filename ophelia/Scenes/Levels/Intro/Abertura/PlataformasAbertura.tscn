@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_chao"]
+size = Vector2(3418, 58)
+
+[node name="PlataformasAbertura" type="Node2D"]
+
+[node name="P0_Chao" type="StaticBody2D" parent="."]
+position = Vector2(4682, 1797)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="P0_Chao"]
+position = Vector2(1709, 29)
+shape = SubResource("RectangleShape2D_chao")
+
+[node name="Visual" type="ColorRect" parent="P0_Chao"]
+offset_right = 3418.0
+offset_bottom = 58.0
+color = Color(0.93, 0.94, 1, 0.9)

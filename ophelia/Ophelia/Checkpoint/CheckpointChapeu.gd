@@ -133,11 +133,15 @@ func restaurar_chapeu() -> void:
 	if not is_instance_valid(_corpo):
 		return
 	if _usou_checkpoint:
+		# Morreu SEM chapéu: respawn no checkpoint e recoloca o chapéu.
+		# A sequência deve FORMAR o chapéu, não dissolvê-lo novamente.
 		_corpo.call("definir_chapeu", false)
-		_iniciar_particulas(false)
-		_reconstruindo = -1.0
+		_reconstruindo = 0.0
+		_iniciar_particulas(true, _corpo.global_position + Vector2(0.0, -40.0), escala_chapeu, bool(_corpo.get("olhando_esquerda")))
 		_usou_checkpoint = false
 	else:
+		# Morreu COM chapéu: volta ao início já com as artes de chapéu.
+		_reconstruindo = -1.0
 		_corpo.call("definir_chapeu", true)
 	_avisar_save()
 

@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://Scenes/Interactables/PortalInicial/PortalInicial.tscn" id="1_portal"]
+[ext_resource type="PackedScene" path="res://Scenes/Interactables/PortalInicial/TrajetoriaVooInicial.tscn" id="2_voo"]
+
+[node name="AberturaPortal" type="Node2D"]
+
+[node name="PortalInicial" parent="." instance=ExtResource("1_portal")]
+
+[node name="TrajetoriaVooInicial" parent="." instance=ExtResource("2_voo")]

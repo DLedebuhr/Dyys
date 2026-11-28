@@ -1,0 +1,98 @@
+[gd_scene format=3 uid="uid://b3vehoj71rasj"]
+
+[ext_resource type="Script" uid="uid://gqohj2bsnsi6" path="res://Scenes/Cenarios/Backgrounds/Verao/BackgroundVerao.gd" id="1_bg"]
+[ext_resource type="Shader" uid="uid://b6b4iyrgms5p3" path="res://Scenes/Cenarios/Backgrounds/Verao/CeuVerao.gdshader" id="2_ceu"]
+[ext_resource type="Texture2D" uid="uid://b2ypg04scje0f" path="res://Assets/Caixa/Frame 86.svg" id="2_h5tnf"]
+[ext_resource type="Texture2D" uid="uid://m4jnum50yqun" path="res://Assets/Caixa/Frame 87.svg" id="3_if4jw"]
+[ext_resource type="Script" uid="uid://dwx5kfv18he4i" path="res://Scenes/Cenarios/Backgrounds/Verao/RaiosSolares.gd" id="3_raios"]
+[ext_resource type="Texture2D" uid="uid://d1jms76kl4yl0" path="res://Assets/Caixa/Frame 88.svg" id="4_mh0b2"]
+[ext_resource type="Script" uid="uid://cteq0mbvnvdyc" path="res://Scenes/Cenarios/Backgrounds/Verao/SolVerao.gd" id="4_sol"]
+[ext_resource type="Texture2D" uid="uid://dqatlnwx52c8f" path="res://Assets/Caixa/Frame 89.svg" id="5_82ifu"]
+[ext_resource type="Script" uid="uid://wbht588gw0q4" path="res://Scenes/Cenarios/Backgrounds/Verao/NuvensVerao.gd" id="5_nuvens"]
+[ext_resource type="Script" uid="uid://b07y0pq3vxnt7" path="res://Scenes/Cenarios/Backgrounds/Verao/EfeitoLente.gd" id="6_lente"]
+[ext_resource type="Texture2D" uid="uid://kb8af06anck6" path="res://Assets/Caixa/Frame 90.svg" id="6_psp04"]
+[ext_resource type="Texture2D" uid="uid://f83fg04tf55l" path="res://Assets/Caixa/Frame 91.svg" id="7_7wrta"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ceu"]
+shader = ExtResource("2_ceu")
+shader_parameter/c0 = Color(0.6392157, 0.1882353, 0.4745098, 1)
+shader_parameter/c1 = Color(0.6784314, 0.1254902, 0.38431373, 1)
+shader_parameter/c2 = Color(0.827451, 0.3019608, 0.54901963, 1)
+shader_parameter/c3 = Color(0.98039216, 0.4745098, 0.34901962, 1)
+shader_parameter/c4 = Color(0.9882353, 0.5921569, 0.23137255, 1)
+shader_parameter/c5 = Color(1, 0.7764706, 0.38039216, 1)
+shader_parameter/c6 = Color(0.99607843, 0.83137256, 0.5411765, 1)
+shader_parameter/p0 = 0.0
+shader_parameter/p1 = 0.14
+shader_parameter/p2 = 0.29
+shader_parameter/p3 = 0.45
+shader_parameter/p4 = 0.6
+shader_parameter/p5 = 0.74
+shader_parameter/p6 = 0.88
+shader_parameter/contraste = 0.75
+shader_parameter/transicao = 0.035
+shader_parameter/saturacao = 1.0
+shader_parameter/luminosidade = 1.0
+shader_parameter/ondulacao_ativa = true
+shader_parameter/onda_amplitude = 0.012
+shader_parameter/onda_frequencia = 1.6
+shader_parameter/onda_velocidade = 0.05
+shader_parameter/sol_uv = Vector2(0.5, 0.42)
+shader_parameter/sol_brilho = 0.28
+shader_parameter/sol_raio_brilho = 0.55
+shader_parameter/sol_cor_brilho = Color(1, 0.7764706, 0.38039216, 1)
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_plex2"]
+blend_mode = 1
+
+[node name="BackgroundVerao" type="Node2D" unique_id=1027050024]
+process_priority = 200
+script = ExtResource("1_bg")
+nuvem_01 = ExtResource("2_h5tnf")
+nuvem_02 = ExtResource("3_if4jw")
+nuvem_03 = ExtResource("4_mh0b2")
+nuvem_04 = ExtResource("5_82ifu")
+nuvem_05 = ExtResource("6_psp04")
+nuvem_06 = ExtResource("7_7wrta")
+nuvem_07 = ExtResource("2_h5tnf")
+nuvem_08 = ExtResource("3_if4jw")
+espacamento_minimo = 800.0
+lente_quantidade = 24
+lente_tamanho = 1.6500000000000001
+lente_opacidade = 0.2
+
+[node name="CamadaCeu" type="CanvasLayer" parent="." unique_id=1380855929]
+layer = -100
+
+[node name="Ceu" type="ColorRect" parent="CamadaCeu" unique_id=1856054982]
+material = SubResource("ShaderMaterial_ceu")
+offset_right = 1920.0
+offset_bottom = 1080.0
+mouse_filter = 2
+
+[node name="CamadaSol" type="CanvasLayer" parent="." unique_id=650861292]
+layer = -99
+
+[node name="Raios" type="Node2D" parent="CamadaSol" unique_id=1719473442]
+script = ExtResource("3_raios")
+
+[node name="Sol" type="Node2D" parent="CamadaSol" unique_id=887596295]
+script = ExtResource("4_sol")
+
+[node name="CamadaNuvens" type="CanvasLayer" parent="." unique_id=1810161659]
+layer = -98
+
+[node name="Nuvens" type="Node2D" parent="CamadaNuvens" unique_id=1356604558]
+position = Vector2(0, 29)
+scale = Vector2(1.2, 1.2)
+script = ExtResource("5_nuvens")
+
+[node name="CamadaEfeitosAtras" type="CanvasLayer" parent="." unique_id=2121830140]
+layer = -97
+
+[node name="CamadaEfeitosTela" type="CanvasLayer" parent="." unique_id=1851677447]
+layer = 10
+
+[node name="Lente" type="Node2D" parent="CamadaEfeitosTela" unique_id=1577481732]
+material = SubResource("CanvasItemMaterial_plex2")
+script = ExtResource("6_lente")

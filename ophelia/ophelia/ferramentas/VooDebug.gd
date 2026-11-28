@@ -36,6 +36,9 @@ const TAM_TEXTURA: int = 128
 @export var tamanho_brilho: float = 70.0
 @export var pulso_brilho: float = 0.16
 @export var duracao_resquicios: float = 5.0   # por quanto tempo sobram brilhos depois de virar boneca
+# Cinemáticas: true = a forma de luz é conduzida por fora (sem WASD e sem exigir o modo debug)
+var cinematico: bool = false
+var _cursor_original: bool = true
 var forma: Forma = Forma.NORMAL
 var jogador: CharacterBody2D = null
 var lenco: Node = null
@@ -77,7 +80,7 @@ func _ready() -> void:
 	fita_tras = %FitaTras as Line2D
 	fita_frente = %FitaFrente as Line2D
 
-	for no in [sprite, fita_tras, fita_frente, lenco]:
+	for no in [sprite, fita_tras, fita_frente, %PontaTras, %PontaFrente, lenco]:
 
 		var ci := no as CanvasItem
 
@@ -110,6 +113,52 @@ func _unhandled_input(_event: InputEvent) -> void:
 
 	# O mouse permanece apenas para mirar outras habilidades fora do voo.
 	pass
+# --- CINEMÁTICA: FORMA DE LUZ ---
+# Usado pela abertura do jogo. Reaproveita a mesma luz do voo debug; quem move o corpo é a trajetória.
+
+# Entrar na forma de luz (instantâneo)
+# ---------------------
+# Ophelia já começa a cena como luz, sem a animação de transformação.
+func entrar_forma_luz_instantaneo() -> void:
+
+	if forma != Forma.NORMAL:
+
+		return
+
+	cinematico = true
+	_cursor_original = esconder_cursor_no_voo
+	esconder_cursor_no_voo = false
+	forma = Forma.ENTRANDO
+	velocidade = Vector2.ZERO
+	controle_mouse = false
+	_desligar_boneca()
+
+	for v in visuais:
+
+		v.visible = false
+
+	particulas_voo.emitting = true
+	rastro.emitting = false
+	brilho.visible = true
+	brilho.scale = escala_brilho
+	brilho.modulate = Color(1.0, 1.0, 1.0, 1.0)
+	forma = Forma.VOANDO
+	voo_iniciado.emit()
+
+# Sair da forma de luz
+# ---------------------
+# Luz vira boneca (efeito original) e a física volta. Emite voo_encerrado ao terminar.
+func sair_forma_luz() -> void:
+
+	if forma != Forma.VOANDO:
+
+		return
+
+	_encerrar_voo(true)
+	await voo_encerrado
+	cinematico = false
+	esconder_cursor_no_voo = _cursor_original
+
 # --- LOOP ---
 # O voo só existe com o modo debug (666) ligado
 
@@ -125,7 +174,7 @@ func _debug_ligado() -> bool:
 # Avança o movimento e as verificações físicas deste nó.
 func _physics_process(delta: float) -> void:
 
-	var permitido := habilitado and _debug_ligado()
+	var permitido := (habilitado and _debug_ligado()) or cinematico
 	# Desligou o modo debug no meio do voo: pousa
 
 	if not permitido and forma == Forma.VOANDO:
@@ -159,6 +208,10 @@ func _physics_process(delta: float) -> void:
 # ---------------------
 # Processa a rotina deste componente.
 func _voar(delta: float) -> void:
+
+	if cinematico:
+
+		return
 
 	var desejada := Vector2.ZERO
 	var teclado := Vector2.ZERO

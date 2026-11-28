@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scenes/Cameras/AreaDestaque.gd" id="1_area"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_area"]
+size = Vector2(1600, 900)
+
+[node name="AreaDestaque" type="Area2D"]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_area")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_area")
+debug_color = Color(1, 0.8, 0.2, 0.18)

@@ -1,0 +1,20 @@
+[remap]
+
+importer="svg"
+type="DPITexture"
+uid="uid://doyprv1hwhhqp"
+path="res://.godot/imported/Frame 65.svg-39f8b317797e3fc8db9b7fa6cd28dda6.dpitex"
+
+[deps]
+
+source_file="res://Assets/Textures/Scenario/Plataformas/Frame 65.svg"
+dest_files=["res://.godot/imported/Frame 65.svg-39f8b317797e3fc8db9b7fa6cd28dda6.dpitex"]
+
+[params]
+
+base_scale=1.0
+saturation=1.0
+color_map={}
+fix_alpha_border=false
+premult_alpha=false
+compress=true
