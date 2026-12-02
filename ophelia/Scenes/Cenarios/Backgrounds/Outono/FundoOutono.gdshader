@@ -72,7 +72,7 @@ void fragment() {
 	float r = luz_tamanho * luz_difusao;
 	float brilho = exp(-pow(d / (r * 0.7), 1.6));
 	float halo = exp(-pow(d / (r * 1.7), 1.3));
-	float forca = clamp(brilho * 0.55 + halo * 0.18, 0.0, 1.0) * luz_intensidade;
+	float forca = clamp(brilho * 0.55 + halo * 0.18, 0.0, 1.0) * luz_intensidade * 0.6;
 	cor = mix(cor, cor_luz.rgb, clamp(forca, 0.0, 0.7));
 
 	// névoa baixa (profundidade) e vinheta muito leve; sem bordas nem faixas

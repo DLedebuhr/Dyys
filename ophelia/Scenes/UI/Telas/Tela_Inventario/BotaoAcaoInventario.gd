@@ -140,12 +140,10 @@ func _tocar(audio: AudioStreamPlayer, som: AudioStream) -> void:
 # Usa a quarta textura sem criar texto e só reinicia a escala quando o estado muda.
 func definir_disponivel(disponivel: bool) -> void:
 
-	if disabled == not disponivel:
-
-		return
-
-	disabled = not disponivel
-
-	if not disponivel:
-
-		_animar(_escala_base)
+	var novo_bloqueio: bool = not disponivel
+	if disabled != novo_bloqueio:
+		disabled = novo_bloqueio
+		if novo_bloqueio:
+			_animar(_escala_base)
+	# A inatividade também deve ser visível, independentemente da arte usada.
+	modulate.a = 0.42 if novo_bloqueio else 1.0

@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://b6csr14kv0ww8"]
 
 [ext_resource type="Script" uid="uid://djs6ggo7i82lp" path="res://Scenes/Interactables/Flowers/Colquico/Colquico.gd" id="1"]
-[ext_resource type="Texture2D" uid="uid://2jp5xafr24pt" path="res://Assets/Textures/FlowersSVG/Colquico/CólquicoV1.svg" id="2"]
-[ext_resource type="Texture2D" uid="uid://dabntq54a8any" path="res://Assets/Textures/FlowersSVG/Colquico/CólquicoV2.svg" id="3"]
-[ext_resource type="Texture2D" uid="uid://ti5vaqdwqd57" path="res://Assets/Textures/FlowersSVG/Colquico/CólquicoV3.svg" id="4"]
+[ext_resource type="Texture2D" uid="uid://2jp5xafr24pt" path="res://Assets/Textures/FlowersSVG/Colquico/ColquicoV1.svg" id="2"]
+[ext_resource type="Texture2D" uid="uid://dabntq54a8any" path="res://Assets/Textures/FlowersSVG/Colquico/ColquicoV2.svg" id="3"]
+[ext_resource type="Texture2D" uid="uid://ti5vaqdwqd57" path="res://Assets/Textures/FlowersSVG/Colquico/ColquicoV3.svg" id="4"]
 [ext_resource type="Script" uid="uid://drecwfa4x0bu6" path="res://Scenes/Interactables/Flowers/Comum/PontoFlor.gd" id="5"]
 
 [sub_resource type="Shader" id="Shader_dkl5n"]

@@ -9,6 +9,9 @@ signal regenerado()
 @export_range(0, 24, 1) var quantidade_frutas: int = 1
 @export_enum("Marcadores na cena", "Lista de offsets") var modo_posicoes: int = 1
 @export var texturas_frutas: Array[Texture2D] = []
+## Tamanho visual de TODAS as frutas deste galho (em pixels, antes da escala do galho).
+## Vale tanto quando estão presas quanto depois que caem; a prévia do editor usa o mesmo valor.
+@export var tamanho_frutas: Vector2 = Vector2(34.0, 34.0)
 @export var posicoes_frutas: Array[Vector2] = []
 @export_range(0.1, 5.0, 0.1) var intervalo_entre_frutas: float = 0.8
 @export var som_corte: AudioStream
@@ -314,6 +317,8 @@ func _configurar_frutas() -> void:
 
 		fruta.definir_nascimento(_posicao_configurada(i))
 		fruta.segundos_regeneracao = segundos_regeneracao_frutas
+		# Um único ajuste de tamanho: Fruta.gd atualiza o Sprite2D e a colisão.
+		fruta.tamanho_imagem = Vector2(maxf(tamanho_frutas.x, 1.0), maxf(tamanho_frutas.y, 1.0))
 		fruta.vincular(self, estacao, catalogo)
 
 		if som_fruta_coleta != null:
@@ -458,7 +463,7 @@ func _process(delta: float) -> void:
 # Atualiza a prévia da quantidade e dos offsets escolhidos por instância.
 func _atualizar_preview() -> void:
 
-	var assinatura: int = hash([comprimento, largura_linha, textura_ponta, tamanho_ponta, quantidade_frutas, modo_posicoes, posicoes_frutas, texturas_frutas, catalogo, estacao, _posicoes_marcadores()])
+	var assinatura: int = hash([comprimento, largura_linha, textura_ponta, tamanho_ponta, quantidade_frutas, modo_posicoes, posicoes_frutas, texturas_frutas, tamanho_frutas, catalogo, estacao, _posicoes_marcadores()])
 
 	if assinatura == _assinatura_preview:
 
@@ -501,12 +506,13 @@ func _draw() -> void:
 		if desenho != null:
 
 			var tamanho: Vector2 = desenho.get_size()
-			var fator: float = 24.0 / maxf(maxf(tamanho.x, tamanho.y), 1.0)
+			# Exatamente a mesma regra de escala de FrutaOphelia._atualizar_imagem().
+			var fator: float = minf(maxf(tamanho_frutas.x, 1.0) / maxf(tamanho.x, 1.0), maxf(tamanho_frutas.y, 1.0) / maxf(tamanho.y, 1.0))
 			draw_texture_rect(desenho, Rect2(ponto - tamanho * fator * 0.5, tamanho * fator), false)
 
 		else:
 
-			draw_circle(ponto, 9, Color.WHITE)
+			draw_circle(ponto, minf(maxf(tamanho_frutas.x, 1.0), maxf(tamanho_frutas.y, 1.0)) * 0.375, Color.WHITE)
 
 		draw_string(ThemeDB.fallback_font, ponto + Vector2(10, -6), str(i + 1), HORIZONTAL_ALIGNMENT_LEFT, -1, 12)
 

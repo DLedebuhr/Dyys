@@ -1,0 +1,21 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://Scenes/Cenarios/Interativos/AreaRevelarTextura.gd" id="1_script"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_area"]
+resource_local_to_scene = true
+size = Vector2(400, 250)
+
+[node name="AreaRevelarTextura" type="Area2D"]
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+script = ExtResource("1_script")
+
+[node name="Area" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_area")
+
+[node name="Imagem" type="Sprite2D" parent="."]
+show_behind_parent = false
+modulate = Color(1, 1, 1, 0)
+z_index = 3

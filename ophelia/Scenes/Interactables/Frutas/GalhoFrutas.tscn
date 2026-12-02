@@ -1,26 +1,23 @@
 [gd_scene format=3 uid="uid://kqvun14pta7y"]
 
 [ext_resource type="Script" uid="uid://c1xbvv80fdabv" path="res://Scenes/Interactables/Frutas/GalhoFrutas.gd" id="1"]
-[ext_resource type="Texture2D" uid="uid://68ke4mvwl40s" path="res://Assets/Textures/Interativeis/Frutas/PontaGalho.svg" id="2_msjiv"]
 
 [node name="GalhoFrutas" type="Node2D" unique_id=1250118422]
 script = ExtResource("1")
-largura_linha = 1.0
+tamanho_frutas = Vector2(50, 50)
 tamanho_ponta = 10.0
 vento = 0.0
 
 [node name="Linha" type="Line2D" parent="." unique_id=24353628]
 points = PackedVector2Array(0, 0, 0, 110)
-width = 1.0
+width = 2.0
 begin_cap_mode = 2
 end_cap_mode = 2
 
 [node name="Ponta" type="Sprite2D" parent="." unique_id=2139287309]
 position = Vector2(0, 110)
-texture = ExtResource("2_msjiv")
 
 [node name="Frutos" type="Node2D" parent="." unique_id=904779136]
-visible = false
 
 [node name="AreaCorte" type="Area2D" parent="." unique_id=1348015027]
 collision_layer = 16

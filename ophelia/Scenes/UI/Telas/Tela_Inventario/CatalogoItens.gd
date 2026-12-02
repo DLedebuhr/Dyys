@@ -3,10 +3,34 @@ extends Resource
 
 @export var itens: Array[DadosItemOphelia] = []
 
+# Flores murchas são representações descartáveis das flores originais.
+# Elas reutilizam a arte e não exigem novos recursos na pasta Assets.
+var _itens_murchos: Dictionary = {}
+
 # Encontrar a definição de um item
 # ---------------------
 # Centraliza nomes, imagens e regras sem depender do texto exibido na interface.
 func obter(id: StringName) -> DadosItemOphelia:
+
+	var texto := String(id)
+	if texto.begins_with("Murcha_"):
+		if _itens_murchos.has(id):
+			return _itens_murchos[id]
+		var original := obter(StringName(texto.trim_prefix("Murcha_")))
+		if original == null or original.tipo != DadosItemOphelia.Tipo.FLOR:
+			return null
+		var murcho := DadosItemOphelia.new()
+		murcho.id = id
+		murcho.nome = original.nome + " (murcha)"
+		murcho.icone = original.icone
+		murcho.imagem_informacao = original.imagem_informacao
+		murcho.descricao = "Esta flor murchou. Não pode ser encapsulada; descarte-a na lixeira."
+		murcho.subtitulo = "FLOR MURCHA"
+		murcho.tipo = DadosItemOphelia.Tipo.FLOR_MURCHA
+		murcho.especie = original.especie
+		murcho.estacao = original.estacao
+		_itens_murchos[id] = murcho
+		return murcho
 
 	for item in itens:
 

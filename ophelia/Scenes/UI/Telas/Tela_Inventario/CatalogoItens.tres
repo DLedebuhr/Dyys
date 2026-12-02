@@ -2,6 +2,22 @@
 
 [ext_resource type="Script" uid="uid://7ngrodmg01s" path="res://Scenes/UI/Telas/Tela_Inventario/CatalogoItens.gd" id="1"]
 [ext_resource type="Script" uid="uid://dngtvefhnlngk" path="res://Scenes/UI/Telas/Tela_Inventario/DadosItem.gd" id="2"]
+[ext_resource type="Texture2D" uid="uid://b1yxctbhqusmp" path="res://Assets/Textures/UI/Tela_Inventario/Flores/IconeLotus.png" id="15_qwg50"]
+[ext_resource type="Texture2D" uid="uid://ca3fbefj425nn" path="res://Assets/Textures/UI/Tela_Inventario/Capsulas/IconeLotusEncapsulada.png" id="16_h5cij"]
+[ext_resource type="Texture2D" uid="uid://sao5lpawlpdl" path="res://Assets/Textures/UI/Tela_Inventario/Flores/IconeLirio.png" id="17_m8ohd"]
+[ext_resource type="Texture2D" uid="uid://cv084304ss3ws" path="res://Assets/Textures/UI/Tela_Inventario/Capsulas/IconeLirioEncapsulada.png" id="18_07jaj"]
+[ext_resource type="Texture2D" uid="uid://dgirpf6h3u3jo" path="res://Assets/Textures/UI/Tela_Inventario/Flores/IconeColquico.png" id="21_8aiyf"]
+[ext_resource type="Texture2D" uid="uid://cnwx6ghnh0kgd" path="res://Assets/Textures/UI/Tela_Inventario/Capsulas/IconeColquicoEncapsulada.png" id="22_yffhr"]
+[ext_resource type="Texture2D" uid="uid://dh2npg76l16k1" path="res://Assets/Textures/UI/Tela_Inventario/Flores/IconeDalia.png" id="27_8vu7g"]
+[ext_resource type="Texture2D" uid="uid://b2v2logskpp6x" path="res://Assets/Textures/UI/Tela_Inventario/Capsulas/IconeDaliaEncapsulada.png" id="28_moqel"]
+[ext_resource type="Texture2D" uid="uid://c2sj61jgifxsi" path="res://Assets/Textures/UI/Tela_Inventario/Flores/IconeHeleboro.png" id="29_w8c34"]
+[ext_resource type="Texture2D" uid="uid://f7avi63qghd8" path="res://Assets/Textures/UI/Tela_Inventario/Capsulas/IconeHeleboroEncapsulada.png" id="30_3io1p"]
+[ext_resource type="Texture2D" uid="uid://doa6cqrhcjcwf" path="res://Assets/Textures/UI/Tela_Inventario/Flores/IconeCamelia.png" id="33_h6woi"]
+[ext_resource type="Texture2D" uid="uid://pl7w5ah0nhfg" path="res://Assets/Textures/UI/Tela_Inventario/Capsulas/IconeCameliaEncapsulada.png" id="34_tsgo0"]
+[ext_resource type="Texture2D" uid="uid://dqw80r6ltr4dg" path="res://Assets/Textures/UI/Tela_Inventario/Flores/IconePrimula.png" id="35_ysnih"]
+[ext_resource type="Texture2D" uid="uid://bl5c5d1v0kw06" path="res://Assets/Textures/UI/Tela_Inventario/Capsulas/IconePrimulaEncapsulada.png" id="36_3wvdf"]
+[ext_resource type="Texture2D" uid="uid://nuvgmd4eqiu" path="res://Assets/Textures/UI/Tela_Inventario/Flores/IconeIris.png" id="43_qgot5"]
+[ext_resource type="Texture2D" uid="uid://cvofx6hxqowjg" path="res://Assets/Textures/UI/Tela_Inventario/Capsulas/IconeIrisEncapsulada.png" id="icone_iris_encapsulada"]
 [ext_resource type="Texture2D" uid="uid://bsf65kifwubj1" path="res://Assets/Textures/UI/Tela_Inventario/Capsulas/IconeRamo.png" id="icone_ramos_real"]
 [ext_resource type="Texture2D" uid="uid://bpxte1ejwo1sw" path="res://Assets/Textures/UI/Tela_Inventario/Frutas/IconeFrutaD.png" id="img_catalogo_00"]
 [ext_resource type="Texture2D" uid="uid://cfy7044wa7c0v" path="res://Assets/Textures/UI/Tela_Inventario/Frutas/IconeFrutaA.png" id="img_catalogo_01"]
@@ -15,36 +31,20 @@
 [ext_resource type="Texture2D" uid="uid://choed8nxcwivh" path="res://Assets/Textures/UI/Tela_Inventario/Capsulas/IconeLavandaEncapsulada.png" id="img_catalogo_11"]
 [ext_resource type="Texture2D" uid="uid://bcsukofpwlg8e" path="res://Assets/Textures/UI/Tela_Inventario/Flores/IconeCosmos.png" id="img_catalogo_12"]
 [ext_resource type="Texture2D" uid="uid://cw04gukflbou6" path="res://Assets/Textures/UI/Tela_Inventario/Capsulas/IconeCosmosEncapsulada.png" id="img_catalogo_13"]
-[ext_resource type="Texture2D" uid="uid://b1yxctbhqusmp" path="res://Assets/Textures/UI/Tela_Inventario/Flores/IconeLótus.png" id="img_catalogo_14"]
-[ext_resource type="Texture2D" uid="uid://ca3fbefj425nn" path="res://Assets/Textures/UI/Tela_Inventario/Capsulas/IconeLótusEncapsulada.png" id="img_catalogo_15"]
-[ext_resource type="Texture2D" uid="uid://sao5lpawlpdl" path="res://Assets/Textures/UI/Tela_Inventario/Flores/IconeLírio.png" id="img_catalogo_16"]
-[ext_resource type="Texture2D" uid="uid://cv084304ss3ws" path="res://Assets/Textures/UI/Tela_Inventario/Capsulas/IconeLírioEncapsulada.png" id="img_catalogo_17"]
 [ext_resource type="Texture2D" uid="uid://iqsys4phhm1a" path="res://Assets/Textures/UI/Tela_Inventario/Flores/IconeViola.png" id="img_catalogo_18"]
 [ext_resource type="Texture2D" uid="uid://daxclrss1lb44" path="res://Assets/Textures/UI/Tela_Inventario/Capsulas/IconeViolaEncapsulada.png" id="img_catalogo_19"]
-[ext_resource type="Texture2D" uid="uid://dgirpf6h3u3jo" path="res://Assets/Textures/UI/Tela_Inventario/Flores/IconeCólquico.png" id="img_catalogo_20"]
-[ext_resource type="Texture2D" uid="uid://cnwx6ghnh0kgd" path="res://Assets/Textures/UI/Tela_Inventario/Capsulas/IconeCólquicoEncapsulada.png" id="img_catalogo_21"]
 [ext_resource type="Texture2D" uid="uid://lkewqrlkadsp" path="res://Assets/Textures/UI/Tela_Inventario/Flores/IconePrincesa.png" id="img_catalogo_22"]
 [ext_resource type="Texture2D" uid="uid://dx85bn865edir" path="res://Assets/Textures/UI/Tela_Inventario/Capsulas/IconePrincesaEncapsulada.png" id="img_catalogo_23"]
 [ext_resource type="Texture2D" uid="uid://cpo561mucpkp4" path="res://Assets/Textures/UI/Tela_Inventario/Flores/IconeAzaleia.png" id="img_catalogo_24"]
 [ext_resource type="Texture2D" uid="uid://8d8paamoewfq" path="res://Assets/Textures/UI/Tela_Inventario/Capsulas/IconeAzaleiaEncapsulada.png" id="img_catalogo_25"]
-[ext_resource type="Texture2D" uid="uid://dh2npg76l16k1" path="res://Assets/Textures/UI/Tela_Inventario/Flores/IconeDália.png" id="img_catalogo_26"]
-[ext_resource type="Texture2D" uid="uid://b2v2logskpp6x" path="res://Assets/Textures/UI/Tela_Inventario/Capsulas/IconeDáliaEncapsulada.png" id="img_catalogo_27"]
-[ext_resource type="Texture2D" uid="uid://c2sj61jgifxsi" path="res://Assets/Textures/UI/Tela_Inventario/Flores/IconeHeléboro.png" id="img_catalogo_28"]
-[ext_resource type="Texture2D" uid="uid://f7avi63qghd8" path="res://Assets/Textures/UI/Tela_Inventario/Capsulas/IconeHeléboroEncapsulada.png" id="img_catalogo_29"]
 [ext_resource type="Texture2D" uid="uid://u0dpkwgpmerj" path="res://Assets/Textures/UI/Tela_Inventario/Flores/IconeCiclame.png" id="img_catalogo_30"]
 [ext_resource type="Texture2D" uid="uid://c0kuo7c5dbhok" path="res://Assets/Textures/UI/Tela_Inventario/Capsulas/IconeCiclameEncapsulada.png" id="img_catalogo_31"]
-[ext_resource type="Texture2D" uid="uid://doa6cqrhcjcwf" path="res://Assets/Textures/UI/Tela_Inventario/Flores/IconeCamélia.png" id="img_catalogo_32"]
-[ext_resource type="Texture2D" uid="uid://pl7w5ah0nhfg" path="res://Assets/Textures/UI/Tela_Inventario/Capsulas/IconeCaméliaEncapsulada.png" id="img_catalogo_33"]
-[ext_resource type="Texture2D" uid="uid://dqw80r6ltr4dg" path="res://Assets/Textures/UI/Tela_Inventario/Flores/IconePrímula.png" id="img_catalogo_34"]
-[ext_resource type="Texture2D" uid="uid://bl5c5d1v0kw06" path="res://Assets/Textures/UI/Tela_Inventario/Capsulas/IconePrímulaEncapsulada.png" id="img_catalogo_35"]
 [ext_resource type="Texture2D" uid="uid://ktccg6p0o6tx" path="res://Assets/Textures/UI/Tela_Inventario/Flores/IconeFlocoNeve.png" id="img_catalogo_36"]
 [ext_resource type="Texture2D" uid="uid://dmlekjyt3u52y" path="res://Assets/Textures/UI/Tela_Inventario/Capsulas/IconeFlocoNeveEncapsulada.png" id="img_catalogo_37"]
 [ext_resource type="Texture2D" uid="uid://bsvfl7p22vylu" path="res://Assets/Textures/UI/Tela_Inventario/Flores/IconeTulipa.png" id="img_catalogo_38"]
 [ext_resource type="Texture2D" uid="uid://c6ets6p7vh7j7" path="res://Assets/Textures/UI/Tela_Inventario/Capsulas/IconeTulipaEncapsulada.png" id="img_catalogo_39"]
 [ext_resource type="Texture2D" uid="uid://dfa4nhb7jch5v" path="res://Assets/Textures/UI/Tela_Inventario/Flores/IconeMuguet.png" id="img_catalogo_40"]
 [ext_resource type="Texture2D" uid="uid://bpwr5f25itkki" path="res://Assets/Textures/UI/Tela_Inventario/Capsulas/IconeMuguetEncapsulada.png" id="img_catalogo_41"]
-[ext_resource type="Texture2D" uid="uid://nuvgmd4eqiu" path="res://Assets/Textures/UI/Tela_Inventario/Flores/IconenÍris.png" id="img_catalogo_42"]
-[ext_resource type="Texture2D" uid="uid://pgq4mm776ium" path="res://Assets/Textures/UI/Tela_Inventario/Capsulas/IconenÍrisEncapsulada.png" id="img_catalogo_43"]
 [ext_resource type="Texture2D" uid="uid://dc4tyjc0766ou" path="res://Assets/Textures/UI/Tela_Inventario/Flores/IconeNarciso.png" id="img_catalogo_44"]
 [ext_resource type="Texture2D" uid="uid://5qktokdmo7xg" path="res://Assets/Textures/UI/Tela_Inventario/Capsulas/IconeNarcisoEncapsulada.png" id="img_catalogo_45"]
 [ext_resource type="Texture2D" uid="uid://cykcptr7j3y5x" path="res://Assets/Textures/UI/Tela_Inventario/Flores/IconeSakura.png" id="img_catalogo_46"]
@@ -229,7 +229,7 @@ resource_name = "Lótus"
 script = ExtResource("2")
 id = &"FlorLotus"
 nome = "Lótus"
-icone = ExtResource("img_catalogo_14")
+icone = ExtResource("15_qwg50")
 arquivo_icone = "InventarioLotus"
 subtitulo = "Renascimento • Pureza • Superação"
 descricao = "Flor do verão. 
@@ -244,7 +244,7 @@ resource_name = "Lótus encapsulada"
 script = ExtResource("2")
 id = &"EncapsuladaLotus"
 nome = "Lótus encapsulada"
-icone = ExtResource("img_catalogo_15")
+icone = ExtResource("16_h5cij")
 arquivo_icone = "InventarioCapsulaLotus"
 subtitulo = "Renascimento • Pureza • Superação"
 descricao = "Flor preservada em cápsula. 
@@ -259,7 +259,7 @@ resource_name = "Lírio"
 script = ExtResource("2")
 id = &"FlorLirio"
 nome = "Lírio"
-icone = ExtResource("img_catalogo_16")
+icone = ExtResource("17_m8ohd")
 arquivo_icone = "InventarioLirio"
 subtitulo = "Pureza • Nobreza • Esperança"
 descricao = "Flor do verão.
@@ -274,7 +274,7 @@ resource_name = "Lírio encapsulada"
 script = ExtResource("2")
 id = &"EncapsuladaLirio"
 nome = "Lírio encapsulada"
-icone = ExtResource("img_catalogo_17")
+icone = ExtResource("18_07jaj")
 arquivo_icone = "InventarioCapsulaLirio"
 subtitulo = "Pureza • Nobreza • Esperança"
 descricao = "Flor preservada em cápsula. 
@@ -319,7 +319,7 @@ resource_name = "Cólquico"
 script = ExtResource("2")
 id = &"FlorColquico"
 nome = "Cólquico"
-icone = ExtResource("img_catalogo_20")
+icone = ExtResource("21_8aiyf")
 arquivo_icone = "InventarioColquico"
 subtitulo = "Mistério • Resistência • Renovação"
 descricao = "Flor do outono. 
@@ -334,7 +334,7 @@ resource_name = "Cólquico encapsulada"
 script = ExtResource("2")
 id = &"EncapsuladaColquico"
 nome = "Cólquico encapsulada"
-icone = ExtResource("img_catalogo_21")
+icone = ExtResource("22_yffhr")
 arquivo_icone = "InventarioCapsulaColquico"
 subtitulo = "Mistério • Resistência • Renovação"
 descricao = "Flor preservada em cápsula. 
@@ -409,7 +409,7 @@ resource_name = "Dália"
 script = ExtResource("2")
 id = &"FlorDalia"
 nome = "Dália"
-icone = ExtResource("img_catalogo_26")
+icone = ExtResource("27_8vu7g")
 arquivo_icone = "InventarioDalia"
 subtitulo = "Força • Elegância • Gratidão"
 descricao = "Flor do outono. 
@@ -424,7 +424,7 @@ resource_name = "Dália encapsulada"
 script = ExtResource("2")
 id = &"EncapsuladaDalia"
 nome = "Dália encapsulada"
-icone = ExtResource("img_catalogo_27")
+icone = ExtResource("28_moqel")
 arquivo_icone = "InventarioCapsulaDalia"
 subtitulo = "Força • Elegância • Gratidão"
 descricao = "Flor preservada em cápsula. 
@@ -439,7 +439,7 @@ resource_name = "Heléboro"
 script = ExtResource("2")
 id = &"FlorHeleboro"
 nome = "Heléboro"
-icone = ExtResource("img_catalogo_28")
+icone = ExtResource("29_w8c34")
 arquivo_icone = "InventarioHeleboro"
 subtitulo = "Resistência • Esperança • Proteção"
 descricao = "Flor do inverno. 
@@ -454,7 +454,7 @@ resource_name = "Heléboro encapsulada"
 script = ExtResource("2")
 id = &"EncapsuladaHeleboro"
 nome = "Heléboro encapsulada"
-icone = ExtResource("img_catalogo_29")
+icone = ExtResource("30_3io1p")
 arquivo_icone = "InventarioCapsulaHeleboro"
 subtitulo = "Resistência • Esperança • Proteção"
 descricao = "Flor preservada em cápsula. 
@@ -499,7 +499,7 @@ resource_name = "Camélia"
 script = ExtResource("2")
 id = &"FlorCamelia"
 nome = "Camélia"
-icone = ExtResource("img_catalogo_32")
+icone = ExtResource("33_h6woi")
 arquivo_icone = "InventarioCamelia"
 subtitulo = "Admiração • Beleza • Dedicação"
 descricao = "Flor do inverno. 
@@ -514,7 +514,7 @@ resource_name = "Camélia encapsulada"
 script = ExtResource("2")
 id = &"EncapsuladaCamelia"
 nome = "Camélia encapsulada"
-icone = ExtResource("img_catalogo_33")
+icone = ExtResource("34_tsgo0")
 arquivo_icone = "InventarioCapsulaCamelia"
 subtitulo = "Admiração • Beleza • Dedicação"
 descricao = "Flor preservada em cápsula. 
@@ -529,7 +529,7 @@ resource_name = "Prímula"
 script = ExtResource("2")
 id = &"FlorPrimula"
 nome = "Prímula"
-icone = ExtResource("img_catalogo_34")
+icone = ExtResource("35_ysnih")
 arquivo_icone = "InventarioPrimula"
 subtitulo = "Começo • Juventude • Esperança"
 descricao = "Flor do inverno. 
@@ -544,7 +544,7 @@ resource_name = "Prímula encapsulada"
 script = ExtResource("2")
 id = &"EncapsuladaPrimula"
 nome = "Prímula encapsulada"
-icone = ExtResource("img_catalogo_35")
+icone = ExtResource("36_3wvdf")
 arquivo_icone = "InventarioCapsulaPrimula"
 subtitulo = "Começo • Juventude • Esperança"
 descricao = "Flor preservada em cápsula. 
@@ -649,7 +649,7 @@ resource_name = "Íris"
 script = ExtResource("2")
 id = &"FlorIris"
 nome = "Íris"
-icone = ExtResource("img_catalogo_42")
+icone = ExtResource("43_qgot5")
 arquivo_icone = "InventarioIris"
 subtitulo = "Sabedoria • Coragem • Esperança"
 descricao = "Flor da primavera. 
@@ -664,7 +664,7 @@ resource_name = "Íris encapsulada"
 script = ExtResource("2")
 id = &"EncapsuladaIris"
 nome = "Íris encapsulada"
-icone = ExtResource("img_catalogo_43")
+icone = ExtResource("icone_iris_encapsulada")
 arquivo_icone = "InventarioCapsulaIris"
 subtitulo = "Sabedoria • Coragem • Esperança"
 descricao = "Flor preservada em cápsula. 

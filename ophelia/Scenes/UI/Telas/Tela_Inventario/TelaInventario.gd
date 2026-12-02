@@ -103,6 +103,7 @@ var _mensagem_aviso: String = ""
 @onready var _descricao_informacao: Label = $Painel/Informacao/Texto/Descricao
 var _slots: Array[SlotInventarioOphelia] = []
 var _selecionado: SlotInventarioOphelia
+var _transferir_pilha_inteira: bool = false
 var _hover: SlotInventarioOphelia
 var _pausa_propria: bool = false
 var _transitando: bool = false
@@ -548,16 +549,23 @@ func _atualizar() -> void:
 
 		var dados: Dictionary = dados_slot(slot)
 		var item: DadosItemOphelia = inventario.catalogo.obter(dados.get("id", &""))
-		var bloqueado: bool = slot.local == "oficina" and inventario.entrada_bloqueada(slot.indice)
+		var bloqueado: bool = (slot.local == "oficina" and inventario.entrada_bloqueada(slot.indice)) or (slot.local == "resultado" and int(inventario.consultar(&"resultado", 0).get("quantidade", 0)) == 0)
 		slot.apresentar(dados, item, slot == _selecionado, bloqueado)
 
 	var atual: Dictionary = inventario.receita()
+	var receita_valida: bool = not atual.is_empty()
+	# Os sinais visuais + e = só acendem com uma receita válida.
+	var soma: CanvasItem = oficina.get_node_or_null("HBoxContainer/TextureRect") as CanvasItem
+	var igual: CanvasItem = oficina.get_node_or_null("HBoxContainer/TextureRect2") as CanvasItem
+	if soma != null:
+		soma.modulate.a = 1.0 if receita_valida else 0.30
+	if igual != null:
+		igual.modulate.a = 1.0 if receita_valida else 0.30
 	montar.definir_disponivel(atual.get("acao", &"") == &"Montar")
 	encapsular.definir_disponivel(atual.get("acao", &"") == &"Encapsular")
 	var flor_pronta: DadosItemOphelia = inventario.flor_para_catalogar()
-	# Catalogar continua clicável mesmo sem flor: assim explica o motivo em vez de ignorar o clique.
-	# Com flor em Resultado ou Oficina, o mesmo botão registra a espécie no slot ativo.
-	catalogar.definir_disponivel(true)
+	# Só pode catalogar quando existe uma flor encapsulada na oficina/resultado.
+	catalogar.definir_disponivel(flor_pronta != null)
 	if flor_pronta == null:
 		catalogar.tooltip_text = ""
 	elif EstadoPartida.partida == null:
@@ -566,17 +574,47 @@ func _atualizar() -> void:
 		catalogar.tooltip_text = ""
 	else:
 		catalogar.tooltip_text = ""
+	if not is_instance_valid(_selecionado):
+		_transferir_pilha_inteira = false
 	_mostrar_informacao(_hover if is_instance_valid(_hover) else _selecionado)
 
 # Selecionar um espaço
 # ---------------------
 # Mantém a imagem de informação e a borda do objeto escolhido.
 func selecionar(slot: SlotInventarioOphelia) -> void:
+	if _transitando:
+		return
+	# A lixeira chama selecionar(null) apos descartar para limpar a selecao.
+	if slot != null and (not is_instance_valid(slot) or slot.disabled):
+		return
+	_selecionado = slot
+	_transferir_pilha_inteira = false
+	if slot == null:
+		_hover = null
+	_atualizar()
 
-	if not _transitando:
-
-		_selecionado = slot
-		_atualizar()
+# Transferir com cliques: selecionar item, clicar no destino vazio.
+# Clique simples = 1 unidade; duplo clique no item = pilha inteira.
+func clique_slot(slot: SlotInventarioOphelia, duplo_clique: bool = false) -> void:
+	if _transitando or not is_instance_valid(inventario) or slot.disabled:
+		return
+	var dados_destino: Dictionary = inventario.consultar(StringName(slot.local), slot.indice)
+	if is_instance_valid(_selecionado) and _selecionado != slot:
+		var dados_origem: Dictionary = inventario.consultar(StringName(_selecionado.local), _selecionado.indice)
+		if int(dados_origem.get("quantidade", 0)) > 0 and int(dados_destino.get("quantidade", 0)) == 0:
+			var unidades: int = int(dados_origem["quantidade"]) if (_transferir_pilha_inteira or duplo_clique) else 1
+			if inventario.mover_quantidade(StringName(_selecionado.local), _selecionado.indice, StringName(slot.local), slot.indice, unidades):
+				_transferir_pilha_inteira = false
+				# Seleção continua na origem enquanto houver unidades para distribuir.
+				var restante: Dictionary = inventario.consultar(StringName(_selecionado.local), _selecionado.indice)
+				if int(restante.get("quantidade", 0)) <= 0:
+					_selecionado = slot
+				_atualizar()
+				return
+	# Duplo clique no item seleciona todas as unidades para a próxima transferência.
+	_selecionado = slot
+	_transferir_pilha_inteira = duplo_clique
+	_atualizar()
 
 # Inspecionar temporariamente
 # ---------------------
@@ -610,9 +648,12 @@ func _mostrar_informacao(slot: SlotInventarioOphelia) -> void:
 		elif not _mensagem_aviso.is_empty():
 			informacao.texture = null
 			_texto_informacao.show()
-			_titulo_informacao.text = "CATÁLOGO"
+			# Manter o padrão do painel: título e subtítulo em seus lugares,
+			# mensagem na área normal de descrição, alinhada ao topo.
+			_titulo_informacao.text = "Informação"
 			_subtitulo_informacao.text = ""
 			_descricao_informacao.text = _mensagem_aviso
+			_descricao_informacao.vertical_alignment = VERTICAL_ALIGNMENT_TOP
 		return
 
 	var item: DadosItemOphelia = null
@@ -649,6 +690,7 @@ func _exibir_texto(item: DadosItemOphelia) -> void:
 	informacao.texture = null
 	_texto_informacao.show()
 	_subtitulo_informacao.show()
+	_descricao_informacao.vertical_alignment = VERTICAL_ALIGNMENT_TOP
 
 	if item == null:
 
@@ -859,6 +901,7 @@ func _desselecionar_fora_dos_slots() -> void:
 			return
 
 	_selecionado = null
+	_transferir_pilha_inteira = false
 	_hover = null
 	_atualizar()
 

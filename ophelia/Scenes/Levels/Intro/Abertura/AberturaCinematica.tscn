@@ -1,6 +1,5 @@
 [gd_scene format=3 uid="uid://70fkh83irsbe"]
 
-[ext_resource type="PackedScene" path="res://Scenes/Cenarios/Backgrounds/VeraoHolografico/FundoVeraoHolografico.tscn" id="1_6m8mg"]
 [ext_resource type="PackedScene" path="res://Scenes/Levels/Intro/Abertura/PlataformasAbertura.tscn" id="1_plat"]
 [ext_resource type="Texture2D" uid="uid://byvkat8qyxlgx" path="res://Assets/Caixa/Frame 73.svg" id="1_v8cy2"]
 [ext_resource type="Script" uid="uid://7gaqo2a00wxo" path="res://Scenes/Levels/Intro/Abertura/TrajetoriaVoo.gd" id="2_traj"]
@@ -17,15 +16,6 @@ _data = {
 point_count = 9
 
 [node name="AberturaCinematica" type="Node2D" unique_id=834819241]
-
-[node name="FundoVeraoHolografico" parent="." unique_id=2094610002 instance=ExtResource("1_6m8mg")]
-paleta = 3
-brilhos_quantidade = 50
-brilhos_tamanho = 0.4
-brilhos_intensidade = 0.31
-brilhos_concentracao = 0.05
-brilhos_semente = 5020
-mostrar_nuvens = false
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1481475744]
 position = Vector2(7200, 1272)

@@ -1,0 +1,24 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://Scenes/Cameras/AreaDestaqueEnquadramento.gd" id="1_area"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_area"]
+resource_local_to_scene = true
+size = Vector2(1600, 900)
+
+[node name="AreaDestaqueEnquadramento" type="Area2D"]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_area")
+tamanho_area = Vector2(1600, 900)
+centralizar_na_area = false
+margem = 0.0
+suavidade = 2.0
+enquadrar = 2
+modo_zoom = 3
+margem_horizontal = 0.0
+margem_vertical = 0.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_area")
+debug_color = Color(0.35, 0.75, 1, 0.18)

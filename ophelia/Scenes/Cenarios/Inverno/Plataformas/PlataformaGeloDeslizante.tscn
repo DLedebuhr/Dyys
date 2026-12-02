@@ -1,0 +1,54 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://Scenes/Cenarios/Inverno/Plataformas/PlataformaGeloDeslizante.gd" id="1_script"]
+
+[sub_resource type="Gradient" id="Gradient_rastro"]
+offsets = PackedFloat32Array(0, 1)
+colors = PackedColorArray(0.85, 0.95, 1, 0.9, 0.6, 0.85, 1, 0)
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_aditivo"]
+blend_mode = 1
+
+[node name="PlataformaGeloDeslizante" type="AnimatableBody2D"]
+collision_layer = 1
+collision_mask = 5
+sync_to_physics = true
+script = ExtResource("1_script")
+
+[node name="Artes" type="Node2D" parent="."]
+
+[node name="Conjunto_01" type="Node2D" parent="Artes"]
+
+[node name="Imagem_01" type="Sprite2D" parent="Artes/Conjunto_01"]
+
+[node name="VisualProvisorio" type="Polygon2D" parent="Artes/Conjunto_01"]
+color = Color(0.62, 0.84, 0.98, 1)
+polygon = PackedVector2Array(-150, -15, 150, -15, 150, 15, -150, 15)
+
+[node name="BrilhoProvisorio" type="Polygon2D" parent="Artes/Conjunto_01"]
+color = Color(0.92, 0.98, 1, 1)
+polygon = PackedVector2Array(-150, -15, 150, -15, 150, -8, -150, -8)
+
+[node name="Colisao_01" type="CollisionPolygon2D" parent="."]
+polygon = PackedVector2Array(-150, -15, 150, -15, 150, 15, -150, 15)
+
+[node name="SensorPouso" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 3
+
+[node name="ZonaSensor" type="CollisionPolygon2D" parent="SensorPouso"]
+polygon = PackedVector2Array(-175, -155, 175, -155, 175, 10, -175, 10)
+
+[node name="Rastro" type="CPUParticles2D" parent="."]
+material = SubResource("CanvasItemMaterial_aditivo")
+position = Vector2(0, 16)
+emitting = false
+amount = 16
+lifetime = 0.6
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 10.0
+initial_velocity_max = 50.0
+scale_amount_min = 2.0
+scale_amount_max = 4.0
+color_ramp = SubResource("Gradient_rastro")

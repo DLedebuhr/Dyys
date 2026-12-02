@@ -35,7 +35,7 @@ func _ready() -> void:
 		push_error("CicloVida deve ser filho da OPHELIA e receber Vitalidade.")
 		return
 
-	for caminho in ["Visual/SpritePersonagem", "Visual/Asas", "Visual/Sombra", "Visual/FitaTras", "Visual/FitaFrente", "Visual/PontaTras", "Visual/PontaFrente", "Visual/EfeitosTras", "Lenco"]:
+	for caminho in ["Visual/SpritePersonagem", "Visual/Asas", "Visual/Sombra", "Visual/FitaTras", "Visual/FitaFrente", "Visual/FitaTras/PontaTras", "Visual/FitaFrente/PontaFrente", "Visual/EfeitosTras", "Lenco"]:
 
 		var visual: CanvasItem = _corpo.get_node_or_null(caminho) as CanvasItem
 
@@ -162,11 +162,13 @@ func _soltar_inventario() -> void:
 	if bolsa == null or not bolsa.has_method("retirar_na_morte"):
 		return
 	var total_flores: int = int(bolsa.call("contar_flores_comuns")) if bolsa.has_method("contar_flores_comuns") else 0
-	var itens: Array = bolsa.call("retirar_na_morte")
+	# O chapéu na cabeça protege as flores, mas outros itens caem.
+	var com_chapeu: bool = bool(_corpo.get("usando_chapeu"))
+	var itens: Array = bolsa.call("retirar_na_morte", com_chapeu)
 	var mundo: Node = get_tree().current_scene
 	if mundo == null:
 		mundo = get_tree().root
-	if total_flores > 0:
+	if total_flores > 0 and not com_chapeu:
 		var petalas: Node2D = FLORES_QUEBRADAS.new()
 		petalas.call("configurar", total_flores)
 		mundo.add_child(petalas)

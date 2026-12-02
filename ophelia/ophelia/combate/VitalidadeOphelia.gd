@@ -115,6 +115,25 @@ func receber_dano(quantidade: float, origem: Vector2 = Vector2.ZERO, defendendo:
 
 	return true
 
+# Matar por perigo ambiental
+# ---------------------
+# Usado pelo congelamento do Inverno: ignora escudo e invulnerabilidade, mas segue o mesmo caminho
+# da morte comum (vida_alterada, dano_recebido, morreu -> CicloVida/checkpoint/chapéu).
+func matar(origem: Vector2 = Vector2.ZERO) -> bool:
+
+	if not esta_viva():
+
+		return false
+
+	var anterior: float = vida_atual
+	vida_atual = 0.0
+	_invulnerabilidade = invulnerabilidade_apos_dano
+	_zerar_recuperacao()
+	vida_alterada.emit(vida_atual, vida_maxima)
+	dano_recebido.emit(anterior, origem)
+	morreu.emit()
+	return true
+
 # Curar
 # ---------------------
 # Recupera a rotina deste componente.

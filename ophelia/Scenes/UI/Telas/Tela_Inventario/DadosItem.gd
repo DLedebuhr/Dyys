@@ -1,7 +1,7 @@
 class_name DadosItemOphelia
 extends Resource
 
-enum Tipo { FRUTA, RAMO, CAPSULA, CAPSULA_SEIVA, FLOR, FLOR_ENCAPSULADA }
+enum Tipo { FRUTA, RAMO, CAPSULA, CAPSULA_SEIVA, FLOR, FLOR_ENCAPSULADA, FLOR_MURCHA }
 
 @export var id: StringName
 @export var nome: String
@@ -20,7 +20,7 @@ enum Tipo { FRUTA, RAMO, CAPSULA, CAPSULA_SEIVA, FLOR, FLOR_ENCAPSULADA }
 # Frutas, ramos e flores da mesma espécie empilham; cápsulas e flores preservadas não.
 func pode_empilhar() -> bool:
 
-	return tipo in [Tipo.FRUTA, Tipo.RAMO, Tipo.FLOR]
+	return tipo in [Tipo.FRUTA, Tipo.RAMO, Tipo.FLOR, Tipo.FLOR_MURCHA]
 
 # Obter a capacidade da pilha
 # ---------------------

@@ -1,10 +1,13 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://ctceiuakhvwvy"]
 
-[ext_resource type="Script" path="res://Scenes/Cenarios/Backgrounds/Outono/FundoOutono.gd" id="1_fundo"]
-[ext_resource type="Shader" path="res://Scenes/Cenarios/Backgrounds/Outono/FundoOutono.gdshader" id="2_shader"]
-[ext_resource type="Script" path="res://Scenes/Cenarios/Backgrounds/Outono/NuvensOutono.gd" id="3_nuvens"]
-[ext_resource type="Script" path="res://Scenes/Cenarios/Backgrounds/Outono/Brisas/GerenciadorBrisas.gd" id="4_brisas"]
-[ext_resource type="Shader" path="res://Scenes/Cenarios/Backgrounds/Outono/FundoOutonoRaios.gdshader" id="5_raios"]
+[ext_resource type="Script" uid="uid://ueis6o4uqleq" path="res://Scenes/Cenarios/Backgrounds/Outono/FundoOutono.gd" id="1_fundo"]
+[ext_resource type="Shader" uid="uid://dgje1waqc4evp" path="res://Scenes/Cenarios/Backgrounds/Outono/FundoOutono.gdshader" id="2_shader"]
+[ext_resource type="Script" uid="uid://ccq176r7wjkum" path="res://Scenes/Cenarios/Backgrounds/Outono/NuvensOutono.gd" id="3_nuvens"]
+[ext_resource type="Script" uid="uid://jc8oa2eeuckm" path="res://Scenes/Cenarios/Backgrounds/Outono/Folhas/FolhasCaindoOutono.gd" id="4_folhas"]
+[ext_resource type="Shader" uid="uid://cl06pslxvm8dw" path="res://Scenes/Cenarios/Backgrounds/Outono/FundoOutonoRaios.gdshader" id="5_raios"]
+[ext_resource type="Texture2D" uid="uid://c1gj6kh7kup0r" path="res://Scenes/Cenarios/Backgrounds/Outono/Recursos/Folhas/FolhasDesfocadas_Longe.png" id="6_longe"]
+[ext_resource type="Texture2D" uid="uid://cyuhj4ydluetu" path="res://Scenes/Cenarios/Backgrounds/Outono/Recursos/Folhas/FolhasDesfocadas_Meio.png" id="7_meio"]
+[ext_resource type="Texture2D" uid="uid://b86wjh137cdig" path="res://Scenes/Cenarios/Backgrounds/Outono/Recursos/Folhas/FolhasDesfocadas_Perto.png" id="8_perto"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_ceu"]
 resource_local_to_scene = true
@@ -32,43 +35,61 @@ shader_parameter/velocidade = 0.02
 resource_local_to_scene = true
 shader = ExtResource("5_raios")
 shader_parameter/luz_uv = Vector2(0.22, 0.14)
-shader_parameter/cor = Color(1, 0.9098039, 0.80784315, 1)
-shader_parameter/intensidade = 0.5
-shader_parameter/quantidade = 9.0
-shader_parameter/alcance = 1.6
-shader_parameter/largura = 0.45
+shader_parameter/tamanho = 0.9
+shader_parameter/difusao = 0.75
+shader_parameter/halo_intensidade = 0.5
+shader_parameter/nucleo_visivel = 0.08
+shader_parameter/cor_nucleo = Color(1, 0.9098039, 0.80784315, 1)
+shader_parameter/cor_halo = Color(1, 0.81960785, 0.6156863, 1)
+shader_parameter/cor_borda = Color(1, 0.70980394, 0.39215687, 1)
+shader_parameter/raios_finos_intensidade = 0.16
+shader_parameter/raios_finos_quantidade = 40.0
+shader_parameter/raios_intensidade = 0.4
+shader_parameter/raios_quantidade = 9.0
+shader_parameter/raios_alcance = 1.6
+shader_parameter/raios_largura = 0.45
+shader_parameter/pulsacao = 0.012
 shader_parameter/velocidade = 0.06
 
-[node name="FundoOutono" type="Node2D"]
+[node name="FundoOutono" type="Node2D" unique_id=1311920859]
 script = ExtResource("1_fundo")
 
-[node name="Camada" type="CanvasLayer" parent="."]
+[node name="Camada" type="CanvasLayer" parent="." unique_id=1249225476]
 layer = -100
 
-[node name="Ceu" type="ColorRect" parent="Camada"]
+[node name="Ceu" type="ColorRect" parent="Camada" unique_id=1669972903]
 material = SubResource("ShaderMaterial_ceu")
 offset_right = 1920.0
 offset_bottom = 1080.0
 mouse_filter = 2
 
-[node name="NuvensFundo" type="Node2D" parent="Camada"]
+[node name="NuvensFundo" type="Node2D" parent="Camada" unique_id=528849412]
 script = ExtResource("3_nuvens")
 
-[node name="Raios" type="ColorRect" parent="Camada"]
+[node name="Raios" type="ColorRect" parent="Camada" unique_id=1715934275]
 material = SubResource("ShaderMaterial_raios")
 offset_right = 1920.0
 offset_bottom = 1080.0
 mouse_filter = 2
 
-[node name="NuvensFrente" type="Node2D" parent="Camada"]
+[node name="FolhasLonge" type="Node2D" parent="Camada" unique_id=105625963]
+script = ExtResource("4_folhas")
+textura = ExtResource("6_longe")
+
+[node name="NuvensFrente" type="Node2D" parent="Camada" unique_id=312523789]
 script = ExtResource("3_nuvens")
 
-[node name="Particulas" type="CPUParticles2D" parent="Camada"]
+[node name="FolhasMeio" type="Node2D" parent="Camada" unique_id=367063949]
+script = ExtResource("4_folhas")
+textura = ExtResource("7_meio")
+
+[node name="Particulas" type="CPUParticles2D" parent="Camada" unique_id=1076835018]
 amount = 26
 lifetime = 16.0
 preprocess = 16.0
 
-[node name="Brisas" type="Node2D" parent="."]
-script = ExtResource("4_brisas")
+[node name="CamadaPerto" type="CanvasLayer" parent="." unique_id=1004782437]
 
-[node name="RegioesSurgimento" type="Node2D" parent="Brisas"]
+[node name="FolhasPerto" type="Node2D" parent="CamadaPerto" unique_id=1974439192]
+script = ExtResource("4_folhas")
+textura = ExtResource("8_perto")

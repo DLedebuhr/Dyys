@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://3hvxmelx2uk8"]
 
 [ext_resource type="Script" uid="uid://s27fd4uf6ipq" path="res://Scenes/Interactables/Flowers/Lirio/Lirio.gd" id="1"]
-[ext_resource type="Texture2D" uid="uid://d16adc7vkwa6l" path="res://Assets/Textures/FlowersSVG/Lirio/IconeLírio.svg" id="2"]
+[ext_resource type="Texture2D" uid="uid://d16adc7vkwa6l" path="res://Assets/Textures/FlowersSVG/Lirio/IconeLirio.svg" id="2"]
 
 [sub_resource type="Curve" id="Curve_caule"]
 _data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.37), 0.0, 0.0, 0, 0]

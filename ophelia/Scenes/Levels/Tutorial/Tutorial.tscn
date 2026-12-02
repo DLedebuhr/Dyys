@@ -1,34 +1,238 @@
 [gd_scene format=3 uid="uid://c052x6e6h51bf"]
 
 [ext_resource type="PackedScene" uid="uid://cn288il5ik5ex" path="res://Ophelia/OPHELIA.tscn" id="1_lxekj"]
+[ext_resource type="PackedScene" path="res://Scenes/Cenarios/Backgrounds/VeraoHolografico/AzulRoxo/FundoVeraoAzulRoxo.tscn" id="1_vfgic"]
 [ext_resource type="PackedScene" uid="uid://blnfiruyo4s28" path="res://addons/grid_display/grid_display_scene.tscn" id="2_vfgic"]
+[ext_resource type="PackedScene" path="res://Scenes/Cameras/CameraSuave.tscn" id="3_mfuuk"]
+[ext_resource type="PackedScene" path="res://Scenes/UI/Telas/Interfaces_Tutorial/InterfacesTutorial.tscn" id="3_waqsb"]
+[ext_resource type="PackedScene" uid="uid://dfkpxtiife8df" path="res://Scenes/Levels/Tutorial/Janela/JanelaLuz.tscn" id="4_3s720"]
+[ext_resource type="Texture2D" uid="uid://daqd0q7og01p6" path="res://Assets/Textures/Levels/Tutorial/Cenario/ParedeJanela.svg" id="5_mfuuk"]
+[ext_resource type="Texture2D" uid="uid://dqsjtofw2o3is" path="res://Assets/Textures/Levels/Tutorial/Cenario/Chao.svg" id="5_p4y54"]
+[ext_resource type="Texture2D" uid="uid://ddowjkpof4ye6" path="res://Assets/Textures/Levels/Tutorial/Cenario/Parede.svg" id="5_y2jwb"]
+[ext_resource type="Texture2D" uid="uid://bghhsvaqwqw1b" path="res://Assets/Textures/Levels/Tutorial/Cenario/BordaTotal.svg" id="9_ssa7f"]
+[ext_resource type="Texture2D" uid="uid://cmuyqg058m20u" path="res://Assets/Textures/Levels/Tutorial/Cenario/FundoBuraco.svg" id="10_r035r"]
+[ext_resource type="PackedScene" uid="uid://bm8kco2kcb3y2" path="res://Scenes/Cenarios/Plataformas/Flexivel/PlataformaFlexivel.tscn" id="11_ssa7f"]
+[ext_resource type="PackedScene" path="res://Scenes/Cameras/AreaDestaqueEnquadramento.tscn" id="12_r035r"]
+[ext_resource type="PackedScene" uid="uid://kqvun14pta7y" path="res://Scenes/Interactables/Frutas/GalhoFrutas.tscn" id="13_qdpck"]
+[ext_resource type="Texture2D" uid="uid://68ke4mvwl40s" path="res://Assets/Textures/Interativeis/Frutas/PontaGalho.svg" id="14_waqsb"]
+
+[sub_resource type="Gradient" id="Gradient_ivfkq"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_ludo5"]
+gradient = SubResource("Gradient_ivfkq")
+
+[sub_resource type="Gradient" id="Gradient_2j5o6"]
+offsets = PackedFloat32Array(0, 0.25, 0.5, 0.75, 1)
+colors = PackedColorArray(1, 0.93, 0.8, 1, 0.86, 0.8, 1, 1, 0.78, 1, 0.9, 1, 1, 0.82, 0.9, 1, 1, 0.93, 0.8, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_tngyy"]
+gradient = SubResource("Gradient_2j5o6")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3s720"]
+size = Vector2(3117, 30)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ludo5"]
+size = Vector2(7852, 135)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ivfkq"]
+size = Vector2(378, 1369)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jo4ry"]
+size = Vector2(530, 145)
 
 [node name="Tutorial" type="Node2D" unique_id=1913002924]
 
+[node name="FundoVeraoAzulRoxo" parent="." unique_id=1044464083 instance=ExtResource("1_vfgic")]
+process_priority = 200
+visible = false
+posicao_faixa_2 = 0.12
+posicao_faixa_3 = 1.0
+posicao_faixa_4 = 0.0
+posicao_faixa_5 = 0.735
+posicao_faixa_6 = 1.0
+holo_intensidade = 0.56
+holo_brilho_das_bordas = 1.09
+prisma_alcance = 1.65
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1699734752]
+offset_top = 1257.0
+offset_right = 7855.0
+offset_bottom = 2268.0
+texture = SubResource("GradientTexture2D_ludo5")
+
 [node name="OPHELIA" parent="." unique_id=511665532 instance=ExtResource("1_lxekj")]
-gravidade_multiplicador_queda = 1.5
-coyote_time_limite = 0.15
-jump_buffer_limite = 0.15
-duracao_irritada = 2.0
-duracao_agradecer = 2.0
-espera_maxima_reacao = 3.0
-mascara_sensor = 64
-imprimir_reacoes = true
-quadros_transicao_base = Array[Texture2D]([])
-quadros_transicao_chapeu = Array[Texture2D]([])
-brilho_batida_ativo = true
-deslocamento_pe_batida = Vector2(0, 0)
-quantidade_brilho_batida = 10
-alcance_brilho_batida = 60.0
-duracao_brilho_batida = 0.5
-tamanho_brilho_batida = 0.7
-espalhamento_brilho_batida = 75.0
-limite_fila_acoes = 12
-catalogo_completo = false
+position = Vector2(-139, 803)
+
+[node name="InterfacesTutorial" parent="." unique_id=1966753003 instance=ExtResource("3_waqsb")]
+
+[node name="CameraSuave" parent="." unique_id=1458481086 instance=ExtResource("3_mfuuk")]
+limit_left = 0
+limit_top = 0
+limit_right = 7852
+limit_bottom = 1951
 
 [node name="GridDisplayScene" parent="." unique_id=1376566563 instance=ExtResource("2_vfgic")]
-position = Vector2(0, -6400)
+visible = false
 grid_size = Vector2(500, 100)
 border_color = Color(1, 1, 1, 0.60784316)
 vline_color = Color(1, 1, 1, 0.59607846)
 hline_color = Color(1, 1, 1, 0.5058824)
+
+[node name="Parede1" type="Sprite2D" parent="." unique_id=617889507]
+position = Vector2(765, 690)
+texture = ExtResource("5_y2jwb")
+
+[node name="Parede2" type="Node2D" parent="." unique_id=1151532494]
+position = Vector2(1631, 0)
+
+[node name="JanelaLuz" parent="Parede2" unique_id=9499717 instance=ExtResource("4_3s720")]
+position = Vector2(767, 973)
+largura = 340.0
+altura = 740.0
+espessura_barra = 1.0
+distancia_ate_o_chao = 247.0
+recuo_inicio = 37.0
+forca_sombra_caixilhos = 0.13
+paleta = SubResource("GradientTexture1D_tngyy")
+saturacao_vidro = 0.29
+saturacao_feixe = 0.33
+velocidade_animacao = 1.85
+intensidade_vidro = 2.0
+brilho_externo = 0.73
+tamanho_brilho = 91.0
+
+[node name="ParedeJanela" type="Sprite2D" parent="Parede2" unique_id=637388474]
+position = Vector2(765, 690)
+texture = ExtResource("5_mfuuk")
+
+[node name="Parede3" type="Sprite2D" parent="." unique_id=1275892576]
+position = Vector2(3926, 690)
+texture = ExtResource("5_y2jwb")
+
+[node name="Parede4" type="Node2D" parent="." unique_id=1468947211]
+position = Vector2(4691, 0)
+
+[node name="JanelaLuz" parent="Parede4" unique_id=1356107437 instance=ExtResource("4_3s720")]
+position = Vector2(767, 973)
+largura = 340.0
+altura = 740.0
+espessura_barra = 1.0
+distancia_ate_o_chao = 212.0
+recuo_inicio = 37.0
+forca_sombra_caixilhos = 0.13
+paleta = SubResource("GradientTexture1D_tngyy")
+saturacao_vidro = 0.29
+saturacao_feixe = 0.33
+velocidade_animacao = 1.85
+intensidade_vidro = 2.0
+brilho_externo = 0.73
+tamanho_brilho = 91.0
+
+[node name="ParedeJanela" type="Sprite2D" parent="Parede4" unique_id=698630003]
+position = Vector2(765, 690)
+texture = ExtResource("5_mfuuk")
+
+[node name="Parede5" type="Sprite2D" parent="." unique_id=1364454474]
+position = Vector2(7087, 690)
+texture = ExtResource("5_y2jwb")
+
+[node name="FundoBuraco" type="Sprite2D" parent="." unique_id=456847914]
+position = Vector2(4052, 1530)
+texture = ExtResource("10_r035r")
+
+[node name="Chao" type="StaticBody2D" parent="." unique_id=947066486]
+position = Vector2(3926, 1231)
+collision_mask = 0
+
+[node name="FormaChao2" type="CollisionShape2D" parent="Chao" unique_id=473210147]
+position = Vector2(2368, 0)
+shape = SubResource("RectangleShape2D_3s720")
+
+[node name="FormaChao1" type="CollisionShape2D" parent="Chao" unique_id=1913453875]
+position = Vector2(-2367.5, 0)
+shape = SubResource("RectangleShape2D_3s720")
+
+[node name="FormaChao3" type="CollisionShape2D" parent="Chao" unique_id=1287976525]
+position = Vector2(129, 572)
+shape = SubResource("RectangleShape2D_3s720")
+
+[node name="DesenhoChao" type="Sprite2D" parent="Chao" unique_id=2083277025]
+texture = ExtResource("5_p4y54")
+
+[node name="Buraco" type="StaticBody2D" parent="." unique_id=2140366139]
+
+[node name="CBuraco" type="CollisionPolygon2D" parent="Buraco" unique_id=405304990]
+position = Vector2(3119, 1245)
+polygon = PackedVector2Array(-3, 0, -2, 67, -98, 135, -99, 571, 1964, 571, 1965, 135, 1713, 135, 1616, 68, 1616, 0, 2101, 0, 2100, 706, -232, 707, -232, 0)
+
+[node name="BordaTotal" type="Sprite2D" parent="." unique_id=916436043]
+z_index = 25
+position = Vector2(3926, 975.5)
+texture = ExtResource("9_ssa7f")
+
+[node name="Grade" type="StaticBody2D" parent="." unique_id=884972554]
+visible = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Grade" unique_id=1289212605]
+position = Vector2(3926, 67.5)
+shape = SubResource("RectangleShape2D_ludo5")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Grade" unique_id=1862147860]
+position = Vector2(-544, 675.5)
+shape = SubResource("RectangleShape2D_ivfkq")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="Grade" unique_id=2042875078]
+position = Vector2(-233, 63)
+shape = SubResource("RectangleShape2D_jo4ry")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="Grade" unique_id=2111738828]
+position = Vector2(-242, 1289)
+shape = SubResource("RectangleShape2D_jo4ry")
+
+[node name="CollisionShape2D5" type="CollisionShape2D" parent="Grade" unique_id=1807395748]
+position = Vector2(8361, 681)
+shape = SubResource("RectangleShape2D_ivfkq")
+
+[node name="CollisionShape2D6" type="CollisionShape2D" parent="Grade" unique_id=174876460]
+position = Vector2(8004, 62)
+shape = SubResource("RectangleShape2D_jo4ry")
+
+[node name="CollisionShape2D7" type="CollisionShape2D" parent="Grade" unique_id=539828688]
+position = Vector2(8081, 1291)
+shape = SubResource("RectangleShape2D_jo4ry")
+
+[node name="PlataformaFlexivel" parent="." unique_id=805970801 instance=ExtResource("11_ssa7f")]
+position = Vector2(3440, 997)
+
+[node name="PlataformaFlexivel2" parent="." unique_id=1699060890 instance=ExtResource("11_ssa7f")]
+position = Vector2(3990, 1676)
+
+[node name="AreaDestaqueEnquadramento" parent="." unique_id=2103603991 instance=ExtResource("12_r035r")]
+visible = false
+position = Vector2(3926, 690)
+tamanho_area = Vector2(10000, 1380)
+suavidade = 7.0
+
+[node name="AreaDestaqueEnquadramento2" parent="." unique_id=1726938160 instance=ExtResource("12_r035r")]
+visible = false
+position = Vector2(3702, 1601)
+modo_zoom = 2
+tamanho_area = Vector2(3000, 700)
+suavidade = 6.0
+
+[node name="PlataformaFlexivel3" parent="." unique_id=843073492 instance=ExtResource("11_ssa7f")]
+position = Vector2(3647, 1536)
+
+[node name="PlataformaFlexivel4" parent="." unique_id=2112886568 instance=ExtResource("11_ssa7f")]
+position = Vector2(3306, 1398)
+
+[node name="GalhoFrutas" parent="." unique_id=1250118422 instance=ExtResource("13_qdpck")]
+position = Vector2(4903, 1381)
+quantidade_frutas = 3
+posicoes_frutas = Array[Vector2]([Vector2(0, -40), Vector2(0, -90), Vector2(0, -140)])
+estacao = 1
+comprimento = 281.0
+largura_linha = 1.5
+textura_ponta = ExtResource("14_waqsb")
+tamanho_ponta = 12.0

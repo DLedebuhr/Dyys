@@ -92,6 +92,14 @@ func atualizar(delta: float, progresso_luz: float) -> void:
 	_lenco.call("_acompanhar_origem", origem)
 	_lenco.call("_atualizar_repouso_firme", origem, delta)
 	_lenco.call("_redesenhar_line2d")
+	# A tela congela o jogo; redesenhar os bicos junto da mesma curva.
+	# Caso contrario o Line2D avanca enquanto a ponta fica no quadro anterior.
+	var ponta_traseira: CanvasItem = _jogador.get_node_or_null("Visual/FitaTras/PontaTras") as CanvasItem
+	var ponta_dianteira: CanvasItem = _jogador.get_node_or_null("Visual/FitaFrente/PontaFrente") as CanvasItem
+	if ponta_traseira != null:
+		ponta_traseira.queue_redraw()
+	if ponta_dianteira != null:
+		ponta_dianteira.queue_redraw()
 	_lenco.queue_redraw()
 	var tras: Array = _lenco.get("pontos_tras")
 	var frente: Array = _lenco.get("pontos_frente")

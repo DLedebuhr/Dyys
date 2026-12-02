@@ -143,7 +143,7 @@ func _processar_planar() -> void:
 
 	var pode_planar: bool = _segundo_espaco_ativo \
 		and not corpo._reacao_trava() \
-		and corpo.velocity.y >= 0.0 \
+		and (corpo.velocity.y >= 0.0 or corpo.planando) \
 		and corpo.tempo_coyote <= 0.0 \
 		and not corpo._em_gancho() \
 		and corpo.pode_usar(OpheliaHabilidades.PLANAR) \
@@ -273,12 +273,13 @@ func _processar_movimento_horizontal(_delta: float) -> void:
 	if corpo.tempo_embalo > 0.0 and not corpo.is_on_floor():
 		if not is_zero_approx(direcao):
 			corpo.olhando_esquerda = direcao < 0.0
-			var alvo_x: float = direcao * corpo.velocidade_movimento
+			var alvo_x: float = direcao * corpo.velocidade_movimento * corpo.modificadores.multiplicador_velocidade()
 			if absf(corpo.velocity.x) < absf(alvo_x) or signf(corpo.velocity.x) != signf(alvo_x):
 				corpo.velocity.x = alvo_x
 		return
 
-	corpo.velocity.x = direcao * corpo.velocidade_movimento
+	# Velocidade final = base x multiplicadores nomeados (frutas, congelamento...) + vento; no gelo escorregadio vira inércia.
+	corpo.velocity.x = corpo.modificadores.calcular_velocidade_x(corpo.velocity.x, direcao * corpo.velocidade_movimento * corpo.modificadores.multiplicador_velocidade(), _delta)
 	if not is_zero_approx(direcao):
 		corpo.olhando_esquerda = direcao < 0.0
 

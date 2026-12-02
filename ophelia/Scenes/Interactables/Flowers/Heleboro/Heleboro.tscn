@@ -1,7 +1,7 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene format=3]
 
-[ext_resource type="Script" path="Heleboro.gd" id="1"]
-[ext_resource type="Texture2D" path="res://Assets/Textures/FlowersSVG/Heleboro/IconeHeléboro.svg" id="2"]
+[ext_resource type="Script" path="./Heleboro.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://cx14p1m6sqgb1" path="res://Assets/Textures/FlowersSVG/Heleboro/IconeHeleboro.svg" id="2"]
 
 [sub_resource type="Curve" id="Curve_caule"]
 _data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]

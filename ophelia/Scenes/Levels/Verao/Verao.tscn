@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://cgly85gl0dl12"]
 
+[ext_resource type="PackedScene" path="res://Scenes/Cenarios/Backgrounds/VeraoHolografico/RoxoLaranja/FundoVeraoRoxoLaranja.tscn" id="1_0xeiq"]
 [ext_resource type="PackedScene" uid="uid://cn288il5ik5ex" path="res://Ophelia/OPHELIA.tscn" id="1_fqn27"]
 [ext_resource type="PackedScene" uid="uid://blnfiruyo4s28" path="res://addons/grid_display/grid_display_scene.tscn" id="2_0xeiq"]
 [ext_resource type="Texture2D" uid="uid://dfyjlehtjrd1j" path="res://Assets/Textures/Scenario/Ornamentos/Frame 69.svg" id="3_lllro"]
@@ -9,28 +10,19 @@
 
 [node name="Verao" type="Node2D" unique_id=1333931266]
 
+[node name="FundoVeraoRoxoLaranja" parent="." unique_id=1501784816 instance=ExtResource("1_0xeiq")]
+process_priority = 200
+holo_intensidade = 0.45
+prisma_intensidade = 0.54
+brilhos_quantidade = 50
+brilhos_tamanho = 0.44999999999999996
+brilhos_intensidade = 0.39
+brilhos_concentracao = 0.08
+
 [node name="OPHELIA" parent="." unique_id=511665532 instance=ExtResource("1_fqn27")]
-gravidade_multiplicador_queda = 1.5
-coyote_time_limite = 0.15
-jump_buffer_limite = 0.15
-duracao_irritada = 2.0
-duracao_agradecer = 2.0
-espera_maxima_reacao = 3.0
-mascara_sensor = 64
-imprimir_reacoes = true
-quadros_transicao_base = Array[Texture2D]([])
-quadros_transicao_chapeu = Array[Texture2D]([])
-brilho_batida_ativo = true
-deslocamento_pe_batida = Vector2(0, 0)
-quantidade_brilho_batida = 10
-alcance_brilho_batida = 60.0
-duracao_brilho_batida = 0.5
-tamanho_brilho_batida = 0.7
-espalhamento_brilho_batida = 75.0
-limite_fila_acoes = 12
-catalogo_completo = false
 
 [node name="GridDisplayScene" parent="." unique_id=1123092988 instance=ExtResource("2_0xeiq")]
+visible = false
 position = Vector2(0, -6400)
 grid_size = Vector2(500, 100)
 border_color = Color(1, 1, 1, 0.60784316)
@@ -38,10 +30,11 @@ vline_color = Color(1, 1, 1, 0.59607846)
 hline_color = Color(1, 1, 1, 0.5058824)
 
 [node name="OrnamentoFlores" type="StaticBody2D" parent="." unique_id=1170832299]
+z_index = -5
 position = Vector2(4662, -2554)
 
 [node name="Ornamento" type="Sprite2D" parent="OrnamentoFlores" unique_id=1744425503]
-z_index = 10
+z_index = 6
 position = Vector2(266.39954, -220.5)
 texture = ExtResource("3_lllro")
 
@@ -61,19 +54,24 @@ position = Vector2(267, -990)
 points = PackedVector2Array(-1, -4821, -1, 132)
 width = 4.0
 
-[node name="Cosmos" parent="OrnamentoFlores" unique_id=651300692 instance=ExtResource("4_cawbv")]
-position = Vector2(266, 263)
+[node name="Lavanda" parent="." unique_id=899507789 instance=ExtResource("6_yqbbk")]
+position = Vector2(4926, -2287)
+scale = Vector2(0.6, 0.6)
+
+[node name="Cosmos" parent="." unique_id=651300692 instance=ExtResource("4_cawbv")]
+position = Vector2(377, -2300)
 
 [node name="CameraJogador" parent="." unique_id=701648686 instance=ExtResource("5_dwpam")]
 zoom = Vector2(0.7, 0.7)
 drag_vertical_offset = -1.0
+drag_bottom_margin = 0.79
 
 [node name="OrnamentoFlores2" type="StaticBody2D" parent="." unique_id=277029667]
 position = Vector2(1761, -5121)
 scale = Vector2(1.3, 1.3)
 
 [node name="Ornamento" type="Sprite2D" parent="OrnamentoFlores2" unique_id=365708742]
-z_index = 10
+z_index = 1
 position = Vector2(266.39954, -220.5)
 texture = ExtResource("3_lllro")
 
@@ -92,10 +90,6 @@ polygon = PackedVector2Array(705.485, -0.5, 705.485, 15.5, 721.519, 15.5, 737.55
 position = Vector2(267, -990)
 points = PackedVector2Array(-1, -4821, -1, 132)
 width = 4.0
-
-[node name="Lavanda" parent="OrnamentoFlores2" unique_id=899507789 instance=ExtResource("6_yqbbk")]
-position = Vector2(265, 265)
-scale = Vector2(0.75, 0.75)
 
 [node name="OrnamentoFlores3" type="StaticBody2D" parent="." unique_id=247447239]
 position = Vector2(4540, -10755)
@@ -168,3 +162,7 @@ polygon = PackedVector2Array(705.485, -0.5, 705.485, 15.5, 721.519, 15.5, 737.55
 position = Vector2(267, -990)
 points = PackedVector2Array(-1, -4821, -1, 132)
 width = 4.0
+
+[node name="Lavanda2" parent="." unique_id=704072246 instance=ExtResource("6_yqbbk")]
+position = Vector2(2104, -4778)
+scale = Vector2(0.9, 0.9)

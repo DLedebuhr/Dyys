@@ -1,6 +1,7 @@
 class_name SlotInventarioOphelia
 extends TextureButton
 
+const MATERIAL_MURCHA = preload("res://Scenes/UI/Telas/Tela_Inventario/FlorMurcha.gdshader")
 @export_enum("bolsa", "oficina", "resultado") var local: String = "bolsa"
 @export var indice: int = 0
 var tela
@@ -14,8 +15,6 @@ func _ready() -> void:
 
 	mouse_entered.connect(_entrar)
 	mouse_exited.connect(_sair)
-	pressed.connect(_selecionar)
-	focus_entered.connect(_selecionar)
 
 # Atualizar o conteúdo
 # ---------------------
@@ -24,10 +23,19 @@ func apresentar(dados: Dictionary, item: DadosItemOphelia, selecionado: bool, bl
 
 	_selecionado = selecionado
 	disabled = bloqueado
-	self_modulate = Color(1, 1, 1, 0.35) if bloqueado else Color.WHITE
+	# O resultado vazio fica realmente inativo, inclusive visualmente.
+	modulate.a = 0.35 if bloqueado else 1.0
+	self_modulate = Color.WHITE
 	$Icone.texture = item.icone if item != null else null
+	if item != null and item.tipo == DadosItemOphelia.Tipo.FLOR_MURCHA:
+		if $Icone.material == null:
+			var material_cinza := ShaderMaterial.new()
+			material_cinza.shader = MATERIAL_MURCHA
+			$Icone.material = material_cinza
+	else:
+		$Icone.material = null
 	# Oculta somente o círculo quando há um item.
-	self_modulate.a = 0.0 if item != null else (0.35 if bloqueado else 1.0)
+	self_modulate.a = 0.0 if item != null else 1.0
 	$Icone.modulate.a = 0.45 if bool(dados.get("previa", false)) else 1.0
 	$Quantidade.text = str(dados.get("quantidade", 0)) if item != null and item.pode_empilhar() and int(dados.get("quantidade", 0)) > 0 else ""
 	tooltip_text = item.nome if item != null else ""
@@ -72,6 +80,16 @@ func _selecionar() -> void:
 	if is_instance_valid(tela):
 
 		tela.selecionar(self)
+
+# Clique simples seleciona uma unidade; duplo seleciona a pilha toda.
+func _gui_input(event: InputEvent) -> void:
+	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
+		if not disabled and is_instance_valid(tela):
+			tela.clique_slot(self, event.double_click)
+	elif event is InputEventKey and event.pressed and not event.echo:
+		if event.keycode == KEY_ENTER or event.keycode == KEY_KP_ENTER or event.keycode == KEY_SPACE:
+			if not disabled and is_instance_valid(tela):
+				tela.clique_slot(self, false)
 
 # Iniciar o arraste
 # ---------------------

@@ -1,38 +1,27 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene format=3 uid="uid://bm8kco2kcb3y2"]
 
-[ext_resource type="Script" path="res://Scenes/Cenarios/Plataformas/Flexivel/PlataformaFlexivel.gd" id="1_script"]
+[ext_resource type="Script" uid="uid://b083yj305me2x" path="res://Scenes/Cenarios/Plataformas/Flexivel/PlataformaFlexivel.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://duhqolomso7o4" path="res://Assets/Caixa/Frame 97.svg" id="2_vjqss"]
 
-[node name="PlataformaFlexivel" type="AnimatableBody2D"]
-collision_layer = 1
+[node name="PlataformaFlexivel" type="AnimatableBody2D" unique_id=805970801]
 collision_mask = 3
-sync_to_physics = true
 script = ExtResource("1_script")
 
-[node name="Artes" type="Node2D" parent="."]
+[node name="Artes" type="Node2D" parent="." unique_id=294194402]
 
-[node name="Conjunto_01" type="Node2D" parent="Artes"]
+[node name="Conjunto_01" type="Node2D" parent="Artes" unique_id=1502082594]
 
-[node name="Imagem_01" type="Sprite2D" parent="Artes/Conjunto_01"]
+[node name="Imagem_01" type="Sprite2D" parent="Artes/Conjunto_01" unique_id=1158670194]
+position = Vector2(0, 12)
+texture = ExtResource("2_vjqss")
 
-[node name="VisualProvisorio" type="Polygon2D" parent="Artes/Conjunto_01"]
-color = Color(0.560784, 0.772549, 0.549020, 1.000000)
-polygon = PackedVector2Array(-110, -13, 110, -13, 110, 13, -110, 13)
+[node name="Colisao_01" type="CollisionPolygon2D" parent="." unique_id=1698289574]
+position = Vector2(0, 41)
+polygon = PackedVector2Array(100, -44, 100, -28, 77, -13, -78, -13, -100, -28, -100, -44)
 
-[node name="Conjunto_02" type="Node2D" parent="Artes"]
-position = Vector2(0, -28)
-
-[node name="Imagem_02" type="Sprite2D" parent="Artes/Conjunto_02"]
-
-[node name="Colisao_01" type="CollisionPolygon2D" parent="."]
-polygon = PackedVector2Array(-110, -13, 110, -13, 110, 13, -110, 13)
-
-[node name="Colisao_02_Opcional" type="CollisionPolygon2D" parent="."]
-disabled = true
-polygon = PackedVector2Array(-50, -40, 50, -40, 50, -15, -50, -15)
-
-[node name="SensorPouso" type="Area2D" parent="."]
+[node name="SensorPouso" type="Area2D" parent="." unique_id=179640311]
 collision_layer = 0
 collision_mask = 3
 
-[node name="ZonaSensor" type="CollisionPolygon2D" parent="SensorPouso"]
-polygon = PackedVector2Array(-130, -155, 130, -155, 130, 0, -130, 0)
+[node name="ZonaSensor" type="CollisionPolygon2D" parent="SensorPouso" unique_id=259098694]
+polygon = PackedVector2Array(-130, -155, 130, -155, 131, 0, -130, 0)

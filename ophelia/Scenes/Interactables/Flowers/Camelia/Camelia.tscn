@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://6dubcbumnifa"]
 
 [ext_resource type="Script" uid="uid://d3hspnruqfnfo" path="res://Scenes/Interactables/Flowers/Camelia/Camelia.gd" id="1"]
-[ext_resource type="Texture2D" uid="uid://br8y5qw5emjbr" path="res://Assets/Textures/FlowersSVG/Camelia/IconeCamélia.svg" id="2"]
+[ext_resource type="Texture2D" uid="uid://br8y5qw5emjbr" path="res://Assets/Textures/FlowersSVG/Camelia/IconeCamelia.svg" id="2"]
 
 [sub_resource type="Curve" id="Curve_caule"]
 _data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.375), 0.0, 0.0, 0, 0]

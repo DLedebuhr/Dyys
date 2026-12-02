@@ -6,9 +6,9 @@
 [ext_resource type="Texture2D" uid="uid://doyprv1hwhhqp" path="res://Assets/Textures/Scenario/Plataformas/Frame 65.svg" id="4_1hyp3"]
 [ext_resource type="Texture2D" uid="uid://qlgdqorfg2jd" path="res://Assets/Textures/Scenario/Plataformas/Frame 66.svg" id="5_0scey"]
 [ext_resource type="Texture2D" uid="uid://ckmgr2re30kea" path="res://Assets/Textures/Scenario/Plataformas/Frame 67.svg" id="6_jjoog"]
+[ext_resource type="PackedScene" path="res://Scenes/Cenarios/Backgrounds/VeraoHolografico/Azul/FundoVeraoAzul.tscn" id="7_1hyp3"]
 [ext_resource type="PackedScene" uid="uid://cn288il5ik5ex" path="res://Ophelia/OPHELIA.tscn" id="7_2l57y"]
 [ext_resource type="PackedScene" path="res://Scenes/Cameras/CameraDinamica.tscn" id="8_7bt5t"]
-[ext_resource type="PackedScene" path="res://Scenes/Cameras/AreaDestaque.tscn" id="9_1hyp3"]
 [ext_resource type="Texture2D" uid="uid://c31h7w7yuhs64" path="res://Assets/Caixa/Frame 95.png" id="11_1hyp3"]
 [ext_resource type="PackedScene" uid="uid://70fkh83irsbe" path="res://Scenes/Levels/Intro/Abertura/AberturaCinematica.tscn" id="99_abertura"]
 
@@ -702,20 +702,21 @@ sources/5 = SubResource("TileSetAtlasSource_1otya")
 [node name="Node2D" type="Node2D" unique_id=678599903]
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=2098519220]
+visible = false
 tile_set = SubResource("TileSet_ludo5")
+
+[node name="FundoVeraoAzul" parent="." unique_id=1290373297 instance=ExtResource("7_1hyp3")]
+process_priority = 200
 
 [node name="OPHELIA" parent="." unique_id=511665532 instance=ExtResource("7_2l57y")]
 
 [node name="CameraDinamica" parent="." unique_id=1364605714 instance=ExtResource("8_7bt5t")]
-zoom = Vector2(0.8, 0.8)
-
-[node name="AreaDestaque" parent="." unique_id=671120367 instance=ExtResource("9_1hyp3")]
-position = Vector2(7059.0005, 1267.0001)
-scale = Vector2(1.3, 1.3)
+tipo = 0
 
 [node name="AberturaCinematica" parent="." unique_id=711596499 instance=ExtResource("99_abertura")]
 
 [node name="Frame95" type="Sprite2D" parent="." unique_id=2121029775]
+visible = false
 position = Vector2(7194, 1115.0626)
 scale = Vector2(0.3130826, 0.31804222)
 texture = ExtResource("11_1hyp3")

@@ -3,17 +3,17 @@
 [ext_resource type="Script" uid="uid://belrycbsso6f1" path="res://Scenes/Testes/CenarioTeste.gd" id="1_fsfie"]
 [ext_resource type="Texture2D" uid="uid://dq31j8l25hfkp" path="res://Assets/Caixa/Frame 55.svg" id="2_paosk"]
 [ext_resource type="PackedScene" uid="uid://cp1hn5qtbwfwr" path="res://Scenes/Interactables/Portal/Portal.tscn" id="2_v2c4o"]
-[ext_resource type="PackedScene" path="res://Scenes/Cenarios/Backgrounds/VeraoHolografico/FundoVeraoHolografico.tscn" id="3_kn8jw"]
 [ext_resource type="Texture2D" uid="uid://dlgbjftmcnw74" path="res://Assets/Caixa/Frame 58.svg" id="3_n5tun"]
 [ext_resource type="PackedScene" uid="uid://cn288il5ik5ex" path="res://Ophelia/OPHELIA.tscn" id="3_v2tty"]
 [ext_resource type="PackedScene" uid="uid://bgr2cm7yllk3e" path="res://Scenes/Cameras/CameraJogador.tscn" id="4_co80e"]
+[ext_resource type="PackedScene" path="res://Scenes/Cenarios/Backgrounds/VeraoHolografico/Azul/FundoVeraoAzul.tscn" id="4_kn8jw"]
 [ext_resource type="PackedScene" uid="uid://ckbvdb0vgnks0" path="res://Scenes/UI/Telas/HUB/HUB.tscn" id="5_i0ak4"]
 [ext_resource type="PackedScene" uid="uid://t38mgiq6mgta" path="res://Scenes/Testes/ArmadilhaDano.tscn" id="6_34855"]
 [ext_resource type="PackedScene" path="res://Scenes/Cameras/CameraAjustavel.tscn" id="7_gadqy"]
 [ext_resource type="Script" uid="uid://c5qvc1brb63fs" path="res://Scenes/Testes/AlvoTeste.gd" id="7_mr7of"]
 [ext_resource type="PackedScene" uid="uid://bp6xokbwwm2sx" path="res://Scenes/Interactables/Habilitar_Habilidades/HabilitarHabilidade.tscn" id="8_14t7l"]
 [ext_resource type="PackedScene" path="res://Scenes/Cameras/CameraDinamica.tscn" id="8_ebdy6"]
-[ext_resource type="PackedScene" path="res://Scenes/Cameras/AreaDestaque.tscn" id="9_6sfki"]
+[ext_resource type="PackedScene" uid="uid://dpbwdp21nywtg" path="res://Scenes/Cameras/AreaDestaque.tscn" id="9_6sfki"]
 [ext_resource type="Texture2D" uid="uid://cg8rvgs2x2a4h" path="res://Assets/Textures/Interativeis/IconesHabilidades/IconeAtaqueA.svg" id="9_fos07"]
 [ext_resource type="Texture2D" uid="uid://csdtlchef1nhj" path="res://Assets/Textures/Interativeis/IconesHabilidades/IconeImpulso.svg" id="10_8xhb7"]
 [ext_resource type="Texture2D" uid="uid://d0g6fbkaessjp" path="res://Assets/Caixa/Frame 56.svg" id="10_72wyr"]
@@ -50,7 +50,7 @@
 [ext_resource type="PackedScene" uid="uid://b5dglycjgkxk4" path="res://Scenes/Interactables/Flowers/Dalia/Dalia.tscn" id="44_n5tun"]
 [ext_resource type="Texture2D" uid="uid://32js3oergjfa" path="res://Assets/Caixa/Frame 60.svg" id="48_ebdy6"]
 [ext_resource type="Texture2D" uid="uid://dkpmwecgya868" path="res://Assets/Textures/UI/HUB/Frame 63.svg" id="49_6sfki"]
-[ext_resource type="PackedScene" path="res://Scenes/Cenarios/Plataformas/Flexivel/PlataformaFlexivel.tscn" id="50_cvww2"]
+[ext_resource type="PackedScene" uid="uid://bm8kco2kcb3y2" path="res://Scenes/Cenarios/Plataformas/Flexivel/PlataformaFlexivel.tscn" id="50_cvww2"]
 [ext_resource type="PackedScene" uid="uid://rtt1bcjdlcel" path="res://Scenes/Cenarios/Armadilhas/Flechas/ArmadilhaPlataformaFlechas.tscn" id="51_ddjs7"]
 [ext_resource type="PackedScene" uid="uid://bob1jgftanobf" path="res://Scenes/Cenarios/Armadilhas/Espinhos/ArmadilhaPlataformaEspinhos.tscn" id="52_l3tbn"]
 [ext_resource type="Texture2D" uid="uid://c31h7w7yuhs64" path="res://Assets/Caixa/Frame 95.png" id="54_kn8jw"]
@@ -602,37 +602,14 @@ offset_bottom = 1343.9999
 rotation = 1.565896
 scale = Vector2(0.30910724, 3.3563042)
 
-[node name="FundoVeraoHolografico" parent="." unique_id=318598099 instance=ExtResource("3_kn8jw")]
-paleta = 2
-luz_nucleo_visivel = 1.0
-luz_raios_intensidade = 0.33
-luz_raios_alcance = 2.8000000000000003
-luz_pulsacao = 0.2
+[node name="FundoVeraoAzul" parent="." unique_id=852279412 instance=ExtResource("4_kn8jw")]
+process_priority = 200
 
 [node name="Portal" parent="." unique_id=1448505995 instance=ExtResource("2_v2c4o")]
 position = Vector2(3744, 896)
 
 [node name="OPHELIA" parent="." unique_id=678153441 instance=ExtResource("3_v2tty")]
 position = Vector2(1267, 509)
-gravidade_multiplicador_queda = 1.5
-coyote_time_limite = 0.15
-jump_buffer_limite = 0.15
-duracao_irritada = 2.0
-duracao_agradecer = 2.0
-espera_maxima_reacao = 3.0
-mascara_sensor = 64
-imprimir_reacoes = true
-quadros_transicao_base = Array[Texture2D]([])
-quadros_transicao_chapeu = Array[Texture2D]([])
-brilho_batida_ativo = true
-deslocamento_pe_batida = Vector2(0, 0)
-quantidade_brilho_batida = 10
-alcance_brilho_batida = 60.0
-duracao_brilho_batida = 0.5
-tamanho_brilho_batida = 0.7
-espalhamento_brilho_batida = 75.0
-limite_fila_acoes = 12
-catalogo_completo = false
 
 [node name="CameraJogador" parent="." unique_id=701648686 node_paths=PackedStringArray("jogador") instance=ExtResource("4_co80e")]
 visible = false
@@ -652,12 +629,8 @@ centralizar_no_ar = false
 centralizar_com_lenco = false
 
 [node name="CameraDinamica" parent="." unique_id=736766633 instance=ExtResource("8_ebdy6")]
-zoom = Vector2(0.7, 0.7)
 tipo = 0
-zoom_padrao = 0.7999999999999999
-suavidade_voltar_em_pe = 8.6
-suavidade_centralizar = 12.4
-tempo_para_estabilizar = 0.49
+zoom_padrao = 0.6
 
 [node name="AreaDestaque" parent="." unique_id=319512494 instance=ExtResource("9_6sfki")]
 position = Vector2(3574, 96.999985)
@@ -915,7 +888,7 @@ position = Vector2(160, 1728)
 collision_mask = 0
 
 [node name="FormaChao" type="CollisionShape2D" parent="Chao9" unique_id=678178525]
-position = Vector2(2152, 240)
+position = Vector2(-6927, -1706)
 shape = SubResource("Chao")
 
 [node name="DesenhoChao" type="Polygon2D" parent="Chao9" unique_id=1597162914]
@@ -924,7 +897,7 @@ color = Color(0.18, 0.25, 0.29, 1)
 polygon = PackedVector2Array(-1250, -32, 1250, -32, 1250, 32, -1250, 32)
 
 [node name="Frame62" type="Sprite2D" parent="Chao9" unique_id=735884035]
-position = Vector2(2344, 271)
+position = Vector2(-5919, -1676)
 texture = ExtResource("24_cvww2")
 
 [node name="Colquico" parent="." unique_id=1261910721 instance=ExtResource("39_tegcm")]
@@ -1027,12 +1000,15 @@ position = Vector2(-465, 585)
 position = Vector2(-815, 640)
 
 [node name="ArmadilhaPlataformaFlechas" parent="." unique_id=795446302 instance=ExtResource("51_ddjs7")]
-position = Vector2(-1437, 160)
+position = Vector2(-4831, -804)
 
 [node name="ArmadilhaPlataformaEspinhos" parent="." unique_id=1134792781 instance=ExtResource("52_l3tbn")]
-position = Vector2(-1845, 633)
+position = Vector2(-3895, -226)
 
 [node name="Frame95" type="Sprite2D" parent="." unique_id=840618846]
 position = Vector2(7784, 776.0002)
 scale = Vector2(0.34805033, 0.31209517)
 texture = ExtResource("54_kn8jw")
+
+[node name="ArmadilhaPlataformaFlechas2" parent="." unique_id=286030628 instance=ExtResource("51_ddjs7")]
+position = Vector2(-6735, -599)

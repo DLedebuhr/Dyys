@@ -1,3 +1,4 @@
+@tool
 class_name AreaDestaque
 extends Area2D
 ## Área de destaque para a CameraDinamica. Quando Ophelia entra, a câmera aumenta ou diminui o zoom (e, se quiser,
@@ -10,6 +11,20 @@ signal jogador_saiu(area: AreaDestaque)
 
 @export var ativa: bool = true
 @export var grupo_jogador: StringName = &"jogador"
+@export_group("Tamanho da área")
+## Largura e altura em pixels. Ajustável diretamente em cada instância no Inspetor.
+## O CollisionShape2D acompanha automaticamente o tamanho configurado.
+@export var tamanho_area: Vector2 = Vector2(1600.0, 900.0):
+	set(valor):
+		tamanho_area = Vector2(maxf(valor.x, 1.0), maxf(valor.y, 1.0))
+		_aplicar_tamanho_area()
+
+func _aplicar_tamanho_area() -> void:
+	var colisao: CollisionShape2D = get_node_or_null("CollisionShape2D") as CollisionShape2D
+	if colisao == null or not (colisao.shape is RectangleShape2D):
+		return
+	(colisao.shape as RectangleShape2D).size = tamanho_area
+
 @export_group("Enquadramento")
 ## Folga (px do mundo) ao redor da área, para não ficar colada na borda da tela.
 @export_range(0.0, 1000.0, 1.0) var margem: float = 80.0
@@ -31,6 +46,10 @@ signal jogador_saiu(area: AreaDestaque)
 # ---------------------
 # Registra a área no grupo e avisa as câmeras dinâmicas.
 func _ready() -> void:
+
+	_aplicar_tamanho_area()
+	if Engine.is_editor_hint():
+		return
 
 	add_to_group("areas_destaque")
 	body_entered.connect(_ao_entrar)

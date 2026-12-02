@@ -1,0 +1,36 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://Scenes/Cenarios/Backgrounds/Inverno/TesteFundoInverno.gd" id="1_teste"]
+[ext_resource type="PackedScene" path="res://Scenes/Cenarios/Backgrounds/Inverno/FundoInverno.tscn" id="2_fundo"]
+
+[node name="TesteFundoInverno" type="Node2D"]
+script = ExtResource("1_teste")
+
+[node name="FundoInverno" parent="." instance=ExtResource("2_fundo")]
+
+[node name="Neve" type="Polygon2D" parent="."]
+color = Color(0.74, 0.8, 0.93, 1)
+polygon = PackedVector2Array(-50, 560, 220, 535, 520, 560, 820, 530, 1100, 555, 1250, 540, 1250, 700, -50, 700)
+
+[node name="Pinheiro1" type="Polygon2D" parent="."]
+color = Color(0.06, 0.08, 0.14, 1)
+polygon = PackedVector2Array(110, 545, 140, 420, 125, 425, 150, 330, 135, 335, 160, 250, 185, 335, 170, 330, 195, 425, 180, 420, 210, 545)
+
+[node name="Pinheiro2" type="Polygon2D" parent="."]
+color = Color(0.06, 0.08, 0.14, 1)
+polygon = PackedVector2Array(880, 540, 910, 430, 895, 435, 920, 350, 905, 355, 930, 280, 955, 355, 940, 350, 965, 435, 950, 430, 980, 540)
+
+[node name="Personagem" type="Polygon2D" parent="."]
+color = Color(0.1, 0.1, 0.16, 1)
+polygon = PackedVector2Array(540, 545, 540, 470, 560, 440, 590, 440, 610, 470, 610, 545)
+
+[node name="Interface" type="CanvasLayer" parent="."]
+layer = 20
+
+[node name="Rotulo" type="Label" parent="Interface"]
+offset_left = 16.0
+offset_top = 12.0
+offset_right = 1136.0
+offset_bottom = 40.0
+theme_override_font_sizes/font_size = 18
+text = "Fundo de Inverno"

@@ -92,6 +92,9 @@ var movimento = Movimento.new()
 var reacoes = Reacoes.new()
 var animacao = Animacao.new()
 var interacoes = Interacoes.new()
+# Modificadores externos (multiplicadores de velocidade nomeados e correntes de vento do Inverno)
+const Modificadores = preload("res://Scenes/Cenarios/Inverno/Compartilhado/ModificadoresMovimento.gd")
+var modificadores = Modificadores.new()
 @onready var entrada = %Entrada
 @onready var vitalidade = %Vitalidade
 var _pedidos: Array[Dictionary] = []
@@ -110,6 +113,8 @@ func _ready() -> void:
 
 		componente.configurar(self)
 
+	modificadores.configurar(self)
+	vitalidade.restaurada.connect(modificadores.limpar)
 	_preparar_animacoes_reacao()
 	sprite.frame_changed.connect(_ao_mudar_frame)
 	sprite.animation_finished.connect(_ao_terminar_animacao_reacao)
@@ -133,6 +138,7 @@ func _physics_process(delta: float) -> void:
 	_processar_pulo()
 	_processar_planar()
 	_aplicar_gravidade(delta)
+	modificadores.atualizar(delta)
 	_processar_movimento_horizontal(delta)
 	lenco.atualizar_fisica(delta)
 	move_and_slide()

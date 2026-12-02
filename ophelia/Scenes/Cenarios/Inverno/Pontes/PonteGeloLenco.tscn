@@ -1,0 +1,62 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://Scenes/Cenarios/Inverno/Pontes/PonteGeloLenco.gd" id="1_script"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_aditivo"]
+blend_mode = 1
+
+[node name="PonteGeloLenco" type="AnimatableBody2D"]
+collision_layer = 1
+collision_mask = 3
+sync_to_physics = true
+script = ExtResource("1_script")
+tempo_para_quebrar = 0.55
+
+[node name="Artes" type="Node2D" parent="."]
+
+[node name="Intacta" type="Sprite2D" parent="Artes"]
+
+[node name="Rachadura_1" type="Sprite2D" parent="Artes"]
+visible = false
+
+[node name="Rachadura_2" type="Sprite2D" parent="Artes"]
+visible = false
+
+[node name="Rachadura_3" type="Sprite2D" parent="Artes"]
+visible = false
+
+[node name="Quebrada" type="Sprite2D" parent="Artes"]
+visible = false
+
+[node name="Colisao_01" type="CollisionPolygon2D" parent="."]
+polygon = PackedVector2Array(-130, -14, 130, -14, 130, 14, -130, 14)
+
+[node name="Colisao_02_Opcional" type="CollisionPolygon2D" parent="."]
+disabled = true
+polygon = PackedVector2Array(-40, -40, 40, -40, 40, -14, -40, -14)
+
+[node name="SensorPouso" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 3
+
+[node name="ZonaSensor" type="CollisionPolygon2D" parent="SensorPouso"]
+polygon = PackedVector2Array(-150, -155, 150, -155, 150, 10, -150, 10)
+
+[node name="Fragmentos" type="CPUParticles2D" parent="."]
+material = SubResource("CanvasItemMaterial_aditivo")
+emitting = false
+amount = 24
+lifetime = 0.8
+one_shot = true
+explosiveness = 1.0
+spread = 180.0
+gravity = Vector2(0, 600)
+initial_velocity_min = 60.0
+initial_velocity_max = 220.0
+scale_amount_min = 3.0
+scale_amount_max = 6.0
+color = Color(0.8, 0.94, 1, 1)
+
+[node name="SomAviso" type="AudioStreamPlayer2D" parent="."]
+
+[node name="SomQuebra" type="AudioStreamPlayer2D" parent="."]

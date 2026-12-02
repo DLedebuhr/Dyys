@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+[node name="RegiaoLimitesVisiveisTutorial" type="StaticBody2D"]
+collision_layer = 0
+collision_mask = 0
+
+[node name="PolygonLimitesCamera" type="CollisionPolygon2D" parent="."]
+# CONTORNO DA TELA VISIVEL, nao dos centros da camera.
+# Exemplo para viewport 1152 x 648 e zoom 0.8 (meia-tela 720 x 405).
+# Corredor: faixa y=235..1045, permite centro y=640.
+# Regiao mais profunda: faixa x=2300..5900, y=1045..1855,
+# permitindo a camera revelar o buraco ao se deslocar para o meio dele.
+polygon = PackedVector2Array(-1000, 235, 9000, 235, 9000, 1045, 5900, 1045, 5900, 1855, 2300, 1855, 2300, 1045, -1000, 1045)

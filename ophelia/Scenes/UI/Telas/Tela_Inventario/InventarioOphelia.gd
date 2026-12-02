@@ -313,7 +313,7 @@ func _aceita_entrada(indice: int, id: StringName) -> bool:
 
 	var item: DadosItemOphelia = catalogo.obter(id)
 
-	if item == null or item.tipo == DadosItemOphelia.Tipo.FRUTA:
+	if item == null or item.tipo in [DadosItemOphelia.Tipo.FRUTA, DadosItemOphelia.Tipo.FLOR_MURCHA]:
 
 		return false
 
@@ -353,7 +353,11 @@ func pode_mover(origem: StringName, de: int, destino: StringName, para: int) -> 
 
 	if a["id"] == b["id"]:
 
-		return int(b["quantidade"]) < catalogo.obter(a["id"]).capacidade_pilha()
+		return int(b["quantidade"]) < _limite_local(destino, a["id"])
+
+	# Ramos ocupam somente uma unidade por caixa da oficina.
+	if destino == &"oficina" and a["id"] == &"Ramo" and int(b["quantidade"]) > 0:
+		return false
 
 	return true
 
@@ -371,7 +375,7 @@ func mover(origem: StringName, de: int, destino: StringName, para: int) -> bool:
 
 	if a["id"] == b["id"]:
 
-		var limite: int = catalogo.obter(a["id"]).capacidade_pilha()
+		var limite: int = _limite_local(destino, a["id"])
 		var transferir: int = mini(int(a["quantidade"]), limite - int(b["quantidade"]))
 		b["quantidade"] += transferir
 		a["quantidade"] -= transferir
@@ -382,12 +386,46 @@ func mover(origem: StringName, de: int, destino: StringName, para: int) -> bool:
 
 	else:
 
+		# Ao arrastar ramos da bolsa, move somente um para cada entrada.
+		if destino == &"oficina" and a["id"] == &"Ramo" and int(b["quantidade"]) == 0:
+			return mover_quantidade(origem, de, destino, para, 1)
+
 		var anterior: Dictionary = b.duplicate()
 		b["id"] = a["id"]
 		b["quantidade"] = a["quantidade"]
 		a["id"] = anterior["id"]
 		a["quantidade"] = anterior["quantidade"]
 
+	alterado.emit()
+	return true
+
+# Limite de pilha local: a oficina só comporta um ramo por entrada.
+func _limite_local(local: StringName, id: StringName) -> int:
+	if local == &"oficina" and id == &"Ramo":
+		return 1
+	var item: DadosItemOphelia = catalogo.obter(id) if catalogo != null else null
+	return item.capacidade_pilha() if item != null else 0
+
+# Transferência parcial por clique; mantém o arrastar independente.
+# Só permite colocar em espaço vazio ou completar uma pilha igual.
+func mover_quantidade(origem: StringName, de: int, destino: StringName, para: int, unidades: int) -> bool:
+	if unidades <= 0 or not pode_mover(origem, de, destino, para):
+		return false
+	var a: Dictionary = _referencia(origem, de)
+	var b: Dictionary = _referencia(destino, para)
+	if a.is_empty() or b.is_empty():
+		return false
+	if int(b.get("quantidade", 0)) > 0 and b.get("id", &"") != a.get("id", &""):
+		return false
+	var limite: int = _limite_local(destino, a["id"])
+	var quantidade: int = mini(unidades, mini(int(a["quantidade"]), limite - int(b["quantidade"])))
+	if quantidade <= 0:
+		return false
+	b["id"] = a["id"]
+	b["quantidade"] = int(b["quantidade"]) + quantidade
+	a["quantidade"] = int(a["quantidade"]) - quantidade
+	if int(a["quantidade"]) <= 0:
+		a["id"] = &""
 	alterado.emit()
 	return true
 
@@ -402,21 +440,7 @@ func receita() -> Dictionary:
 
 	var a: DadosItemOphelia = catalogo.obter(_oficina[0]["id"])
 	var b: DadosItemOphelia = catalogo.obter(_oficina[1]["id"])
-	var total_ramos: int = 0
-	var apenas_ramos: bool = true
-
-	for espaco in _oficina:
-
-		if int(espaco["quantidade"]) > 0:
-
-			apenas_ramos = apenas_ramos and espaco["id"] == &"Ramo"
-
-			if espaco["id"] == &"Ramo":
-
-				total_ramos += int(espaco["quantidade"])
-
-	if apenas_ramos and total_ramos >= 2:
-
+	if _oficina[0]["id"] == &"Ramo" and _oficina[1]["id"] == &"Ramo" and int(_oficina[0]["quantidade"]) == 1 and int(_oficina[1]["quantidade"]) == 1:
 		return {"acao": &"Montar", "id": &"Capsula"}
 
 	if a != null and b != null:
@@ -532,6 +556,40 @@ func _consumir_validade_flor(id: StringName, unidades: int) -> void:
 	if prazos.is_empty():
 		_prazos_flores.erase(id)
 
+# Troca a flor vencida por um objeto murchado e descartável.
+# Ao dividir uma pilha, usa um slot vazio para manter as flores vivas separadas.
+# Se estiver sem espaço, aguarda uma vaga em vez de eliminar flores silenciosamente.
+func _murchar_unidades(id: StringName, unidades: int) -> int:
+	var feitas: int = 0
+	var id_murcho := StringName("Murcha_" + String(id))
+	for espaco in _espacos + _oficina:
+		if feitas >= unidades:
+			break
+		if espaco.get("id", &"") != id or int(espaco.get("quantidade", 0)) <= 0:
+			continue
+		var q: int = mini(unidades - feitas, int(espaco["quantidade"]))
+		if q == int(espaco["quantidade"]):
+			espaco["id"] = id_murcho
+			feitas += q
+			continue
+		var destino: Dictionary = {}
+		for candidato in _espacos:
+			if candidato.get("id", &"") == id_murcho and int(candidato.get("quantidade", 0)) > 0:
+				destino = candidato
+				break
+		if destino.is_empty():
+			for candidato in _espacos:
+				if int(candidato.get("quantidade", 0)) == 0:
+					destino = candidato
+					break
+		if destino.is_empty():
+			continue
+		espaco["quantidade"] = int(espaco["quantidade"]) - q
+		destino["id"] = id_murcho
+		destino["quantidade"] = int(destino.get("quantidade", 0)) + q
+		feitas += q
+	return feitas
+
 func _process(delta: float) -> void:
 	_tempo_flores += delta
 	if _em_transacao:
@@ -539,53 +597,47 @@ func _process(delta: float) -> void:
 	var mudou: bool = false
 	for id in _prazos_flores.keys():
 		var prazos: Array = _prazos_flores[id]
+		prazos.sort()
 		var vencidas: int = 0
-		while not prazos.is_empty() and float(prazos[0]) <= _tempo_flores:
-			prazos.pop_front()
-			vencidas += 1
+		for prazo in prazos:
+			if float(prazo) <= _tempo_flores:
+				vencidas += 1
+			else:
+				break
 		if vencidas > 0:
-			var restantes: int = vencidas
-			for espaco in _espacos + _oficina:
-				if espaco["id"] != id:
-					continue
-				var retirar: int = mini(restantes, int(espaco["quantidade"]))
-				espaco["quantidade"] -= retirar
-				restantes -= retirar
-				if int(espaco["quantidade"]) == 0:
-					espaco["id"] = &""
-				if restantes == 0:
-					break
-			flor_murchou.emit(id, vencidas)
-			mudou = true
+			var convertidas: int = _murchar_unidades(id, vencidas)
+			for i in range(convertidas):
+				prazos.pop_front()
+			if convertidas > 0:
+				flor_murchou.emit(id, convertidas)
+				mudou = true
 		if prazos.is_empty():
 			_prazos_flores.erase(id)
 	if mudou:
 		alterado.emit()
 
-# Na morte: flores comuns e cápsulas vazias desaparecem; ramos/frutas caem;
-# flores encapsuladas e cápsulas cheias de seiva ficam protegidas na bolsa.
-func retirar_na_morte() -> Array[Dictionary]:
+# Sem chapéu: flores comuns (inclusive murchas) quebram; os demais itens
+# caem inteiros como ícones recuperáveis. Com chapéu: flores ficam na bolsa.
+func retirar_na_morte(proteger_flores: bool = false) -> Array[Dictionary]:
 	var perdidos: Array[Dictionary] = []
 	_em_transacao = false
 	for espaco in _espacos + _oficina + [_resultado]:
-		var id: StringName = espaco["id"]
-		var unidades: int = int(espaco["quantidade"])
+		var id: StringName = espaco.get("id", &"")
+		var unidades: int = int(espaco.get("quantidade", 0))
 		if unidades <= 0:
 			continue
 		var item: DadosItemOphelia = catalogo.obter(id) if catalogo != null else null
 		if item == null:
 			continue
-		match item.tipo:
-			DadosItemOphelia.Tipo.FLOR, DadosItemOphelia.Tipo.CAPSULA:
-				espaco["id"] = &""
-				espaco["quantidade"] = 0
-			DadosItemOphelia.Tipo.FRUTA, DadosItemOphelia.Tipo.RAMO:
-				perdidos.append({"id": String(id), "quantidade": unidades})
-				espaco["id"] = &""
-				espaco["quantidade"] = 0
-			DadosItemOphelia.Tipo.CAPSULA_SEIVA, DadosItemOphelia.Tipo.FLOR_ENCAPSULADA:
-				pass # Esses itens permanecem protegidos.
-	_prazos_flores.clear()
+		if item.tipo in [DadosItemOphelia.Tipo.FLOR, DadosItemOphelia.Tipo.FLOR_MURCHA]:
+			if proteger_flores:
+				continue
+		else:
+			perdidos.append({"id": String(id), "quantidade": unidades})
+		espaco["id"] = &""
+		espaco["quantidade"] = 0
+	if not proteger_flores:
+		_prazos_flores.clear()
 	alterado.emit()
 	return perdidos
 

@@ -1,8 +1,8 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene format=3]
 
-[ext_resource type="Script" path="Lotus.gd" id="1"]
-[ext_resource type="Texture2D" path="res://Assets/Textures/FlowersSVG/Lotus/Lotus0.svg" id="2"]
-[ext_resource type="Texture2D" path="res://Assets/Textures/FlowersSVG/Lotus/IconeLótus.svg" id="3"]
+[ext_resource type="Script" path="./Lotus.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://1hkh5fu6ne2t" path="res://Assets/Textures/FlowersSVG/Lotus/Lotus0.svg" id="2"]
+[ext_resource type="Texture2D" uid="uid://tdn8tidoqopg" path="res://Assets/Textures/FlowersSVG/Lotus/IconeLotus.svg" id="3"]
 
 [node name="Lotus" type="Node2D"]
 script = ExtResource("1")
