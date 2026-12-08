@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://btvhjcikpykix" path="res://Scenes/Cenarios/Backgrounds/Inverno/Recursos/Neve/FlocosNeve_Longe.png" id="4_longe"]
 [ext_resource type="Texture2D" uid="uid://cq6sw526658bd" path="res://Scenes/Cenarios/Backgrounds/Inverno/Recursos/Neve/FlocosNeve_Meio.png" id="5_meio"]
 [ext_resource type="Texture2D" uid="uid://bxphnja4fyd4d" path="res://Scenes/Cenarios/Backgrounds/Inverno/Recursos/Neve/FlocosNeve_Perto.png" id="6_perto"]
+[ext_resource type="Script" uid="uid://blcbod1dyjc2b" path="res://Scenes/Cenarios/Backgrounds/VeraoHolografico/FundoHoloNuvens.gd" id="7_nuvens"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_ceu"]
 resource_local_to_scene = true
@@ -24,19 +25,20 @@ shader_parameter/a1 = Color(0.40784314, 0.6901961, 0.6117647, 1)
 shader_parameter/a2 = Color(0.30980393, 0.5882353, 0.50980395, 1)
 shader_parameter/a3 = Color(0.23921569, 0.45882353, 0.39607844, 1)
 shader_parameter/a4 = Color(0.17254902, 0.3254902, 0.28235295, 1)
-shader_parameter/aurora_intensidade = 0.0
-shader_parameter/aurora_altura = 0.71
-shader_parameter/aurora_alcance = 1.0
-shader_parameter/aurora_cortinas = 3.0
-shader_parameter/aurora_raios = 146.0
-shader_parameter/aurora_profundidade = 0.32
-shader_parameter/aurora_sentido = 1.0
-shader_parameter/velocidade = 0.07
+shader_parameter/aurora_intensidade = 0.34
+shader_parameter/aurora_altura = 0.56
+shader_parameter/aurora_alcance = 0.56
+shader_parameter/aurora_cortinas = 2.0
+shader_parameter/aurora_raios = 110.0
+shader_parameter/aurora_profundidade = 0.38
+shader_parameter/aurora_luz = 0.8
+shader_parameter/aurora_cintilacao = 0.18
+shader_parameter/velocidade = 0.22
 shader_parameter/estrelas_densidade = 0.5
 shader_parameter/estrelas_brilho = 1.0
 shader_parameter/nevoa = 0.35
 shader_parameter/vinheta = 0.25
-shader_parameter/suavidade = 1.0
+shader_parameter/suavidade = 0.85
 shader_parameter/estrela_ativa = 1.0
 shader_parameter/estrela_posicao = Vector2(0.9, 0.18)
 shader_parameter/estrela_raio = 0.085
@@ -46,44 +48,39 @@ shader_parameter/estrela_raios_quantidade = 18.0
 shader_parameter/estrela_raios_alcance = 1.35
 shader_parameter/estrela_holografia = 0.35
 
-[node name="FundoInverno" type="Node2D" unique_id=343043055]
+[node name="FundoInverno" type="Node2D" unique_id=1095145783]
 script = ExtResource("1_fundo")
-suavidade_do_degrade = 1.0
-aurora_ativa = false
-aurora_intensidade = 0.58
-aurora_altura = 0.71
-aurora_alcance = 1.0
-aurora_raios = 146.0
-aurora_velocidade = 0.07
-aurora_profundidade = 0.32
-estrela_ativa = true
-estrela_posicao = Vector2(0.9, 0.18)
-estrela_tamanho = 0.085
-estrela_intensidade = 1.15
-estrela_raios_intensidade = 0.6
-estrela_raios_quantidade = 18
-estrela_raios_alcance = 1.35
-estrela_holografia = 0.35
+aurora_intensidade = 0.34
+aurora_altura = 0.56
+aurora_alcance = 0.56
+aurora_cortinas = 2
 
-[node name="Camada" type="CanvasLayer" parent="." unique_id=403898745]
+[node name="Camada" type="CanvasLayer" parent="." unique_id=644098312]
 layer = -100
 
-[node name="Ceu" type="ColorRect" parent="Camada" unique_id=761141458]
+[node name="Ceu" type="ColorRect" parent="Camada" unique_id=242937442]
 material = SubResource("ShaderMaterial_ceu")
 offset_right = 1920.0
 offset_bottom = 1080.0
+rotation = 2.1600897
 mouse_filter = 2
 
-[node name="NeveLonge" type="Node2D" parent="Camada" unique_id=793791200]
+[node name="NuvensFundo" type="Node2D" parent="Camada" unique_id=1275340224]
+script = ExtResource("7_nuvens")
+
+[node name="NeveLonge" type="Node2D" parent="Camada" unique_id=647027171]
 script = ExtResource("3_neve")
 textura_flocos = ExtResource("4_longe")
 
-[node name="NeveMeio" type="Node2D" parent="Camada" unique_id=34372239]
+[node name="NeveMeio" type="Node2D" parent="Camada" unique_id=217973200]
 script = ExtResource("3_neve")
 textura_flocos = ExtResource("5_meio")
 
-[node name="CamadaPerto" type="CanvasLayer" parent="." unique_id=1386080571]
+[node name="NuvensFrente" type="Node2D" parent="Camada" unique_id=1802126695]
+script = ExtResource("7_nuvens")
 
-[node name="NevePerto" type="Node2D" parent="CamadaPerto" unique_id=1108846338]
+[node name="CamadaPerto" type="CanvasLayer" parent="." unique_id=1757640375]
+
+[node name="NevePerto" type="Node2D" parent="CamadaPerto" unique_id=93243338]
 script = ExtResource("3_neve")
 textura_flocos = ExtResource("6_perto")

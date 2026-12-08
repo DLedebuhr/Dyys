@@ -1,0 +1,392 @@
+[gd_scene format=3 uid="uid://ch8qmlt8sl5f3"]
+
+[ext_resource type="PackedScene" uid="uid://bqpl355v5evxi" path="res://Scenes/Cenarios/Backgrounds/Inverno/FundoInvernoAzul.tscn" id="2_4ofjh"]
+[ext_resource type="PackedScene" uid="uid://bgr2cm7yllk3e" path="res://Scenes/Cameras/CameraJogador.tscn" id="cam"]
+[ext_resource type="PackedScene" path="res://Scenes/Levels/Inverno/Mecanicas/Cristais/CristalPontiagudo.tscn" id="cri"]
+[ext_resource type="Script" uid="uid://dd7av31j8cnnv" path="res://Scenes/Levels/Inverno/Mecanicas/Congelamento/ControladorCongelamento.gd" id="ctl"]
+[ext_resource type="PackedScene" path="res://Scenes/Levels/Inverno/Mecanicas/Plataformas/PlataformaGeloEscorregadia.tscn" id="esc"]
+[ext_resource type="PackedScene" path="res://Scenes/Levels/Inverno/Mecanicas/Flores/FlorGelo.tscn" id="flo"]
+[ext_resource type="PackedScene" path="res://Scenes/Levels/Inverno/Mecanicas/Ventos/ItemVentoColetavel.tscn" id="ite"]
+[ext_resource type="PackedScene" uid="uid://cn288il5ik5ex" path="res://Ophelia/OPHELIA.tscn" id="oph"]
+[ext_resource type="PackedScene" path="res://Scenes/Levels/Inverno/Mecanicas/Pontes/PonteGeloLenco.tscn" id="pil"]
+[ext_resource type="PackedScene" path="res://Scenes/Levels/Inverno/Mecanicas/Pontes/PonteGeloPisar.tscn" id="pip"]
+[ext_resource type="PackedScene" path="res://Scenes/Levels/Inverno/Mecanicas/Plataformas/PlataformaGeloDeslizante.tscn" id="pla"]
+[ext_resource type="Script" uid="uid://nfxst2vxaa34" path="res://Scenes/Levels/Inverno/Mecanicas/Testes/TesteMecanicasInverno.gd" id="s"]
+[ext_resource type="PackedScene" path="res://Scenes/Levels/Inverno/Mecanicas/Tochas/TochaAquecimento.tscn" id="toc"]
+[ext_resource type="PackedScene" path="res://Scenes/Levels/Inverno/Mecanicas/Ventos/CorrenteVento.tscn" id="ven"]
+
+[node name="TesteMecanicasInverno" type="Node2D" unique_id=585324404]
+script = ExtResource("s")
+
+[node name="Fundo" type="CanvasLayer" parent="." unique_id=1091489964]
+layer = -100
+
+[node name="Cor" type="ColorRect" parent="Fundo" unique_id=327240621]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.62, 0.77, 0.9, 1)
+
+[node name="FundoInvernoAzul" parent="." unique_id=2051113374 instance=ExtResource("2_4ofjh")]
+
+[node name="Chao1" type="StaticBody2D" parent="." unique_id=1124912949]
+collision_mask = 0
+
+[node name="Colisao" type="CollisionPolygon2D" parent="Chao1" unique_id=510823392]
+polygon = PackedVector2Array(-600, 0, 2500, 0, 2500, 200, -600, 200)
+
+[node name="Desenho" type="Polygon2D" parent="Chao1" unique_id=771258759]
+color = Color(0.22, 0.3, 0.4, 1)
+polygon = PackedVector2Array(-600, 0, 2500, 0, 2500, 200, -600, 200)
+
+[node name="PocoFundo1" type="StaticBody2D" parent="." unique_id=911669930]
+collision_mask = 0
+
+[node name="Colisao" type="CollisionPolygon2D" parent="PocoFundo1" unique_id=1099647858]
+polygon = PackedVector2Array(3600, 240, 4800, 240, 4800, 440, 3600, 440)
+
+[node name="Desenho" type="Polygon2D" parent="PocoFundo1" unique_id=2000387458]
+color = Color(0.22, 0.3, 0.4, 1)
+polygon = PackedVector2Array(3600, 240, 4800, 240, 4800, 440, 3600, 440)
+
+[node name="Degrau1E" type="StaticBody2D" parent="." unique_id=956925214]
+collision_mask = 0
+
+[node name="Colisao" type="CollisionPolygon2D" parent="Degrau1E" unique_id=2039914600]
+polygon = PackedVector2Array(3600, 120, 3700, 120, 3700, 240, 3600, 240)
+
+[node name="Desenho" type="Polygon2D" parent="Degrau1E" unique_id=1281809525]
+color = Color(0.22, 0.3, 0.4, 1)
+polygon = PackedVector2Array(3600, 120, 3700, 120, 3700, 240, 3600, 240)
+
+[node name="Degrau1D" type="StaticBody2D" parent="." unique_id=1942643900]
+collision_mask = 0
+
+[node name="Colisao" type="CollisionPolygon2D" parent="Degrau1D" unique_id=1740742360]
+polygon = PackedVector2Array(4700, 120, 4800, 120, 4800, 240, 4700, 240)
+
+[node name="Desenho" type="Polygon2D" parent="Degrau1D" unique_id=934339949]
+color = Color(0.22, 0.3, 0.4, 1)
+polygon = PackedVector2Array(4700, 120, 4800, 120, 4800, 240, 4700, 240)
+
+[node name="Chao2" type="StaticBody2D" parent="." unique_id=84171349]
+collision_mask = 0
+
+[node name="Colisao" type="CollisionPolygon2D" parent="Chao2" unique_id=319154734]
+polygon = PackedVector2Array(4800, 0, 6500, 0, 6500, 200, 4800, 200)
+
+[node name="Desenho" type="Polygon2D" parent="Chao2" unique_id=2106484044]
+color = Color(0.22, 0.3, 0.4, 1)
+polygon = PackedVector2Array(4800, 0, 6500, 0, 6500, 200, 4800, 200)
+
+[node name="PocoFundo2" type="StaticBody2D" parent="." unique_id=1004237287]
+collision_mask = 0
+
+[node name="Colisao" type="CollisionPolygon2D" parent="PocoFundo2" unique_id=1751391094]
+polygon = PackedVector2Array(6500, 240, 7550, 240, 7550, 440, 6500, 440)
+
+[node name="Desenho" type="Polygon2D" parent="PocoFundo2" unique_id=823310760]
+color = Color(0.22, 0.3, 0.4, 1)
+polygon = PackedVector2Array(6500, 240, 7550, 240, 7550, 440, 6500, 440)
+
+[node name="Degrau2E" type="StaticBody2D" parent="." unique_id=1075496251]
+collision_mask = 0
+
+[node name="Colisao" type="CollisionPolygon2D" parent="Degrau2E" unique_id=1991637056]
+polygon = PackedVector2Array(6500, 120, 6600, 120, 6600, 240, 6500, 240)
+
+[node name="Desenho" type="Polygon2D" parent="Degrau2E" unique_id=1927680908]
+color = Color(0.22, 0.3, 0.4, 1)
+polygon = PackedVector2Array(6500, 120, 6600, 120, 6600, 240, 6500, 240)
+
+[node name="Degrau2D" type="StaticBody2D" parent="." unique_id=1552690836]
+collision_mask = 0
+
+[node name="Colisao" type="CollisionPolygon2D" parent="Degrau2D" unique_id=1388444368]
+polygon = PackedVector2Array(7450, 120, 7550, 120, 7550, 240, 7450, 240)
+
+[node name="Desenho" type="Polygon2D" parent="Degrau2D" unique_id=1223163877]
+color = Color(0.22, 0.3, 0.4, 1)
+polygon = PackedVector2Array(7450, 120, 7550, 120, 7550, 240, 7450, 240)
+
+[node name="Chao3" type="StaticBody2D" parent="." unique_id=1326178042]
+collision_mask = 0
+
+[node name="Colisao" type="CollisionPolygon2D" parent="Chao3" unique_id=574121693]
+polygon = PackedVector2Array(7550, 0, 8300, 0, 8300, 200, 7550, 200)
+
+[node name="Desenho" type="Polygon2D" parent="Chao3" unique_id=515970256]
+color = Color(0.22, 0.3, 0.4, 1)
+polygon = PackedVector2Array(7550, 0, 8300, 0, 8300, 200, 7550, 200)
+
+[node name="PocoFundo3" type="StaticBody2D" parent="." unique_id=1513351878]
+collision_mask = 0
+
+[node name="Colisao" type="CollisionPolygon2D" parent="PocoFundo3" unique_id=527937877]
+polygon = PackedVector2Array(8300, 240, 9400, 240, 9400, 440, 8300, 440)
+
+[node name="Desenho" type="Polygon2D" parent="PocoFundo3" unique_id=2109113977]
+color = Color(0.22, 0.3, 0.4, 1)
+polygon = PackedVector2Array(8300, 240, 9400, 240, 9400, 440, 8300, 440)
+
+[node name="Degrau3E" type="StaticBody2D" parent="." unique_id=1505471074]
+collision_mask = 0
+
+[node name="Colisao" type="CollisionPolygon2D" parent="Degrau3E" unique_id=1923423740]
+polygon = PackedVector2Array(8300, 120, 8400, 120, 8400, 240, 8300, 240)
+
+[node name="Desenho" type="Polygon2D" parent="Degrau3E" unique_id=796353304]
+color = Color(0.22, 0.3, 0.4, 1)
+polygon = PackedVector2Array(8300, 120, 8400, 120, 8400, 240, 8300, 240)
+
+[node name="Degrau3D" type="StaticBody2D" parent="." unique_id=132151247]
+collision_mask = 0
+
+[node name="Colisao" type="CollisionPolygon2D" parent="Degrau3D" unique_id=778678251]
+polygon = PackedVector2Array(9300, 120, 9400, 120, 9400, 240, 9300, 240)
+
+[node name="Desenho" type="Polygon2D" parent="Degrau3D" unique_id=1062877108]
+color = Color(0.22, 0.3, 0.4, 1)
+polygon = PackedVector2Array(9300, 120, 9400, 120, 9400, 240, 9300, 240)
+
+[node name="Chao4" type="StaticBody2D" parent="." unique_id=2114692139]
+collision_mask = 0
+
+[node name="Colisao" type="CollisionPolygon2D" parent="Chao4" unique_id=752150217]
+polygon = PackedVector2Array(9400, 0, 10600, 0, 10600, 200, 9400, 200)
+
+[node name="Desenho" type="Polygon2D" parent="Chao4" unique_id=1895088050]
+color = Color(0.22, 0.3, 0.4, 1)
+polygon = PackedVector2Array(9400, 0, 10600, 0, 10600, 200, 9400, 200)
+
+[node name="PlataformaAlta" type="StaticBody2D" parent="." unique_id=1889305889]
+collision_mask = 0
+
+[node name="Colisao" type="CollisionPolygon2D" parent="PlataformaAlta" unique_id=2025828052]
+polygon = PackedVector2Array(10020, -700, 10500, -700, 10500, -660, 10020, -660)
+
+[node name="Desenho" type="Polygon2D" parent="PlataformaAlta" unique_id=456853174]
+color = Color(0.22, 0.3, 0.4, 1)
+polygon = PackedVector2Array(10020, -700, 10500, -700, 10500, -660, 10020, -660)
+
+[node name="PlataformaDistante" type="StaticBody2D" parent="." unique_id=1786704412]
+collision_mask = 0
+
+[node name="Colisao" type="CollisionPolygon2D" parent="PlataformaDistante" unique_id=910072455]
+polygon = PackedVector2Array(11420, -1150, 11900, -1150, 11900, -1110, 11420, -1110)
+
+[node name="Desenho" type="Polygon2D" parent="PlataformaDistante" unique_id=453927752]
+color = Color(0.22, 0.3, 0.4, 1)
+polygon = PackedVector2Array(11420, -1150, 11900, -1150, 11900, -1110, 11420, -1110)
+
+[node name="ControladorCongelamento" type="Node" parent="." unique_id=902227440]
+script = ExtResource("ctl")
+atraso_antes_de_congelar = 1.5
+velocidade_congelamento = 4.0
+velocidade_recuperacao = 18.0
+
+[node name="Tocha1" parent="." unique_id=141015217 instance=ExtResource("toc")]
+position = Vector2(1900, 0)
+
+[node name="Tocha2" parent="." unique_id=1071403865 instance=ExtResource("toc")]
+position = Vector2(3350, 0)
+
+[node name="Tocha3" parent="." unique_id=1114207028 instance=ExtResource("toc")]
+position = Vector2(4950, 0)
+
+[node name="Tocha4" parent="." unique_id=1601010793 instance=ExtResource("toc")]
+position = Vector2(6400, 0)
+
+[node name="Tocha5" parent="." unique_id=1966979444 instance=ExtResource("toc")]
+position = Vector2(7650, 0)
+
+[node name="Tocha6" parent="." unique_id=847848884 instance=ExtResource("toc")]
+position = Vector2(8700, 0)
+
+[node name="Tocha7" parent="." unique_id=1651746261 instance=ExtResource("toc")]
+position = Vector2(9500, 0)
+
+[node name="PlataformaDeslizante" parent="." unique_id=1013298325 instance=ExtResource("pla")]
+position = Vector2(3760, 15)
+ativacao = 3
+distancia = 880.0
+retorno_automatico = true
+tempo_antes_de_retornar = 3.0
+
+[node name="FlorDeGelo" parent="." unique_id=1564428948 instance=ExtResource("flo")]
+position = Vector2(5500, -45)
+
+[node name="CristalEnganoso" parent="." unique_id=1626268214 instance=ExtResource("cri")]
+position = Vector2(6150, -330)
+
+[node name="PonteDePisar1" parent="." unique_id=941590432 instance=ExtResource("pip")]
+position = Vector2(6632, 14)
+
+[node name="PonteDePisar2" parent="." unique_id=1424466847 instance=ExtResource("pip")]
+position = Vector2(6894, 14)
+
+[node name="PonteDePisar3" parent="." unique_id=739809461 instance=ExtResource("pip")]
+position = Vector2(7156, 14)
+
+[node name="PonteDePisar4" parent="." unique_id=716973390 instance=ExtResource("pip")]
+position = Vector2(7418, 14)
+
+[node name="PonteDoLenco1" parent="." unique_id=1406213429 instance=ExtResource("pil")]
+position = Vector2(8550, -260)
+
+[node name="PonteDoLenco2" parent="." unique_id=1019622407 instance=ExtResource("pil")]
+position = Vector2(8850, -260)
+
+[node name="PonteDoLenco3" parent="." unique_id=6728046 instance=ExtResource("pil")]
+position = Vector2(9150, -260)
+
+[node name="VentoVertical" parent="." unique_id=1105988356 instance=ExtResource("ven")]
+position = Vector2(9900, -450)
+forca = 360.0
+
+[node name="VentoDiagonal" parent="." unique_id=22995447 instance=ExtResource("ven")]
+position = Vector2(10960, -960)
+rotation = -0.5236
+direcao_graus = 0.0
+forca = 380.0
+
+[node name="Placa1" type="Label" parent="." unique_id=2014349196]
+offset_top = -420.0
+offset_right = 700.0
+offset_bottom = -360.0
+theme_override_font_sizes/font_size = 30
+text = "1  FRIO: fique longe de tochas e veja o gelo crescer"
+
+[node name="Placa2" type="Label" parent="." unique_id=547232379]
+offset_left = 1700.0
+offset_top = -420.0
+offset_right = 2400.0
+offset_bottom = -360.0
+theme_override_font_sizes/font_size = 30
+text = "2  TOCHA: aqueça aqui"
+
+[node name="Placa3" type="Label" parent="." unique_id=1140418060]
+offset_left = 2500.0
+offset_top = -420.0
+offset_right = 3200.0
+offset_bottom = -360.0
+theme_override_font_sizes/font_size = 30
+text = "3  FRIO DE NOVO"
+
+[node name="Placa4" type="Label" parent="." unique_id=551221769]
+offset_left = 3650.0
+offset_top = -420.0
+offset_right = 4350.0
+offset_bottom = -360.0
+theme_override_font_sizes/font_size = 30
+text = "4  PLATAFORMA DESLIZANTE (pise ou ataque)"
+
+[node name="Placa5" type="Label" parent="." unique_id=2007116104]
+offset_left = 5150.0
+offset_top = -420.0
+offset_right = 5850.0
+offset_bottom = -360.0
+theme_override_font_sizes/font_size = 30
+text = "5  FLOR (ataque: ela dispara espinhos)"
+
+[node name="Placa6" type="Label" parent="." unique_id=1336388897]
+offset_left = 5900.0
+offset_top = -520.0
+offset_right = 6600.0
+offset_bottom = -460.0
+theme_override_font_sizes/font_size = 30
+text = "6  CRISTAL (prenda o lenço e pendure-se)"
+
+[node name="Placa7" type="Label" parent="." unique_id=430733622]
+offset_left = 6450.0
+offset_top = -420.0
+offset_right = 7150.0
+offset_bottom = -360.0
+theme_override_font_sizes/font_size = 30
+text = "7  PONTE QUE QUEBRA AO PISAR"
+
+[node name="Placa8" type="Label" parent="." unique_id=77275762]
+offset_left = 8250.0
+offset_top = -520.0
+offset_right = 8950.0
+offset_bottom = -460.0
+theme_override_font_sizes/font_size = 30
+text = "8  PONTE QUE QUEBRA COM O LENÇO"
+
+[node name="Placa9" type="Label" parent="." unique_id=243668814]
+offset_left = 9650.0
+offset_top = -1000.0
+offset_right = 10350.0
+offset_bottom = -940.0
+theme_override_font_sizes/font_size = 30
+text = "9  VENTO VERTICAL (planeie)"
+
+[node name="Placa10" type="Label" parent="." unique_id=251256235]
+offset_left = 10500.0
+offset_top = -1300.0
+offset_right = 11200.0
+offset_bottom = -1240.0
+theme_override_font_sizes/font_size = 30
+text = "10  VENTO DIAGONAL"
+
+[node name="Chao1b" type="StaticBody2D" parent="." unique_id=1952487194]
+collision_mask = 0
+
+[node name="Colisao" type="CollisionPolygon2D" parent="Chao1b" unique_id=930435164]
+polygon = PackedVector2Array(3100, 0, 3600, 0, 3600, 200, 3100, 200)
+
+[node name="Desenho" type="Polygon2D" parent="Chao1b" unique_id=1293736404]
+color = Color(0.22, 0.3, 0.4, 1)
+polygon = PackedVector2Array(3100, 0, 3600, 0, 3600, 200, 3100, 200)
+
+[node name="GeloEscorregadio" parent="." unique_id=1518450452 instance=ExtResource("esc")]
+position = Vector2(2800, 0)
+
+[node name="PlacaGelo" type="Label" parent="." unique_id=183225440]
+offset_left = 2500.0
+offset_top = -300.0
+offset_right = 3200.0
+offset_bottom = -240.0
+theme_override_font_sizes/font_size = 30
+text = "3b  GELO ESCORREGADIO (a Ophelia desliza)"
+
+[node name="ItemVento1" parent="." unique_id=1309749041 instance=ExtResource("ite")]
+position = Vector2(9560, -50)
+reaparecer_apos = 4.0
+
+[node name="ItemVento2" parent="." unique_id=1622746112 instance=ExtResource("ite")]
+position = Vector2(9680, -50)
+reaparecer_apos = 4.0
+
+[node name="PlacaItem" type="Label" parent="." unique_id=1847410105]
+offset_left = 9350.0
+offset_top = -300.0
+offset_right = 10050.0
+offset_bottom = -240.0
+theme_override_font_sizes/font_size = 28
+text = "ITEM DE VENTO: F pega  |  segure F + clique planta  |  ataque o cristal"
+
+[node name="OPHELIA" parent="." unique_id=1111729789 instance=ExtResource("oph")]
+position = Vector2(200, -150)
+
+[node name="CameraJogador" parent="." unique_id=589478389 node_paths=PackedStringArray("jogador") instance=ExtResource("cam")]
+zoom = Vector2(0.7, 0.7)
+limit_left = -700
+limit_top = -1700
+limit_right = 12400
+limit_bottom = 700
+jogador = NodePath("../OPHELIA")
+
+[node name="Interface" type="CanvasLayer" parent="." unique_id=292991840]
+layer = 12
+
+[node name="Estado" type="Label" parent="Interface" unique_id=231146768]
+offset_left = 24.0
+offset_top = 16.0
+offset_right = 1800.0
+offset_bottom = 90.0
+theme_override_font_sizes/font_size = 20
+text = "Teste do Inverno"

@@ -1,0 +1,41 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scenes/Levels/Outono/Armadilhas/Bolotas/ArmadilhaBolotas.gd" id="1_arm"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sensor"]
+size = Vector2(520, 700)
+
+[node name="ArmadilhaBolotas" type="StaticBody2D"]
+collision_mask = 0
+script = ExtResource("1_arm")
+
+[node name="Artes" type="Node2D" parent="."]
+
+[node name="Galho" type="Polygon2D" parent="Artes"]
+color = Color(0.3, 0.19, 0.1, 1)
+polygon = PackedVector2Array(-260, -30, 260, -30, 260, 10, -260, 10)
+
+[node name="ColisaoGalho" type="CollisionPolygon2D" parent="."]
+polygon = PackedVector2Array(-260, -30, 260, -30, 260, 10, -260, 10)
+
+[node name="Sensor" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Sensor"]
+position = Vector2(0, 370)
+shape = SubResource("RectangleShape2D_sensor")
+
+[node name="PontosBolota" type="Node2D" parent="."]
+
+[node name="PontoBolota_01" type="Marker2D" parent="PontosBolota"]
+position = Vector2(-90, 50)
+
+[node name="PontoBolota_02" type="Marker2D" parent="PontosBolota"]
+position = Vector2(90, 50)
+
+[node name="Recursos" type="Node2D" parent="."]
+
+[node name="BolotaModelo" type="Sprite2D" parent="Recursos"]
+visible = false

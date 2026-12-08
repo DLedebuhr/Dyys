@@ -1,0 +1,333 @@
+[gd_scene format=3 uid="uid://kn7fnei5datm"]
+
+[ext_resource type="Script" uid="uid://ch140mxgt53o0" path="res://Scenes/Interactables/Seiva2/Seiva2.gd" id="1"]
+[ext_resource type="Script" uid="uid://bd7nu5aj06dgn" path="res://Scenes/Interactables/Seiva2/AnimacaoAguaSeiva2.gd" id="2"]
+[ext_resource type="Texture2D" uid="uid://d52gvxcett18" path="res://Assets/Caixa/Frame 109.png" id="2_vs6s2"]
+[ext_resource type="Script" uid="uid://dn28u5l75s3iv" path="res://Scenes/Interactables/Seiva2/PontoColetaSeiva.gd" id="3"]
+[ext_resource type="Script" uid="uid://cquvytvec8qn8" path="res://Scenes/Interactables/Seiva2/ReservatorioSeiva.gd" id="6"]
+[ext_resource type="Texture2D" uid="uid://dmceux8xj26fc" path="res://Assets/Caixa/Frame 110.png" id="6_7ctc0"]
+[ext_resource type="Script" uid="uid://x3hikkppq255" path="res://Scenes/Interactables/Seiva2/QuedaSeiva.gd" id="7"]
+[ext_resource type="AudioStream" uid="uid://c1yr6fsmu0l" path="res://Assets/Audio/SFX/C.mp3" id="8_4vobv"]
+[ext_resource type="PackedScene" path="res://Scenes/Interactables/Seiva2/EfeitosBacia.tscn" id="efeitos"]
+[ext_resource type="Script" uid="uid://d3qqfvxkxgt5u" path="res://Scenes/Interactables/Seiva2/EspumaSeiva.gd" id="foam"]
+
+[node name="Seiva2" type="Node2D" unique_id=1960942660]
+script = ExtResource("1")
+distancia_coleta = 200.0
+acompanhar_bacias = false
+usar_paleta_global = true
+cor_agua = Color(1, 1, 1, 1)
+cor_base_agua = Color(0.99607843, 0.83137256, 0.5411765, 1)
+cor_reflexo_claro = Color(1, 1, 1, 1)
+cor_reflexo_escuro = Color(0.99607843, 0.83137256, 0.5411765, 1)
+cor_reflexo_suave = Color(1, 1, 1, 1)
+cor_luz_chegada = Color(1, 1, 1, 1)
+cor_espuma = Color(0.9990981, 0.94842273, 0.86284167, 1)
+cor_respingo = Color(1, 1, 1, 1)
+cor_linha_superficie = Color(1, 1, 1, 0.54901963)
+
+[node name="Base" type="Sprite2D" parent="." unique_id=605160903]
+z_index = -2
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_vs6s2")
+centered = false
+
+[node name="Agua" type="Node2D" parent="." unique_id=1754150949]
+script = ExtResource("2")
+
+[node name="Ponto1" type="Marker2D" parent="Agua" unique_id=963931566]
+position = Vector2(623, 421)
+
+[node name="Agua" type="Node2D" parent="Agua/Ponto1" unique_id=1763392810]
+script = ExtResource("6")
+tamanho = Vector2(354, 17)
+tom = Color(1, 1, 1, 1)
+cor_base_agua = Color(0.99607843, 0.83137256, 0.5411765, 1)
+cor_reflexo_claro = Color(1, 1, 1, 1)
+cor_reflexo_escuro = Color(0.99607843, 0.83137256, 0.5411765, 1)
+cor_linha_superficie = Color(1, 1, 1, 0.54901963)
+area_calma = Vector2(170, 42)
+cor_respingo = Color(1, 1, 1, 1)
+
+[node name="Ponto2" type="Marker2D" parent="Agua" unique_id=1749319472]
+position = Vector2(797, 787)
+
+[node name="Agua" type="Node2D" parent="Agua/Ponto2" unique_id=1434149547]
+position = Vector2(1, 1)
+script = ExtResource("6")
+tamanho = Vector2(582, 19)
+tom = Color(1, 1, 1, 1)
+cor_base_agua = Color(0.99607843, 0.83137256, 0.5411765, 1)
+cor_reflexo_claro = Color(1, 1, 1, 1)
+cor_reflexo_escuro = Color(0.99607843, 0.83137256, 0.5411765, 1)
+cor_linha_superficie = Color(1, 1, 1, 0.54901963)
+cor_respingo = Color(1, 1, 1, 1)
+
+[node name="Ponto3" type="Marker2D" parent="Agua" unique_id=1989100294]
+position = Vector2(30, 1159)
+
+[node name="Agua" type="Node2D" parent="Agua/Ponto3" unique_id=768445048]
+position = Vector2(0, -1)
+script = ExtResource("6")
+tamanho = Vector2(1544, 22)
+tom = Color(1, 1, 1, 1)
+cor_base_agua = Color(0.99607843, 0.83137256, 0.5411765, 1)
+cor_reflexo_claro = Color(1, 1, 1, 1)
+cor_reflexo_escuro = Color(0.99607843, 0.83137256, 0.5411765, 1)
+cor_linha_superficie = Color(1, 1, 1, 0.54901963)
+cor_respingo = Color(1, 1, 1, 1)
+
+[node name="Queda12Esquerda" type="Node2D" parent="Agua" unique_id=56181538]
+z_index = 6
+script = ExtResource("7")
+tom = Color(1, 1, 1, 1)
+cor_base_agua = Color(0.99607843, 0.83137256, 0.5411765, 1)
+cor_reflexo_claro = Color(1, 1, 1, 1)
+cor_reflexo_escuro = Color(0.99607843, 0.83137256, 0.5411765, 1)
+cor_reflexo_suave = Color(1, 1, 1, 1)
+cor_luz_chegada = Color(1, 1, 1, 1)
+inicio_opacidade_final = 0.0
+opacidade_final = 0.2
+
+[node name="Inicio" type="Marker2D" parent="Agua/Queda12Esquerda" unique_id=1885626358]
+position = Vector2(666, 419)
+
+[node name="Fim" type="Marker2D" parent="Agua/Queda12Esquerda" unique_id=1040862814]
+position = Vector2(668, 781)
+
+[node name="Queda12Direita" type="Node2D" parent="Agua" unique_id=10826965]
+z_index = -1
+script = ExtResource("7")
+espessura_inicio = 50.0
+espessura_final = 50.0
+tom = Color(1, 1, 1, 1)
+cor_base_agua = Color(0.99607843, 0.83137256, 0.5411765, 1)
+cor_reflexo_claro = Color(1, 1, 1, 1)
+cor_reflexo_escuro = Color(0.99607843, 0.83137256, 0.5411765, 1)
+cor_reflexo_suave = Color(1, 1, 1, 1)
+cor_luz_chegada = Color(1, 1, 1, 1)
+inicio_opacidade_final = 0.29
+opacidade_final = 0.2
+
+[node name="Inicio" type="Marker2D" parent="Agua/Queda12Direita" unique_id=1749822350]
+position = Vector2(923, 421)
+
+[node name="Fim" type="Marker2D" parent="Agua/Queda12Direita" unique_id=428904410]
+position = Vector2(924, 783)
+
+[node name="Queda23Esquerda" type="Node2D" parent="Agua" unique_id=229948341]
+z_index = -1
+script = ExtResource("7")
+espessura_inicio = 90.0
+espessura_final = 90.0
+tom = Color(1, 1, 1, 1)
+cor_base_agua = Color(0.99607843, 0.83137256, 0.5411765, 1)
+cor_reflexo_claro = Color(1, 1, 1, 1)
+cor_reflexo_escuro = Color(0.99607843, 0.83137256, 0.5411765, 1)
+cor_reflexo_suave = Color(1, 1, 1, 1)
+cor_luz_chegada = Color(1, 1, 1, 1)
+inicio_opacidade_final = 0.0
+opacidade_final = 0.2
+
+[node name="Inicio" type="Marker2D" parent="Agua/Queda23Esquerda" unique_id=1783046376]
+position = Vector2(557, 777)
+
+[node name="Fim" type="Marker2D" parent="Agua/Queda23Esquerda" unique_id=12416023]
+position = Vector2(557, 1158)
+
+[node name="Queda23Direita" type="Node2D" parent="Agua" unique_id=756161345]
+z_index = 6
+script = ExtResource("7")
+espessura_inicio = 70.0
+espessura_final = 70.0
+tom = Color(1, 1, 1, 1)
+cor_base_agua = Color(0.99607843, 0.83137256, 0.5411765, 1)
+cor_reflexo_claro = Color(1, 1, 1, 1)
+cor_reflexo_escuro = Color(0.99607843, 0.83137256, 0.5411765, 1)
+cor_reflexo_suave = Color(1, 1, 1, 1)
+cor_luz_chegada = Color(1, 1, 1, 1)
+inicio_opacidade_final = 0.0
+opacidade_final = 0.2
+
+[node name="Inicio" type="Marker2D" parent="Agua/Queda23Direita" unique_id=1318750052]
+position = Vector2(1054, 776)
+
+[node name="Fim" type="Marker2D" parent="Agua/Queda23Direita" unique_id=2003536863]
+position = Vector2(1054, 1157)
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1823924334]
+z_index = 5
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("6_7ctc0")
+centered = false
+
+[node name="PontosColeta" type="Node2D" parent="." unique_id=1339156561]
+
+[node name="Bacia1" type="Marker2D" parent="PontosColeta" unique_id=2083320232]
+position = Vector2(800, 425)
+script = ExtResource("3")
+distancia_coleta = 200.0
+
+[node name="Bacia2" type="Marker2D" parent="PontosColeta" unique_id=228567088]
+position = Vector2(796, 789)
+script = ExtResource("3")
+distancia_coleta = 300.0
+
+[node name="Bacia3" type="Marker2D" parent="PontosColeta" unique_id=228230385]
+position = Vector2(799, 1160)
+script = ExtResource("3")
+distancia_coleta = 400.0
+
+[node name="SomEncher" type="AudioStreamPlayer2D" parent="." unique_id=1194179823]
+position = Vector2(796, 822)
+stream = ExtResource("8_4vobv")
+max_polyphony = 4
+parameters/looping = true
+
+[node name="SonsAgua" type="Node2D" parent="." unique_id=1528056537]
+
+[node name="QuedaSuperiorEsquerda" type="AudioStreamPlayer2D" parent="SonsAgua" unique_id=166050520]
+position = Vector2(666, 600)
+stream = ExtResource("8_4vobv")
+volume_db = -16.0
+autoplay = true
+max_distance = 600.0
+attenuation = 1.5
+panning_strength = 0.6
+parameters/looping = true
+
+[node name="QuedaSuperiorDireita" type="AudioStreamPlayer2D" parent="SonsAgua" unique_id=981755909]
+position = Vector2(923, 600)
+stream = ExtResource("8_4vobv")
+volume_db = -16.0
+autoplay = true
+max_distance = 600.0
+attenuation = 1.5
+panning_strength = 0.6
+parameters/looping = true
+
+[node name="QuedaInferiorEsquerda" type="AudioStreamPlayer2D" parent="SonsAgua" unique_id=1222931917]
+position = Vector2(557, 965)
+stream = ExtResource("8_4vobv")
+volume_db = -16.0
+autoplay = true
+max_distance = 600.0
+attenuation = 1.5
+panning_strength = 0.6
+parameters/looping = true
+
+[node name="QuedaInferiorDireita" type="AudioStreamPlayer2D" parent="SonsAgua" unique_id=850859362]
+position = Vector2(1054, 965)
+stream = ExtResource("8_4vobv")
+volume_db = -16.0
+autoplay = true
+max_distance = 600.0
+attenuation = 1.5
+panning_strength = 0.6
+parameters/looping = true
+
+[node name="EfeitosAgua" type="Node2D" parent="." unique_id=211817589]
+
+[node name="Bacia1" parent="EfeitosAgua" unique_id=1132470870 instance=ExtResource("efeitos")]
+visible = false
+reservatorio = NodePath("../../Agua/Ponto1/Agua")
+plataforma = NodePath("../../Colisoes/BaciaSuperior")
+intensidade = 0.665
+altura_maxima = 668.843
+
+[node name="Bacia2" parent="EfeitosAgua" unique_id=1968874599 instance=ExtResource("efeitos")]
+reservatorio = NodePath("../../Agua/Ponto2/Agua")
+plataforma = NodePath("../../Colisoes/BaciaMeio")
+
+[node name="Bacia3" parent="EfeitosAgua" unique_id=49020521 instance=ExtResource("efeitos")]
+position = Vector2(22, -149)
+reservatorio = NodePath("../../Agua/Ponto3/Agua")
+plataforma = NodePath("../../Colisoes/BaciaInferior")
+
+[node name="Espuma" type="Node2D" parent="." unique_id=1169464951]
+
+[node name="Bacia2" type="Sprite2D" parent="Espuma" unique_id=1895620914]
+modulate = Color(1, 1, 1, 0.78)
+self_modulate = Color(1, 1, 1, 0)
+z_index = 6
+z_as_relative = false
+position = Vector2(653, 772.99994)
+scale = Vector2(0.26, 0.19)
+centered = false
+offset = Vector2(-520, -148)
+script = ExtResource("foam")
+fase = 0.7
+cor_espuma = Color(0.9990981, 0.94842273, 0.86284167, 1)
+
+[node name="Bacia3" type="Sprite2D" parent="Espuma" unique_id=52687816]
+modulate = Color(1, 1, 1, 0.78)
+self_modulate = Color(1, 1, 1, 0)
+z_index = -1
+z_as_relative = false
+position = Vector2(546, 1149)
+scale = Vector2(0.4, 0.254)
+centered = false
+offset = Vector2(-520, -148)
+script = ExtResource("foam")
+altura_onda = 62.0
+agitacao = 1.05
+pulsacao = 0.7
+fase = 3.0
+cor_espuma = Color(0.9990981, 0.94842273, 0.86284167, 1)
+
+[node name="Bacia4" type="Sprite2D" parent="Espuma" unique_id=1963648106]
+modulate = Color(1, 1, 1, 0.78)
+self_modulate = Color(1, 1, 1, 0)
+z_index = -1
+z_as_relative = false
+position = Vector2(947, 772.99994)
+scale = Vector2(0.26, 0.19)
+centered = false
+offset = Vector2(-520, -148)
+script = ExtResource("foam")
+fase = 0.7
+cor_espuma = Color(0.9990981, 0.94842273, 0.86284167, 1)
+
+[node name="Bacia5" type="Sprite2D" parent="Espuma" unique_id=1679582547]
+modulate = Color(1, 1, 1, 0.78)
+self_modulate = Color(1, 1, 1, 0)
+z_index = 6
+z_as_relative = false
+position = Vector2(1054, 1149)
+scale = Vector2(0.4, 0.254)
+centered = false
+offset = Vector2(-520, -148)
+script = ExtResource("foam")
+altura_onda = 62.0
+agitacao = 1.05
+pulsacao = 0.7
+fase = 3.0
+cor_espuma = Color(0.9990981, 0.94842273, 0.86284167, 1)
+
+[node name="Colisoes" type="Node2D" parent="." unique_id=126863602]
+visible = false
+
+[node name="BaciaSuperior" type="StaticBody2D" parent="Colisoes" unique_id=433798838]
+position = Vector2(800, 421)
+collision_mask = 0
+
+[node name="Forma" type="CollisionPolygon2D" parent="Colisoes/BaciaSuperior" unique_id=223075365]
+position = Vector2(6, 7)
+polygon = PackedVector2Array(-176, -8, -151, -8, -151, 5, 141, 5, 141, -9, 141, -9, 164, -9, 164, -4, 158, 0, 158, 5, 155, 5, 147, 8, 142, 14, 142, 21, 146, 26, 146, 30, 130, 31, 117, 33, 29, 54, -41, 54, -109, 37, -143, 31, -158, 30, -158, 26, -153, 21, -153, 17, -156, 10, -162, 6, -170, 5, -170, 1, -176, -4)
+
+[node name="BaciaMeio" type="StaticBody2D" parent="Colisoes" unique_id=875171138]
+position = Vector2(800, 667)
+collision_mask = 0
+
+[node name="Forma" type="CollisionPolygon2D" parent="Colisoes/BaciaMeio" unique_id=1157746013]
+position = Vector2(8.845569, 122.38822)
+scale = Vector2(1.9742649, 1.7093518)
+build_mode = 1
+polygon = PackedVector2Array(-175.6834, -7.8323364, -154, -8, -154.41, -0.3, 141.397, -0.3, 140.8901, -7.8323364, 166.21603, -7.8323364, 166.72256, -3.7372131, 161.15085, 0.9429016, 161.15085, 5.038025, 155.0726, 5.623047, 148.48788, 9.133148, 143.92923, 14.398315, 143.92923, 16.738373, 146.46182, 17.323395, 146.46182, 21.418518, 151.52701, 26.098633, 151.52701, 30.193756, 130, 31, 117, 33, 27.936707, 53.59442, -35.37802, 53.59442, -109, 37, -143, 31, -159.98135, 30.193756, -159.98135, 25.513641, -155.42268, 21.418518, -155.42268, 17.323395, -152.8901, 16.738373, -154.91617, 10.888214, -161.5009, 6.208069, -170.1117, 5.038025, -170, 1, -175.6834, -3.7372131)
+
+[node name="BaciaInferior" type="StaticBody2D" parent="Colisoes" unique_id=1124200826]
+collision_mask = 0
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Colisoes/BaciaInferior" unique_id=804664217]
+build_mode = 1
+polygon = PackedVector2Array(6, 1150, 40.348785, 1150.0884, 40, 1165, 802.09106, 1165, 1560, 1165, 1560, 1151, 1593, 1151, 1593, 1165, 1580, 1180, 1575, 1180, 1575, 1201, 1563, 1201, 1563, 1276, 1575, 1276, 1575, 1295, 1580, 1296, 1593, 1310, 1593, 1326, 7, 1326, 6, 1311, 20, 1296, 25, 1295, 25, 1276, 37, 1276, 38, 1200, 25, 1200, 25, 1181, 20, 1181, 6, 1165)

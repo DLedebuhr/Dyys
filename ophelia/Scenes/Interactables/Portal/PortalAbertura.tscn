@@ -1,10 +1,18 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://ctxft75pyfn5b"]
 
-[ext_resource type="PackedScene" path="res://Scenes/Interactables/Portal/Portal.tscn" id="1_portal"]
-[ext_resource type="Script" path="res://Scenes/Interactables/Portal/PortalAbertura.gd" id="2_script"]
-[ext_resource type="Script" path="res://Scenes/Interactables/Portal/EntradaPortalAbertura.gd" id="3_entrada"]
-[ext_resource type="Texture2D" path="res://Assets/Textures/Interativeis/Portal/EstrelaMascara.png" id="4_mascara"]
-[ext_resource type="Texture2D" path="res://Assets/Textures/Interativeis/Portal/EstrelaHalo.png" id="5_halo"]
+[ext_resource type="PackedScene" uid="uid://cp1hn5qtbwfwr" path="res://Scenes/Interactables/Portal/Portal.tscn" id="1_portal"]
+[ext_resource type="Script" uid="uid://ds23t30f18wcc" path="res://Scenes/Interactables/Portal/PortalAbertura.gd" id="2_script"]
+[ext_resource type="Texture2D" uid="uid://cbgqy1huuqqb8" path="res://Assets/Textures/Interativeis/Portal/Fundo.svg" id="3_1x6k2"]
+[ext_resource type="Script" uid="uid://b8ukx18est57j" path="res://Scenes/Interactables/Portal/EntradaPortalAbertura.gd" id="3_entrada"]
+[ext_resource type="Texture2D" uid="uid://cadtuyi04l8kp" path="res://Assets/Textures/Interativeis/Portal/MacaraPortas.svg" id="4_em33k"]
+[ext_resource type="Texture2D" uid="uid://dbcgc0r62ku1" path="res://Assets/Textures/Interativeis/Portal/EstrelaMascara.png" id="4_mascara"]
+[ext_resource type="Texture2D" uid="uid://d3lt43ldkmhlj" path="res://Assets/Textures/Interativeis/Portal/EstrelaHalo.png" id="5_halo"]
+[ext_resource type="Texture2D" uid="uid://cirv2ekxx6xbc" path="res://Assets/Textures/Interativeis/Portal/Gambiarra.svg" id="5_j78mp"]
+[ext_resource type="Texture2D" uid="uid://3ss6byegmi5q" path="res://Assets/Textures/Interativeis/Portal/FundoPortas.svg" id="6_a0wpd"]
+[ext_resource type="Texture2D" uid="uid://c0jy3ge0awspl" path="res://Assets/Textures/Interativeis/Portal/Group 196.svg" id="7_su3r0"]
+[ext_resource type="Texture2D" uid="uid://bv1c8442c4t7x" path="res://Assets/Textures/Interativeis/Portal/Group 200.svg" id="9_dumbs"]
+[ext_resource type="Texture2D" uid="uid://da8drxhc2lgno" path="res://Assets/Textures/Interativeis/Portal/BordaDireita.svg" id="10_jans2"]
+[ext_resource type="Texture2D" uid="uid://taq0wdfnqtw8" path="res://Assets/Textures/Interativeis/Portal/BordaEsquerda.svg" id="11_50dsx"]
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_aditivo"]
 blend_mode = 1
@@ -12,14 +20,45 @@ blend_mode = 1
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ativar"]
 size = Vector2(200, 300)
 
-[node name="PortalAbertura" unique_id=0 instance=ExtResource("1_portal")]
+[node name="PortalAbertura" unique_id=1923412238 instance=ExtResource("1_portal")]
 script = ExtResource("2_script")
+z_fundo_entrada = -10
+z_interior_entrada = -9
+z_jogador_entrando = -7
+z_gambiarra_entrada = -3
+z_mascara_entrada = -2
+z_adorno_entrada = -1
+centro_estrela_na_mascara = Vector2(190, 548)
+duracao_acender = 1.8
+brilho_acordada = 0.4
+duracao_pulso = 0.5
+duracao_pulso_absorcao = 0.6
+duracao_apagar = 1.2
+particulas = 26
 cena_destino = "res://Scenes/Levels/Tutorial/Tutorial.tscn"
 duracao = 1.2
 duracao_entrada = 1.4
 origem_clarao_offset = Vector2(0, -250)
 
-[node name="EstrelaNucleo" type="Sprite2D" parent="MascaraPortas/PortaEsquerda" index="1"]
+[node name="Fundo" parent="Fundo" parent_id_path=PackedInt32Array(1959902859) index="0" unique_id=562153526]
+texture = ExtResource("3_1x6k2")
+
+[node name="TextureRect" parent="Interior" parent_id_path=PackedInt32Array(500977733) index="0" unique_id=1124074362]
+texture = ExtResource("4_em33k")
+
+[node name="Fundo2" parent="Gambiarra" parent_id_path=PackedInt32Array(1243219226) index="0" unique_id=257629508]
+texture = ExtResource("5_j78mp")
+
+[node name="Fundo" parent="Gambiarra" parent_id_path=PackedInt32Array(1243219226) index="1" unique_id=514559755]
+texture = ExtResource("5_j78mp")
+
+[node name="MascaraPortas" parent="." index="3" unique_id=1488349035]
+texture = ExtResource("6_a0wpd")
+
+[node name="PortaEsq" parent="MascaraPortas/PortaEsquerda" parent_id_path=PackedInt32Array(2136833049) index="0" unique_id=1257887418]
+texture = ExtResource("7_su3r0")
+
+[node name="EstrelaNucleo" type="Sprite2D" parent="MascaraPortas/PortaEsquerda" parent_id_path=PackedInt32Array(2136833049) index="1" unique_id=1894380808]
 visible = false
 modulate = Color(1, 1, 1, 0)
 material = SubResource("CanvasItemMaterial_aditivo")
@@ -30,7 +69,10 @@ offset = Vector2(-100, -100)
 region_enabled = true
 region_rect = Rect2(0, 0, 100, 200)
 
-[node name="EstrelaNucleo" type="Sprite2D" parent="MascaraPortas/PortaDireita" index="1"]
+[node name="PortaDir" parent="MascaraPortas/PortaDireita" parent_id_path=PackedInt32Array(1372806979) index="0" unique_id=1125190313]
+texture = ExtResource("9_dumbs")
+
+[node name="EstrelaNucleo" type="Sprite2D" parent="MascaraPortas/PortaDireita" parent_id_path=PackedInt32Array(1372806979) index="1" unique_id=1542956725]
 visible = false
 modulate = Color(1, 1, 1, 0)
 material = SubResource("CanvasItemMaterial_aditivo")
@@ -41,27 +83,32 @@ offset = Vector2(0, -100)
 region_enabled = true
 region_rect = Rect2(100, 0, 100, 200)
 
-[node name="HaloEsq" type="Sprite2D" parent="." index="8"]
+[node name="A" parent="Adorno" parent_id_path=PackedInt32Array(406265211) index="0" unique_id=1595298085]
+texture = ExtResource("10_jans2")
+
+[node name="B" parent="Adorno" parent_id_path=PackedInt32Array(406265211) index="1" unique_id=1343940061]
+texture = ExtResource("11_50dsx")
+
+[node name="HaloEsq" type="Sprite2D" parent="." index="7" unique_id=402157546]
 visible = false
 modulate = Color(1, 1, 1, 0)
 z_index = 1
 material = SubResource("CanvasItemMaterial_aditivo")
 texture = ExtResource("5_halo")
 
-[node name="HaloDir" type="Sprite2D" parent="." index="9"]
+[node name="HaloDir" type="Sprite2D" parent="." index="8" unique_id=725214513]
 visible = false
 modulate = Color(1, 1, 1, 0)
 z_index = 1
 material = SubResource("CanvasItemMaterial_aditivo")
 texture = ExtResource("5_halo")
 
-[node name="ParticulasEstrela" type="CPUParticles2D" parent="." index="10"]
+[node name="ParticulasEstrela" type="CPUParticles2D" parent="." index="9" unique_id=489532539]
 z_index = 1
 position = Vector2(0, -512)
 emitting = false
 amount = 26
 lifetime = 1.8
-local_coords = false
 emission_shape = 2
 emission_sphere_radius = 85.0
 direction = Vector2(0, -1)
@@ -70,15 +117,14 @@ gravity = Vector2(0, 0)
 initial_velocity_min = 6.0
 initial_velocity_max = 20.0
 scale_amount_min = 0.5
-scale_amount_max = 1.0
 
-[node name="ZonaAtivarCinematica" type="Area2D" parent="." index="11"]
+[node name="ZonaAtivarCinematica" type="Area2D" parent="." index="10" unique_id=307597311]
 position = Vector2(-250, -150)
 collision_layer = 0
 collision_mask = 2
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="ZonaAtivarCinematica" index="0"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ZonaAtivarCinematica" index="0" unique_id=556972742]
 shape = SubResource("RectangleShape2D_ativar")
 
-[node name="EntradaPortalAbertura" type="Node" parent="." index="12"]
+[node name="EntradaPortalAbertura" type="Node" parent="." index="11" unique_id=794146851]
 script = ExtResource("3_entrada")

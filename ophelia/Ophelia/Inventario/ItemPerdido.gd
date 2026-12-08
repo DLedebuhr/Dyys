@@ -11,6 +11,9 @@ var inventario: Node
 var icone: Texture2D
 var _tempo: float = 0.0
 var _quantidade_label: Label
+# Impede coleta automatica ao renascer no mesmo ponto dos itens perdidos.
+# So libera coleta depois que Ophelia sair do alcance ao menos uma vez.
+var _dono_ja_saiu_do_alcance: bool = false
 
 func configurar(dados: Dictionary, jogador: CharacterBody2D, bolsa: Node, prazo: float, distancia: float) -> void:
 	id = StringName(dados.get("id", &""))
@@ -52,7 +55,11 @@ func _process(delta: float) -> void:
 		return
 	if dono.process_mode == Node.PROCESS_MODE_DISABLED:
 		return
-	if dono.global_position.distance_to(global_position + Vector2(0, -24)) > raio_coleta:
+	var distancia: float = dono.global_position.distance_to(global_position + Vector2(0, -24))
+	if distancia > raio_coleta:
+		_dono_ja_saiu_do_alcance = true
+		return
+	if not _dono_ja_saiu_do_alcance:
 		return
 	# Recuperação parcial, mesmo que não caiba a pilha inteira.
 	var minimo := 0

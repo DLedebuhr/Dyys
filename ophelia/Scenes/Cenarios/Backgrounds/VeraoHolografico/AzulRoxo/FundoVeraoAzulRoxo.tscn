@@ -1,305 +1,582 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://cmc0hn7mw5isq"]
 
-[ext_resource type="Script" path="res://Scenes/Cenarios/Backgrounds/VeraoHolografico/Compartilhado/FundoVerao.gd" id="fv"]
-[ext_resource type="Script" path="res://Scenes/Cenarios/Backgrounds/VeraoHolografico/Compartilhado/FundoVeraoCamadaNuvens.gd" id="cam"]
-[ext_resource type="Script" path="res://Scenes/Cenarios/Backgrounds/VeraoHolografico/Compartilhado/NuvemVerao.gd" id="nuv"]
-[ext_resource type="Script" path="res://Scenes/Cenarios/Backgrounds/VeraoHolografico/FundoHoloBrilhos.gd" id="bri"]
-[ext_resource type="Shader" path="res://Scenes/Cenarios/Backgrounds/VeraoHolografico/FundoHoloBase.gdshader" id="sbase"]
-[ext_resource type="Shader" path="res://Scenes/Cenarios/Backgrounds/VeraoHolografico/FundoHoloPrisma.gdshader" id="sprisma"]
-[ext_resource type="Shader" path="res://Scenes/Cenarios/Backgrounds/VeraoHolografico/FundoHoloCamadas.gdshader" id="sholo"]
-[ext_resource type="Shader" path="res://Scenes/Cenarios/Backgrounds/VeraoHolografico/FundoHoloLuz.gdshader" id="sluz"]
-[ext_resource type="Shader" path="res://Scenes/Cenarios/Backgrounds/VeraoHolografico/Compartilhado/NuvemVerao.gdshader" id="snuv"]
+[ext_resource type="Script" uid="uid://cqrr0v1mhatsx" path="res://Scenes/Cenarios/Backgrounds/VeraoHolografico/FundoHoloBrilhos.gd" id="bri"]
+[ext_resource type="Script" uid="uid://cbcke6abarpfx" path="res://Scenes/Cenarios/Backgrounds/VeraoHolografico/Compartilhado/FundoVeraoCamadaNuvens.gd" id="cam"]
+[ext_resource type="Script" uid="uid://cqmrf3uhog8j" path="res://Scenes/Cenarios/Backgrounds/VeraoHolografico/Compartilhado/FundoVerao.gd" id="fv"]
+[ext_resource type="Script" uid="uid://dom0b4bbo2fan" path="res://Scenes/Cenarios/Backgrounds/VeraoHolografico/Compartilhado/NuvemVerao.gd" id="nuv"]
+[ext_resource type="Shader" uid="uid://c18ur8n3uif02" path="res://Scenes/Cenarios/Backgrounds/VeraoHolografico/FundoHoloBase.gdshader" id="sbase"]
+[ext_resource type="Shader" uid="uid://diwmo153l6vhv" path="res://Scenes/Cenarios/Backgrounds/VeraoHolografico/FundoHoloCamadas.gdshader" id="sholo"]
+[ext_resource type="Shader" uid="uid://c5t1d5vyuoigr" path="res://Scenes/Cenarios/Backgrounds/VeraoHolografico/FundoHoloLuz.gdshader" id="sluz"]
+[ext_resource type="Shader" uid="uid://cacdhrh0v6m1t" path="res://Scenes/Cenarios/Backgrounds/VeraoHolografico/Compartilhado/NuvemVerao.gdshader" id="snuv"]
+[ext_resource type="Shader" uid="uid://k15sl6tapns4" path="res://Scenes/Cenarios/Backgrounds/VeraoHolografico/FundoHoloPrisma.gdshader" id="sprisma"]
 
 [sub_resource type="ShaderMaterial" id="mat_ceu"]
 resource_local_to_scene = true
 shader = ExtResource("sbase")
+shader_parameter/c0 = Color(0.43509805, 0.49078432, 0.7819608, 1)
+shader_parameter/c1 = Color(0.4862745, 0.58431375, 0.972549, 1)
+shader_parameter/c2 = Color(0.6862745, 0.7411765, 0.98039216, 1)
+shader_parameter/c3 = Color(0.78039217, 0.7411765, 0.972549, 1)
+shader_parameter/c4 = Color(0.7254902, 0.3019608, 0.57254905, 0.68235296)
+shader_parameter/c5 = Color(0.6392157, 0.1882353, 0.4745098, 0.5411765)
+shader_parameter/p0 = 0.0
+shader_parameter/p1 = 0.0
+shader_parameter/p2 = 1.0
+shader_parameter/p3 = 0.3
+shader_parameter/p4 = 1.0
+shader_parameter/p5 = 1.0
+shader_parameter/suavidade = 1.0
+shader_parameter/ondulacao = 0.02
+shader_parameter/velocidade = 0.05
+shader_parameter/pinceladas = 0.55
+shader_parameter/cor_pincelada_a = Color(0.78039217, 0.7411765, 0.972549, 1)
+shader_parameter/cor_pincelada_b = Color(0.7254902, 0.3019608, 0.57254905, 1)
+shader_parameter/luminosidade = 1.0
+shader_parameter/saturacao = 1.0
 
 [sub_resource type="ShaderMaterial" id="mat_prisma"]
 resource_local_to_scene = true
 shader = ExtResource("sprisma")
+shader_parameter/luz_uv = Vector2(0.5, 0.4)
+shader_parameter/intensidade = 0.65
+shader_parameter/setores = 32.0
+shader_parameter/suavidade = 0.68
+shader_parameter/alcance = 0.95
+shader_parameter/rotacao = 0.006
+shader_parameter/ca = Color(0.6392157, 0.1882353, 0.4745098, 1)
+shader_parameter/cb = Color(0.5254902, 0.64705884, 0.9843137, 1)
+shader_parameter/cc = Color(0.90588236, 0.9490196, 0.98039216, 1)
 
 [sub_resource type="ShaderMaterial" id="mat_holo"]
 resource_local_to_scene = true
 shader = ExtResource("sholo")
-
-[sub_resource type="ShaderMaterial" id="mat_luz"]
-resource_local_to_scene = true
-shader = ExtResource("sluz")
+shader_parameter/intensidade = 0.95
+shader_parameter/camadas = 3
+shader_parameter/angulo_graus = -28.0
+shader_parameter/largura = 0.22
+shader_parameter/arco_iris = 0.65
+shader_parameter/velocidade = 0.02
+shader_parameter/brilho_bordas = 1.0
+shader_parameter/cobertura = 0.72
+shader_parameter/ca = Color(0.6392157, 0.1882353, 0.4745098, 1)
+shader_parameter/cb = Color(0.5254902, 0.64705884, 0.9843137, 1)
+shader_parameter/cc = Color(0.90588236, 0.9490196, 0.98039216, 1)
+shader_parameter/cd = Color(0.7254902, 0.3019608, 0.57254905, 1)
 
 [sub_resource type="ShaderMaterial" id="mat_nd"]
 resource_local_to_scene = true
 shader = ExtResource("snuv")
+shader_parameter/cor_corpo = Color(0.85568625, 0.86588234, 0.9772549, 1)
+shader_parameter/cor_sombra = Color(0.70980394, 0.6745098, 0.95686275, 1)
+shader_parameter/cor_luz = Color(1, 1, 1, 1)
+shader_parameter/desfoque_px = 3.0
+shader_parameter/opacidade = 0.8
+shader_parameter/influencia_camada = 1.0
+shader_parameter/sol_uv = Vector2(0.5, 0.4)
+shader_parameter/tela = Vector2(1920, 1080)
+shader_parameter/luz_cor = Color(0.90588236, 0.9490196, 0.98039216, 1)
+shader_parameter/luz_forca = 0.825
+shader_parameter/influencia_luz = 0.65
+shader_parameter/calor_luz = 0.77
+shader_parameter/integracao = 0.7
+shader_parameter/borda_luz = 0.74
+shader_parameter/raio_integracao = 0.55
 
 [sub_resource type="ShaderMaterial" id="mat_ni"]
 resource_local_to_scene = true
 shader = ExtResource("snuv")
+shader_parameter/cor_corpo = Color(0.8682353, 0.8447059, 0.9835294, 1)
+shader_parameter/cor_sombra = Color(0.6156863, 0.6745098, 0.972549, 1)
+shader_parameter/cor_luz = Color(1, 1, 1, 1)
+shader_parameter/desfoque_px = 8.0
+shader_parameter/opacidade = 0.88
+shader_parameter/influencia_camada = 1.0
+shader_parameter/sol_uv = Vector2(0.5, 0.4)
+shader_parameter/tela = Vector2(1920, 1080)
+shader_parameter/luz_cor = Color(0.90588236, 0.9490196, 0.98039216, 1)
+shader_parameter/luz_forca = 0.825
+shader_parameter/influencia_luz = 0.65
+shader_parameter/calor_luz = 0.77
+shader_parameter/integracao = 0.7
+shader_parameter/borda_luz = 0.74
+shader_parameter/raio_integracao = 0.55
 
 [sub_resource type="ShaderMaterial" id="mat_np"]
 resource_local_to_scene = true
 shader = ExtResource("snuv")
+shader_parameter/cor_corpo = Color(0.8258824, 0.80470586, 0.97411764, 1)
+shader_parameter/cor_sombra = Color(0.4407843, 0.5011765, 0.80313724, 1)
+shader_parameter/cor_luz = Color(0.90588236, 0.9490196, 0.98039216, 1)
+shader_parameter/desfoque_px = 16.0
+shader_parameter/opacidade = 0.92
+shader_parameter/influencia_camada = 1.0
+shader_parameter/sol_uv = Vector2(0.5, 0.4)
+shader_parameter/tela = Vector2(1920, 1080)
+shader_parameter/luz_cor = Color(0.90588236, 0.9490196, 0.98039216, 1)
+shader_parameter/luz_forca = 0.825
+shader_parameter/influencia_luz = 0.65
+shader_parameter/calor_luz = 0.77
+shader_parameter/integracao = 0.7
+shader_parameter/borda_luz = 0.74
+shader_parameter/raio_integracao = 0.55
+
+[sub_resource type="ShaderMaterial" id="mat_luz"]
+resource_local_to_scene = true
+shader = ExtResource("sluz")
+shader_parameter/luz_uv = Vector2(0.5, 0.4)
+shader_parameter/tamanho = 0.42000000000000004
+shader_parameter/difusao = 0.6699999999999999
+shader_parameter/intensidade = 1.32
+shader_parameter/nucleo_visivel = 0.19
+shader_parameter/cor_nucleo = Color(1, 1, 1, 1)
+shader_parameter/cor_halo = Color(0.90588236, 0.9490196, 0.98039216, 1)
+shader_parameter/cor_borda = Color(0.78039217, 0.7411765, 0.972549, 1)
+shader_parameter/raios_intensidade = 0.74
+shader_parameter/raios_quantidade = 48.0
+shader_parameter/raios_alcance = 1.45
+shader_parameter/pulsacao = 0.075
+shader_parameter/velocidade = 0.35
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_n83ph"]
+blend_mode = 1
 
 [sub_resource type="ShaderMaterial" id="mat_nf"]
 resource_local_to_scene = true
 shader = ExtResource("snuv")
+shader_parameter/cor_corpo = Color(0.9529412, 0.9745098, 0.99019605, 1)
+shader_parameter/cor_sombra = Color(0.7254902, 0.3019608, 0.57254905, 1)
+shader_parameter/cor_luz = Color(1, 1, 1, 1)
+shader_parameter/desfoque_px = 34.0
+shader_parameter/opacidade = 0.6
+shader_parameter/influencia_camada = 0.8
+shader_parameter/sol_uv = Vector2(0.5, 0.4)
+shader_parameter/tela = Vector2(1920, 1080)
+shader_parameter/luz_cor = Color(0.90588236, 0.9490196, 0.98039216, 1)
+shader_parameter/luz_forca = 0.825
+shader_parameter/influencia_luz = 0.65
+shader_parameter/calor_luz = 0.77
+shader_parameter/integracao = 0.7
+shader_parameter/borda_luz = 0.74
+shader_parameter/raio_integracao = 0.55
 
-[node name="FundoVeraoAzulRoxo" type="Node2D"]
+[node name="FundoVeraoAzulRoxo" type="Node2D" unique_id=1059148712]
+process_priority = 200
 script = ExtResource("fv")
-cor_faixa_1 = Color(0.435098039, 0.490784314, 0.781960784, 1)
-cor_faixa_2 = Color(0.48627451, 0.584313725, 0.97254902, 1)
-cor_faixa_3 = Color(0.68627451, 0.741176471, 0.980392157, 1)
-cor_faixa_4 = Color(0.780392157, 0.741176471, 0.97254902, 1)
-cor_faixa_5 = Color(0.757333333, 0.556705882, 0.80454902, 1)
-cor_faixa_6 = Color(0.824705882, 0.657843137, 0.796862745, 1)
-cor_pincelada_1 = Color(0.780392157, 0.741176471, 0.97254902, 1)
-cor_pincelada_2 = Color(0.821568627, 0.54627451, 0.722156863, 1)
-luz_cor_nucleo = Color(1, 1, 1, 1)
-luz_cor_halo = Color(0.905882353, 0.949019608, 0.980392157, 1)
-luz_cor_borda = Color(0.780392157, 0.741176471, 0.97254902, 1)
-holo_cor_a = Color(0.709803922, 0.674509804, 0.956862745, 1)
-holo_cor_b = Color(0.525490196, 0.647058824, 0.984313725, 1)
-holo_cor_c = Color(0.905882353, 0.949019608, 0.980392157, 1)
-holo_cor_d = Color(0.849019608, 0.616078431, 0.764901961, 1)
-brilhos_cores = Array[Color]([Color(1, 1, 1, 1), Color(0.905882353, 0.949019608, 0.980392157, 1), Color(0.780392157, 0.741176471, 0.97254902, 1), Color(0.68627451, 0.741176471, 0.980392157, 1)])
-distantes_cor_corpo = Color(0.855686275, 0.865882353, 0.977254902, 1)
-distantes_cor_sombra = Color(0.709803922, 0.674509804, 0.956862745, 1)
+ativar_nuvens_distantes = false
+ativar_nuvens_intermediarias = false
+ativar_nuvens_proximas = false
+ativar_nuvens_frontais = false
+cor_faixa_1 = Color(0.43509805, 0.49078432, 0.7819608, 1)
+cor_faixa_2 = Color(0.4862745, 0.58431375, 0.972549, 1)
+cor_faixa_3 = Color(0.6862745, 0.7411765, 0.98039216, 1)
+cor_faixa_4 = Color(0.78039217, 0.7411765, 0.972549, 1)
+cor_faixa_5 = Color(0.7254902, 0.3019608, 0.57254905, 0.68235296)
+cor_faixa_6 = Color(0.6392157, 0.1882353, 0.4745098, 0.5411765)
+posicao_faixa_2 = 0.0
+posicao_faixa_3 = 1.0
+posicao_faixa_4 = 0.3
+posicao_faixa_5 = 1.0
+posicao_faixa_6 = 1.0
+ceu_suavidade = 1.0
+cor_pincelada_1 = Color(0.78039217, 0.7411765, 0.972549, 1)
+cor_pincelada_2 = Color(0.7254902, 0.3019608, 0.57254905, 1)
+luz_tamanho = 0.42000000000000004
+luz_difusao = 0.6699999999999999
+luz_intensidade = 1.32
+luz_nucleo_visivel = 0.19
+luz_cor_halo = Color(0.90588236, 0.9490196, 0.98039216, 1)
+luz_cor_borda = Color(0.78039217, 0.7411765, 0.972549, 1)
+luz_raios_intensidade = 0.74
+luz_raios_alcance = 1.45
+luz_pulsacao = 0.075
+holo_cor_a = Color(0.6392157, 0.1882353, 0.4745098, 1)
+holo_cor_b = Color(0.5254902, 0.64705884, 0.9843137, 1)
+holo_cor_c = Color(0.90588236, 0.9490196, 0.98039216, 1)
+holo_cor_d = Color(0.7254902, 0.3019608, 0.57254905, 1)
+prisma_setores = 32.0
+prisma_suavidade = 0.68
+prisma_alcance = 0.95
+brilhos_quantidade = 60
+brilhos_tamanho = 0.55
+brilhos_intensidade = 0.46
+brilhos_concentracao = 0.23
+brilhos_semente = 9
+brilhos_cores = Array[Color]([Color(1, 1, 1, 1), Color(0.90588236, 0.9490196, 0.98039216, 1), Color(0.78039217, 0.7411765, 0.972549, 1), Color(0.6862745, 0.7411765, 0.98039216, 1)])
+nuvens_influencia_da_luz = 0.65
+nuvens_calor_da_luz = 0.77
+nuvens_integracao_com_o_brilho = 0.7
+nuvens_brilho_nas_bordas = 0.74
+distantes_cor_corpo = Color(0.85568625, 0.86588234, 0.9772549, 1)
+distantes_cor_sombra = Color(0.70980394, 0.6745098, 0.95686275, 1)
 distantes_cor_luz = Color(1, 1, 1, 1)
-distantes_desfoque = 3.0
 distantes_opacidade = 0.8
-distantes_velocidade = Vector2(3, 6)
-distantes_parallax = 0.03
-distantes_influencia_da_luz = 1.0
-intermediarias_cor_corpo = Color(0.868235294, 0.844705882, 0.983529412, 1)
-intermediarias_cor_sombra = Color(0.615686275, 0.674509804, 0.97254902, 1)
+intermediarias_cor_corpo = Color(0.8682353, 0.8447059, 0.9835294, 1)
+intermediarias_cor_sombra = Color(0.6156863, 0.6745098, 0.972549, 1)
 intermediarias_cor_luz = Color(1, 1, 1, 1)
-intermediarias_desfoque = 8.0
 intermediarias_opacidade = 0.88
-intermediarias_velocidade = Vector2(8, 14)
-intermediarias_parallax = 0.08
-intermediarias_influencia_da_luz = 1.0
-proximas_cor_corpo = Color(0.825882353, 0.804705882, 0.974117647, 1)
-proximas_cor_sombra = Color(0.440784314, 0.501176471, 0.803137255, 1)
-proximas_cor_luz = Color(0.905882353, 0.949019608, 0.980392157, 1)
-proximas_desfoque = 16.0
+proximas_cor_corpo = Color(0.8258824, 0.80470586, 0.97411764, 1)
+proximas_cor_sombra = Color(0.4407843, 0.5011765, 0.80313724, 1)
+proximas_cor_luz = Color(0.90588236, 0.9490196, 0.98039216, 1)
 proximas_opacidade = 0.92
-proximas_velocidade = Vector2(14, 22)
-proximas_parallax = 0.16
-proximas_influencia_da_luz = 1.0
-frontais_cor_corpo = Color(0.952941176, 0.974509804, 0.990196078, 1)
-frontais_cor_sombra = Color(0.766666667, 0.631372549, 0.87254902, 1)
-frontais_cor_luz = Color(1, 1, 1, 1)
-frontais_desfoque = 34.0
+frontais_cor_corpo = Color(0.9529412, 0.9745098, 0.99019605, 1)
+frontais_cor_sombra = Color(0.7254902, 0.3019608, 0.57254905, 1)
 frontais_opacidade = 0.6
-frontais_velocidade = Vector2(26, 40)
-frontais_parallax = 0.34
-frontais_influencia_da_luz = 0.8
+nuvens_direcao = -1.0
 
-[node name="Camada" type="CanvasLayer" parent="."]
+[node name="Camada" type="CanvasLayer" parent="." unique_id=1237967343]
 layer = -100
 
-[node name="Ceu" type="ColorRect" parent="Camada"]
+[node name="Ceu" type="ColorRect" parent="Camada" unique_id=1423076161]
 material = SubResource("mat_ceu")
 offset_right = 1920.0
 offset_bottom = 1080.0
 mouse_filter = 2
 
-[node name="Prisma" type="ColorRect" parent="Camada"]
+[node name="Prisma" type="ColorRect" parent="Camada" unique_id=887723381]
 material = SubResource("mat_prisma")
 offset_right = 1920.0
 offset_bottom = 1080.0
 mouse_filter = 2
 
-[node name="Holografia" type="ColorRect" parent="Camada"]
+[node name="Holografia" type="ColorRect" parent="Camada" unique_id=625274376]
 material = SubResource("mat_holo")
 offset_right = 1920.0
 offset_bottom = 1080.0
 mouse_filter = 2
 
-[node name="NuvensDistantes" type="Node2D" parent="Camada"]
+[node name="NuvensDistantes" type="Node2D" parent="Camada" unique_id=608865254]
+visible = false
 material = SubResource("mat_nd")
 script = ExtResource("cam")
 
-[node name="Nuvem_01" type="Node2D" parent="Camada/NuvensDistantes"]
+[node name="Nuvem_01" type="Node2D" parent="Camada/NuvensDistantes" unique_id=585085765]
+texture_filter = 4
+use_parent_material = true
+instance_shader_parameters/inst_desfoque = 0.0
+instance_shader_parameters/inst_escala = 0.8
+instance_shader_parameters/inst_influencia = 1.0
+instance_shader_parameters/ov_corpo = Color(1, 0.9411765, 0.827451, 0)
+instance_shader_parameters/ov_luz = Color(1, 1, 1, 0)
+instance_shader_parameters/ov_sombra = Color(0.9411765, 0.61960787, 0.6, 0)
 position = Vector2(288, 194.4)
 scale = Vector2(0.8, 0.8)
-use_parent_material = true
 script = ExtResource("nuv")
-modelo = 0
 
-[node name="Nuvem_02" type="Node2D" parent="Camada/NuvensDistantes"]
+[node name="Nuvem_02" type="Node2D" parent="Camada/NuvensDistantes" unique_id=2056240339]
+texture_filter = 4
+use_parent_material = true
+instance_shader_parameters/inst_desfoque = 0.0
+instance_shader_parameters/inst_escala = 0.4
+instance_shader_parameters/inst_influencia = 1.0
+instance_shader_parameters/ov_corpo = Color(1, 0.9411765, 0.827451, 0)
+instance_shader_parameters/ov_luz = Color(1, 1, 1, 0)
+instance_shader_parameters/ov_sombra = Color(0.9411765, 0.61960787, 0.6, 0)
 position = Vector2(768, 129.6)
 scale = Vector2(0.4, 0.4)
-use_parent_material = true
 script = ExtResource("nuv")
 modelo = 5
 espelhar = true
 
-[node name="Nuvem_03" type="Node2D" parent="Camada/NuvensDistantes"]
+[node name="Nuvem_03" type="Node2D" parent="Camada/NuvensDistantes" unique_id=1327251192]
+texture_filter = 4
+use_parent_material = true
+instance_shader_parameters/inst_desfoque = 0.0
+instance_shader_parameters/inst_escala = 0.56
+instance_shader_parameters/inst_influencia = 1.0
+instance_shader_parameters/ov_corpo = Color(1, 0.9411765, 0.827451, 0)
+instance_shader_parameters/ov_luz = Color(1, 1, 1, 0)
+instance_shader_parameters/ov_sombra = Color(0.9411765, 0.61960787, 0.6, 0)
 position = Vector2(1190.4, 237.6)
 scale = Vector2(0.56, 0.56)
-use_parent_material = true
 script = ExtResource("nuv")
 modelo = 2
 
-[node name="Nuvem_04" type="Node2D" parent="Camada/NuvensDistantes"]
+[node name="Nuvem_04" type="Node2D" parent="Camada/NuvensDistantes" unique_id=649447790]
+texture_filter = 4
+use_parent_material = true
+instance_shader_parameters/inst_desfoque = 0.0
+instance_shader_parameters/inst_escala = 0.68
+instance_shader_parameters/inst_influencia = 1.0
+instance_shader_parameters/ov_corpo = Color(1, 0.9411765, 0.827451, 0)
+instance_shader_parameters/ov_luz = Color(1, 1, 1, 0)
+instance_shader_parameters/ov_sombra = Color(0.9411765, 0.61960787, 0.6, 0)
 position = Vector2(1651.2, 108)
 scale = Vector2(0.68, 0.68)
-use_parent_material = true
 script = ExtResource("nuv")
 modelo = 1
 
-[node name="Nuvem_05" type="Node2D" parent="Camada/NuvensDistantes"]
+[node name="Nuvem_05" type="Node2D" parent="Camada/NuvensDistantes" unique_id=122861075]
+texture_filter = 4
+use_parent_material = true
+instance_shader_parameters/inst_desfoque = 0.0
+instance_shader_parameters/inst_escala = 0.48
+instance_shader_parameters/inst_influencia = 1.0
+instance_shader_parameters/ov_corpo = Color(1, 0.9411765, 0.827451, 0)
+instance_shader_parameters/ov_luz = Color(1, 1, 1, 0)
+instance_shader_parameters/ov_sombra = Color(0.9411765, 0.61960787, 0.6, 0)
 position = Vector2(57.6, 453.6)
 scale = Vector2(0.48, 0.48)
-use_parent_material = true
 script = ExtResource("nuv")
 modelo = 3
 espelhar = true
 
-[node name="Nuvem_06" type="Node2D" parent="Camada/NuvensDistantes"]
+[node name="Nuvem_06" type="Node2D" parent="Camada/NuvensDistantes" unique_id=33663716]
+texture_filter = 4
+use_parent_material = true
+instance_shader_parameters/inst_desfoque = 0.0
+instance_shader_parameters/inst_escala = 0.4
+instance_shader_parameters/inst_influencia = 1.0
+instance_shader_parameters/ov_corpo = Color(1, 0.9411765, 0.827451, 0)
+instance_shader_parameters/ov_luz = Color(1, 1, 1, 0)
+instance_shader_parameters/ov_sombra = Color(0.9411765, 0.61960787, 0.6, 0)
 position = Vector2(1420.8, 432)
 scale = Vector2(0.4, 0.4)
-use_parent_material = true
 script = ExtResource("nuv")
 modelo = 4
 
-[node name="Nuvem_07" type="Node2D" parent="Camada/NuvensDistantes"]
+[node name="Nuvem_07" type="Node2D" parent="Camada/NuvensDistantes" unique_id=968393737]
+texture_filter = 4
+use_parent_material = true
+instance_shader_parameters/inst_desfoque = 0.0
+instance_shader_parameters/inst_escala = 0.36
+instance_shader_parameters/inst_influencia = 1.0
+instance_shader_parameters/ov_corpo = Color(1, 0.9411765, 0.827451, 0)
+instance_shader_parameters/ov_luz = Color(1, 1, 1, 0)
+instance_shader_parameters/ov_sombra = Color(0.9411765, 0.61960787, 0.6, 0)
 position = Vector2(960, 367.2)
 scale = Vector2(0.36, 0.36)
-use_parent_material = true
 script = ExtResource("nuv")
 modelo = 5
 
-[node name="NuvensIntermediarias" type="Node2D" parent="Camada"]
+[node name="NuvensIntermediarias" type="Node2D" parent="Camada" unique_id=1307639130]
+visible = false
 material = SubResource("mat_ni")
 script = ExtResource("cam")
 
-[node name="Nuvem_01" type="Node2D" parent="Camada/NuvensIntermediarias"]
+[node name="Nuvem_01" type="Node2D" parent="Camada/NuvensIntermediarias" unique_id=472316031]
+texture_filter = 4
+use_parent_material = true
+instance_shader_parameters/inst_desfoque = 0.0
+instance_shader_parameters/inst_escala = 1.1
+instance_shader_parameters/inst_influencia = 1.0
+instance_shader_parameters/ov_corpo = Color(1, 0.9411765, 0.827451, 0)
+instance_shader_parameters/ov_luz = Color(1, 1, 1, 0)
+instance_shader_parameters/ov_sombra = Color(0.9411765, 0.61960787, 0.6, 0)
 position = Vector2(499.2, 367.2)
 scale = Vector2(1.1, 1.1)
-use_parent_material = true
 script = ExtResource("nuv")
 modelo = 2
 espelhar = true
 
-[node name="Nuvem_02" type="Node2D" parent="Camada/NuvensIntermediarias"]
+[node name="Nuvem_02" type="Node2D" parent="Camada/NuvensIntermediarias" unique_id=795398686]
+texture_filter = 4
+use_parent_material = true
+instance_shader_parameters/inst_desfoque = 0.0
+instance_shader_parameters/inst_escala = 1.6
+instance_shader_parameters/inst_influencia = 1.0
+instance_shader_parameters/ov_corpo = Color(1, 0.9411765, 0.827451, 0)
+instance_shader_parameters/ov_luz = Color(1, 1, 1, 0)
+instance_shader_parameters/ov_sombra = Color(0.9411765, 0.61960787, 0.6, 0)
 position = Vector2(1075.2, 561.6)
 scale = Vector2(1.6, 1.6)
-use_parent_material = true
 script = ExtResource("nuv")
-modelo = 0
 
-[node name="Nuvem_03" type="Node2D" parent="Camada/NuvensIntermediarias"]
+[node name="Nuvem_03" type="Node2D" parent="Camada/NuvensIntermediarias" unique_id=1926416988]
+texture_filter = 4
+use_parent_material = true
+instance_shader_parameters/inst_desfoque = 0.0
+instance_shader_parameters/inst_escala = 0.9
+instance_shader_parameters/inst_influencia = 1.0
+instance_shader_parameters/ov_corpo = Color(1, 0.9411765, 0.827451, 0)
+instance_shader_parameters/ov_luz = Color(1, 1, 1, 0)
+instance_shader_parameters/ov_sombra = Color(0.9411765, 0.61960787, 0.6, 0)
 position = Vector2(1612.8, 324)
 scale = Vector2(0.9, 0.9)
-use_parent_material = true
 script = ExtResource("nuv")
 modelo = 3
 
-[node name="Nuvem_04" type="Node2D" parent="Camada/NuvensIntermediarias"]
+[node name="Nuvem_04" type="Node2D" parent="Camada/NuvensIntermediarias" unique_id=1093848159]
+texture_filter = 4
+use_parent_material = true
+instance_shader_parameters/inst_desfoque = 0.0
+instance_shader_parameters/inst_escala = 1.3
+instance_shader_parameters/inst_influencia = 1.0
+instance_shader_parameters/ov_corpo = Color(1, 0.9411765, 0.827451, 0)
+instance_shader_parameters/ov_luz = Color(1, 1, 1, 0)
+instance_shader_parameters/ov_sombra = Color(0.9411765, 0.61960787, 0.6, 0)
 position = Vector2(115.2, 604.8)
 scale = Vector2(1.3, 1.3)
-use_parent_material = true
 script = ExtResource("nuv")
 modelo = 1
 
-[node name="Nuvem_05" type="Node2D" parent="Camada/NuvensIntermediarias"]
+[node name="Nuvem_05" type="Node2D" parent="Camada/NuvensIntermediarias" unique_id=1233226707]
+texture_filter = 4
+use_parent_material = true
+instance_shader_parameters/inst_desfoque = 0.0
+instance_shader_parameters/inst_escala = 0.9
+instance_shader_parameters/inst_influencia = 1.0
+instance_shader_parameters/ov_corpo = Color(0.76392156, 0.6094118, 0.852549, 1)
+instance_shader_parameters/ov_luz = Color(0.8901961, 0.87058824, 0.9862745, 1)
+instance_shader_parameters/ov_sombra = Color(0.61960787, 0.32431373, 0.5654902, 1)
 position = Vector2(1862.4, 594)
 scale = Vector2(0.9, 0.9)
-use_parent_material = true
 script = ExtResource("nuv")
 modelo = 4
 espelhar = true
 usar_cores_proprias = true
-cor_corpo = Color(0.763921569, 0.609411765, 0.85254902, 1)
-cor_sombra = Color(0.619607843, 0.324313725, 0.565490196, 1)
-cor_luz = Color(0.890196078, 0.870588235, 0.98627451, 1)
+cor_corpo = Color(0.76392156, 0.6094118, 0.852549, 1)
+cor_sombra = Color(0.61960787, 0.32431373, 0.5654902, 1)
+cor_luz = Color(0.8901961, 0.87058824, 0.9862745, 1)
 
-[node name="Nuvem_06" type="Node2D" parent="Camada/NuvensIntermediarias"]
+[node name="Nuvem_06" type="Node2D" parent="Camada/NuvensIntermediarias" unique_id=1708181143]
+texture_filter = 4
+use_parent_material = true
+instance_shader_parameters/inst_desfoque = 0.0
+instance_shader_parameters/inst_escala = 1.6
+instance_shader_parameters/inst_influencia = 1.0
+instance_shader_parameters/ov_corpo = Color(1, 0.9411765, 0.827451, 0)
+instance_shader_parameters/ov_luz = Color(1, 1, 1, 0)
+instance_shader_parameters/ov_sombra = Color(0.9411765, 0.61960787, 0.6, 0)
 position = Vector2(0, 324)
 scale = Vector2(1.6, 1.6)
-use_parent_material = true
 script = ExtResource("nuv")
-modelo = 0
 
-[node name="Nuvem_07" type="Node2D" parent="Camada/NuvensIntermediarias"]
+[node name="Nuvem_07" type="Node2D" parent="Camada/NuvensIntermediarias" unique_id=812435393]
+texture_filter = 4
+use_parent_material = true
+instance_shader_parameters/inst_desfoque = 0.0
+instance_shader_parameters/inst_escala = 1.36
+instance_shader_parameters/inst_influencia = 1.0
+instance_shader_parameters/ov_corpo = Color(1, 0.9411765, 0.827451, 0)
+instance_shader_parameters/ov_luz = Color(1, 1, 1, 0)
+instance_shader_parameters/ov_sombra = Color(0.9411765, 0.61960787, 0.6, 0)
 position = Vector2(1920, 496.8)
 scale = Vector2(1.36, 1.36)
-use_parent_material = true
 script = ExtResource("nuv")
 modelo = 2
 espelhar = true
 
-[node name="NuvensProximas" type="Node2D" parent="Camada"]
+[node name="NuvensProximas" type="Node2D" parent="Camada" unique_id=1313697826]
+visible = false
 material = SubResource("mat_np")
 script = ExtResource("cam")
 
-[node name="Nuvem_01" type="Node2D" parent="Camada/NuvensProximas"]
+[node name="Nuvem_01" type="Node2D" parent="Camada/NuvensProximas" unique_id=1665917924]
+texture_filter = 4
+use_parent_material = true
+instance_shader_parameters/inst_desfoque = 0.0
+instance_shader_parameters/inst_escala = 2.4
+instance_shader_parameters/inst_influencia = 1.0
+instance_shader_parameters/ov_corpo = Color(1, 0.9411765, 0.827451, 0)
+instance_shader_parameters/ov_luz = Color(1, 1, 1, 0)
+instance_shader_parameters/ov_sombra = Color(0.9411765, 0.61960787, 0.6, 0)
 position = Vector2(480, 993.6)
 scale = Vector2(2.4, 2.4)
-use_parent_material = true
 script = ExtResource("nuv")
-modelo = 0
 
-[node name="Nuvem_02" type="Node2D" parent="Camada/NuvensProximas"]
+[node name="Nuvem_02" type="Node2D" parent="Camada/NuvensProximas" unique_id=1021477154]
+texture_filter = 4
+use_parent_material = true
+instance_shader_parameters/inst_desfoque = 0.0
+instance_shader_parameters/inst_escala = 1.8
+instance_shader_parameters/inst_influencia = 1.0
+instance_shader_parameters/ov_corpo = Color(1, 0.9411765, 0.827451, 0)
+instance_shader_parameters/ov_luz = Color(1, 1, 1, 0)
+instance_shader_parameters/ov_sombra = Color(0.9411765, 0.61960787, 0.6, 0)
 position = Vector2(1190.4, 1036.8)
 scale = Vector2(1.8, 1.8)
-use_parent_material = true
 script = ExtResource("nuv")
 modelo = 2
 espelhar = true
 
-[node name="Nuvem_03" type="Node2D" parent="Camada/NuvensProximas"]
+[node name="Nuvem_03" type="Node2D" parent="Camada/NuvensProximas" unique_id=498535041]
+texture_filter = 4
+use_parent_material = true
+instance_shader_parameters/inst_desfoque = 0.0
+instance_shader_parameters/inst_escala = 2.0
+instance_shader_parameters/inst_influencia = 1.0
+instance_shader_parameters/ov_corpo = Color(0.8352941, 0.80588233, 0.9794118, 1)
+instance_shader_parameters/ov_luz = Color(0.9529412, 0.9745098, 0.99019605, 1)
+instance_shader_parameters/ov_sombra = Color(0.6019608, 0.32803923, 0.5643137, 1)
 position = Vector2(1766.4, 885.6)
 scale = Vector2(2, 2)
-use_parent_material = true
 script = ExtResource("nuv")
 modelo = 1
 usar_cores_proprias = true
-cor_corpo = Color(0.835294118, 0.805882353, 0.979411765, 1)
-cor_sombra = Color(0.601960784, 0.328039216, 0.564313725, 1)
-cor_luz = Color(0.952941176, 0.974509804, 0.990196078, 1)
+cor_corpo = Color(0.8352941, 0.80588233, 0.9794118, 1)
+cor_sombra = Color(0.6019608, 0.32803923, 0.5643137, 1)
+cor_luz = Color(0.9529412, 0.9745098, 0.99019605, 1)
 
-[node name="Nuvem_04" type="Node2D" parent="Camada/NuvensProximas"]
+[node name="Nuvem_04" type="Node2D" parent="Camada/NuvensProximas" unique_id=1681636506]
+texture_filter = 4
+use_parent_material = true
+instance_shader_parameters/inst_desfoque = 0.0
+instance_shader_parameters/inst_escala = 1.12
+instance_shader_parameters/inst_influencia = 1.0
+instance_shader_parameters/ov_corpo = Color(1, 0.9411765, 0.827451, 0)
+instance_shader_parameters/ov_luz = Color(1, 1, 1, 0)
+instance_shader_parameters/ov_sombra = Color(0.9411765, 0.61960787, 0.6, 0)
 position = Vector2(960, 864)
 scale = Vector2(1.12, 1.12)
-use_parent_material = true
 script = ExtResource("nuv")
 modelo = 3
 espelhar = true
 
-[node name="Luz" type="ColorRect" parent="Camada"]
+[node name="Luz" type="ColorRect" parent="Camada" unique_id=1578569827]
 material = SubResource("mat_luz")
 offset_right = 1920.0
 offset_bottom = 1080.0
 mouse_filter = 2
 
-[node name="Brilhos" type="Node2D" parent="Camada"]
+[node name="Brilhos" type="Node2D" parent="Camada" unique_id=1272034179]
+material = SubResource("CanvasItemMaterial_n83ph")
 script = ExtResource("bri")
 
-[node name="NuvensFrontais" type="Node2D" parent="."]
+[node name="NuvensFrontais" type="Node2D" parent="." unique_id=1140300396]
+visible = false
+top_level = true
 z_index = 10
 material = SubResource("mat_nf")
 script = ExtResource("cam")
 
-[node name="Nuvem_01" type="Node2D" parent="./NuvensFrontais"]
+[node name="Nuvem_01" type="Node2D" parent="NuvensFrontais" unique_id=291306692]
+texture_filter = 4
+use_parent_material = true
+instance_shader_parameters/inst_desfoque = 0.0
+instance_shader_parameters/inst_escala = 2.8
+instance_shader_parameters/inst_influencia = 1.0
+instance_shader_parameters/ov_corpo = Color(1, 0.9411765, 0.827451, 0)
+instance_shader_parameters/ov_luz = Color(1, 1, 1, 0)
+instance_shader_parameters/ov_sombra = Color(0.9411765, 0.61960787, 0.6, 0)
 position = Vector2(960, 1101.6)
 scale = Vector2(2.8, 2.8)
-use_parent_material = true
 script = ExtResource("nuv")
 modelo = 1
 
-[node name="Nuvem_02" type="Node2D" parent="./NuvensFrontais"]
+[node name="Nuvem_02" type="Node2D" parent="NuvensFrontais" unique_id=764412917]
+texture_filter = 4
+use_parent_material = true
+instance_shader_parameters/inst_desfoque = 0.0
+instance_shader_parameters/inst_escala = 1.4
+instance_shader_parameters/inst_influencia = 1.0
+instance_shader_parameters/ov_corpo = Color(1, 0.9411765, 0.827451, 0)
+instance_shader_parameters/ov_luz = Color(1, 1, 1, 0)
+instance_shader_parameters/ov_sombra = Color(0.9411765, 0.61960787, 0.6, 0)
 position = Vector2(57.6, 43.2)
 scale = Vector2(1.4, 1.4)
-use_parent_material = true
 script = ExtResource("nuv")
 modelo = 3
 
-[node name="Nuvem_03" type="Node2D" parent="./NuvensFrontais"]
+[node name="Nuvem_03" type="Node2D" parent="NuvensFrontais" unique_id=1126937467]
+texture_filter = 4
+use_parent_material = true
+instance_shader_parameters/inst_desfoque = 0.0
+instance_shader_parameters/inst_escala = 2.0
+instance_shader_parameters/inst_influencia = 1.0
+instance_shader_parameters/ov_corpo = Color(1, 0.9411765, 0.827451, 0)
+instance_shader_parameters/ov_luz = Color(1, 1, 1, 0)
+instance_shader_parameters/ov_sombra = Color(0.9411765, 0.61960787, 0.6, 0)
 position = Vector2(1920, 324)
 scale = Vector2(2, 2)
-use_parent_material = true
 script = ExtResource("nuv")
-modelo = 0
 espelhar = true
-

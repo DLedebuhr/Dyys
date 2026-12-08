@@ -1,0 +1,73 @@
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="PackedScene" path="res://Scenes/Levels/Outono/Plataformas/Fixa/PlataformaFixa.tscn" id="1"]
+[ext_resource type="PackedScene" path="res://Scenes/Levels/Outono/Plataformas/Flexivel/PlataformaFlexivel.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://Scenes/Levels/Outono/Plataformas/Movel/PlataformaMovel.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://Scenes/Levels/Outono/Plataformas/Temporaria/PlataformaTemporaria.tscn" id="4"]
+[ext_resource type="PackedScene" path="res://Scenes/Levels/Outono/Plataformas/Quebravel/PlataformaQuebravel.tscn" id="5"]
+[ext_resource type="PackedScene" path="res://Scenes/Levels/Outono/Plataformas/GatilhoPlataforma.tscn" id="6"]
+[ext_resource type="Script" path="res://Scenes/Levels/Outono/Plataformas/Testes/PersonagemTeste.gd" id="7"]
+[sub_resource type="RectangleShape2D" id="chao"]
+size = Vector2(2500, 30)
+[sub_resource type="CapsuleShape2D" id="jogador"]
+radius = 13.0
+height = 58.0
+
+[node name="TesteNovasPlataformas" type="Node2D"]
+
+[node name="Chao" type="StaticBody2D" parent="."]
+position = Vector2(1150, 660)
+collision_layer = 1
+
+[node name="Colisao" type="CollisionShape2D" parent="Chao"]
+shape = SubResource("chao")
+
+[node name="Visual" type="Polygon2D" parent="Chao"]
+color = Color(0.20, 0.26, 0.31, 1)
+polygon = PackedVector2Array(-1250, -15, 1250, -15, 1250, 15, -1250, 15)
+
+[node name="PersonagemTeste" type="CharacterBody2D" parent="."]
+position = Vector2(90, 580)
+collision_layer = 1
+collision_mask = 1
+script = ExtResource("7")
+
+[node name="Colisao" type="CollisionShape2D" parent="PersonagemTeste"]
+position = Vector2(0, -28)
+shape = SubResource("jogador")
+
+[node name="Camera" type="Camera2D" parent="PersonagemTeste"]
+position = Vector2(140, -100)
+position_smoothing_enabled = true
+position_smoothing_speed = 4.0
+
+[node name="Fixa" parent="." instance=ExtResource("1")]
+position = Vector2(230, 530)
+
+[node name="Flexivel" parent="." instance=ExtResource("2")]
+position = Vector2(550, 505)
+
+[node name="MovelAutomatica" parent="." instance=ExtResource("3")]
+position = Vector2(880, 500)
+deslocamento = Vector2(160, -90)
+
+[node name="MovelGatilho" parent="." instance=ExtResource("3")]
+position = Vector2(1330, 530)
+iniciar_automaticamente = false
+ir_e_voltar = false
+deslocamento = Vector2(200, 0)
+
+[node name="GatilhoAtivar" parent="." instance=ExtResource("6")]
+position = Vector2(1240, 585)
+plataforma = NodePath("../MovelGatilho")
+
+[node name="GatilhoRetornar" parent="." instance=ExtResource("6")]
+position = Vector2(1560, 550)
+plataforma = NodePath("../MovelGatilho")
+acao = 1
+
+[node name="Temporaria" parent="." instance=ExtResource("4")]
+position = Vector2(1800, 515)
+
+[node name="Quebravel" parent="." instance=ExtResource("5")]
+position = Vector2(2070, 515)

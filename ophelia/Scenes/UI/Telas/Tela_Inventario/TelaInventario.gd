@@ -733,9 +733,21 @@ func _exibir_texto(item: DadosItemOphelia) -> void:
 # Revalida os materiais no inventário, sem permitir clicar durante uma transição.
 func _fabricar(acao: StringName) -> void:
 
-	if not _transitando:
+	if not _transitando and is_instance_valid(inventario):
 
-		inventario.fabricar(acao)
+		var fabricou: bool = inventario.fabricar(acao)
+		if fabricou and acao == &"Encapsular":
+			_iniciar_demo_concluida()
+
+# Apenas agenda uma mensagem no indicador habitual do HUB.
+# O temporizador pertence ao indicador, portanto fechar a bolsa nao o cancela.
+func _iniciar_demo_concluida() -> void:
+	var indicadores: Array[Node] = get_tree().get_nodes_in_group("indicador_mensagens_hub")
+	for indicador: Node in indicadores:
+		if indicador.has_method("agendar_demo_concluida"):
+			indicador.call("agendar_demo_concluida")
+			return
+	push_warning("Demo: IndicadorInteracao do HUB nao encontrado.")
 
 # Pedir o registro de uma flor
 # ---------------------

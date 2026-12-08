@@ -276,9 +276,9 @@ const POSICOES_AZUL: Array[float] = [0.0, 0.46, 0.76, 1.0]
 
 @onready var _camada: CanvasLayer = $Camada
 @onready var _ceu: ColorRect = $Camada/Ceu
-@onready var _nuvens_fundo: NuvensOutono = $Camada/NuvensFundo
+@onready var _nuvens_fundo: FundoHoloNuvens = $Camada/NuvensFundo
 @onready var _raios: ColorRect = $Camada/Raios
-@onready var _nuvens_frente: NuvensOutono = $Camada/NuvensFrente
+@onready var _nuvens_frente: FundoHoloNuvens = $Camada/NuvensFrente
 @onready var _particulas: CPUParticles2D = $Camada/Particulas
 @onready var _folhas_longe: FolhasCaindoOutono = $Camada/FolhasLonge
 @onready var _folhas_meio: FolhasCaindoOutono = $Camada/FolhasMeio
@@ -400,34 +400,29 @@ func _configurar_raios(tela: Vector2, azul: bool) -> void:
 # Configurar nuvens
 # ---------------------
 # Os dois nós usam a mesma semente e filtros de profundidade complementares.
-func _configurar_nuvens(nuvens: NuvensOutono, tela: Vector2, azul: bool, filtro: Vector2) -> void:
+func _configurar_nuvens(nuvens: FundoHoloNuvens, tela: Vector2, azul: bool, filtro: Vector2) -> void:
 
+	# Agora usa exatamente o sistema de nuvens do VeraoHolografico, apenas com cores de Outono.
+	# Mantive dois nós (fundo/frente) para a composição continuar em profundidade.
+	var frente: bool = filtro.x > 0.5
 	nuvens.tela = tela
-	nuvens.quantidade = nuvens_quantidade
-	nuvens.opacidade = nuvens_opacidade
-	nuvens.camadas = nuvens_camadas
-	nuvens.velocidade = nuvens_velocidade
-	nuvens.escala = nuvens_escala
-	nuvens.faixa_vertical = nuvens_faixa_vertical
-	nuvens.semente = nuvens_semente
+	nuvens.quantidade = maxi(2, int(round(nuvens_quantidade * (0.42 if frente else 0.58))))
+	nuvens.opacidade = nuvens_opacidade * (0.88 if frente else 0.72)
+	nuvens.velocidade = Vector2(nuvens_velocidade.x * (0.72 if frente else 0.55), nuvens_velocidade.y * (0.92 if frente else 0.72))
+	nuvens.escala = Vector2(nuvens_escala.x * (0.78 if frente else 0.58), nuvens_escala.y * (1.02 if frente else 0.82))
+	nuvens.faixa_vertical = Vector2(nuvens_faixa_vertical.x, minf(nuvens_faixa_vertical.y, 0.58 if frente else 0.46))
+	nuvens.semente = nuvens_semente + (17 if frente else 0)
 	nuvens.animado = animado
-	nuvens.texturas = nuvens_texturas
-	nuvens.luz_posicao = luz_posicao
-	nuvens.filtro_profundidade = filtro
+	nuvens.profundidade = 0.72 if frente else 0.38
+	nuvens.modelos_ativos = [true, true, true, true, true, true]
+	nuvens.escala_dos_modelos = [1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
 
 	if azul:
-
-		# branco azulado, creme e sombras discretamente azuladas
-		nuvens.cor_luz = Color("E1F1F9")
-		nuvens.cor_sombra = Color("B0DCF0")
-		nuvens.cores_corpo = [Color("E1F1F9"), Color("FFE8CE"), Color("E1F1F9")]
-
+		nuvens.cor_frente = Color("E1F1F9")
+		nuvens.cor_fundo = Color("B0DCF0")
 	else:
-
-		# creme, pêssego e laranja muito claro
-		nuvens.cor_luz = Color("FFE8CE")
-		nuvens.cor_sombra = Color("FFB564")
-		nuvens.cores_corpo = [Color("FFE8CE"), Color("FFD19D"), Color("FFE8CE")]
+		nuvens.cor_frente = Color("FFD19D")
+		nuvens.cor_fundo = Color("F77D4B")
 
 	nuvens.reconstruir()
 

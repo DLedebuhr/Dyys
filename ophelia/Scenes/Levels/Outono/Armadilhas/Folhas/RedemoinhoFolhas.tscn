@@ -1,0 +1,67 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scenes/Levels/Outono/Armadilhas/Folhas/RedemoinhoFolhas.gd" id="1_red"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_inicial"]
+size = Vector2(320, 24)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sensor"]
+size = Vector2(700, 360)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_perigo"]
+size = Vector2(200, 280)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_nucleo"]
+radius = 46.0
+
+[node name="RedemoinhoFolhas" type="Node2D"]
+z_index = 4
+script = ExtResource("1_red")
+
+[node name="AreaInicialFolhas" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 0
+monitoring = false
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AreaInicialFolhas"]
+position = Vector2(0, -12)
+shape = SubResource("RectangleShape2D_inicial")
+
+[node name="SensorGatilho" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SensorGatilho"]
+position = Vector2(0, -150)
+shape = SubResource("RectangleShape2D_sensor")
+
+[node name="Vortice" type="Node2D" parent="."]
+
+[node name="AreaPerigo" type="Area2D" parent="Vortice"]
+collision_layer = 0
+collision_mask = 2
+monitoring = false
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Vortice/AreaPerigo"]
+position = Vector2(0, -150)
+shape = SubResource("RectangleShape2D_perigo")
+
+[node name="Nucleo" type="Area2D" parent="Vortice"]
+collision_layer = 16
+collision_mask = 0
+monitoring = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Vortice/Nucleo"]
+position = Vector2(0, -150)
+shape = SubResource("CircleShape2D_nucleo")
+
+[node name="Marcadores" type="Node2D" parent="."]
+
+[node name="LimiteEsquerdo" type="Marker2D" parent="Marcadores"]
+position = Vector2(-220, 0)
+
+[node name="LimiteDireito" type="Marker2D" parent="Marcadores"]
+position = Vector2(220, 0)

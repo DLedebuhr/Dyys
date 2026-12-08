@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scenes/Interactables/Seiva2/EfeitosBacia.gd" id="1"]
+
+[node name="EfeitosBacia" type="Node2D" unique_id=1639668041]
+script = ExtResource("1")

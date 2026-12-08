@@ -20,10 +20,10 @@
 [ext_resource type="Texture2D" uid="uid://bci12u2wvwmsi" path="res://Assets/Textures/UI/Tela_Inventario/Elementos/DireitaA.svg" id="19_oernc"]
 [ext_resource type="FontFile" uid="uid://dfkg6q75dyn5v" path="res://Assets/Fonts/tt-milks-casual-pie-line.ttf" id="20_fonte_info"]
 [ext_resource type="Texture2D" uid="uid://m85t35hx2t4v" path="res://Assets/Textures/UI/Tela_Inventario/Elementos/DireitaB.svg" id="20_ftvsm"]
+[ext_resource type="Texture2D" uid="uid://dudhcy5ae2n1r" path="res://Assets/Textures/UI/Tela_Inventario/Elementos/Borda.svg" id="borda_inventario"]
 [ext_resource type="Script" uid="uid://bfmwgct38epuc" path="res://Scenes/UI/Telas/Tela_Inventario/CaixaDescarte.gd" id="caixa_descarte_script"]
-[ext_resource type="Texture2D" path="res://Assets/Textures/UI/Tela_Inventario/Elementos/Borda.svg" id="borda_inventario"]
-[ext_resource type="Texture2D" path="res://Assets/Textures/UI/Tela_Inventario/Elementos/Circulo.svg" id="circulo_inventario"]
-[ext_resource type="PackedScene" path="res://Scenes/UI/Telas/HUB/FundoCor.tscn" id="fundo_padrao_inventario"]
+[ext_resource type="Texture2D" uid="uid://b8syu5jpbrqjg" path="res://Assets/Textures/UI/Tela_Inventario/Elementos/Circulo.svg" id="circulo_inventario"]
+[ext_resource type="PackedScene" uid="uid://bk73doqo5ffv8" path="res://Scenes/UI/Telas/HUB/FundoCor.tscn" id="fundo_padrao_inventario"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_wuwyo"]
 font = ExtResource("20_fonte_info")
@@ -40,8 +40,8 @@ shadow_size = 0
 process_mode = 3
 layer = 30
 script = ExtResource("1")
-borda_slot = ExtResource("borda_inventario")
 circulo_slot = ExtResource("circulo_inventario")
+borda_slot = ExtResource("borda_inventario")
 fonte_informacao = ExtResource("20_fonte_info")
 painel = NodePath("Painel")
 armazenamento = NodePath("Painel/Armazenamento")
@@ -56,7 +56,7 @@ catalogar = NodePath("Painel/Oficina/HBoxContainer2/Catalogar")
 botao_catalogo = NodePath("Painel/Navegacao/Catalogo")
 botao_mapa = NodePath("Painel/Navegacao/Mapa")
 
-[node name="FundoCompartilhado" type="ColorRect" parent="."]
+[node name="FundoCompartilhado" type="ColorRect" parent="." unique_id=84115595]
 visible = false
 anchors_preset = 15
 anchor_right = 1.0
@@ -73,7 +73,8 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="FundoCorPadrao" parent="Painel" instance=ExtResource("fundo_padrao_inventario")]
+[node name="FundoCorPadrao" parent="Painel" unique_id=1287743352 instance=ExtResource("fundo_padrao_inventario")]
+layout_mode = 1
 mouse_filter = 2
 
 [node name="FundoCor" type="ColorRect" parent="Painel" unique_id=372816905]
@@ -229,7 +230,6 @@ theme_override_font_sizes/font_size = 16
 text = "Selecione o item para descobrir seu significado"
 label_settings = SubResource("LabelSettings_oernc")
 horizontal_alignment = 1
-vertical_alignment = 0
 autowrap_mode = 3
 
 [node name="Oficina" type="Control" parent="Painel" unique_id=851058861]
@@ -343,6 +343,7 @@ imagem_normal = ExtResource("19_oernc")
 imagem_hover = ExtResource("20_ftvsm")
 
 [node name="CaixaDescarte" type="TextureRect" parent="Painel" unique_id=737778630 node_paths=PackedStringArray("tela_inventario")]
+visible = false
 layout_mode = 0
 offset_left = 1705.0
 offset_top = 845.0

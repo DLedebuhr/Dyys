@@ -48,11 +48,13 @@ var fita_frente: Line2D = null
 var visuais: Array[CanvasItem] = []
 var modulate_original: Dictionary = {}
 var escala_sprite: Vector2 = Vector2.ONE
+var brilho_halo: Sprite2D = null
 var brilho: Sprite2D = null
 var particulas_voo: CPUParticles2D = null
 var explosao: CPUParticles2D = null
 var rastro: CPUParticles2D = null
 var escala_brilho: Vector2 = Vector2.ONE
+var escala_halo: Vector2 = Vector2.ONE
 var rastro_min: float = 1.0
 var rastro_max: float = 1.0
 var centro_corpo: Vector2 = Vector2.ZERO
@@ -139,8 +141,11 @@ func entrar_forma_luz_instantaneo() -> void:
 
 	particulas_voo.emitting = true
 	rastro.emitting = false
+	brilho_halo.visible = true
 	brilho.visible = true
+	brilho_halo.scale = escala_halo
 	brilho.scale = escala_brilho
+	brilho_halo.modulate = Color(cor_brilho, 0.72)
 	brilho.modulate = Color(1.0, 1.0, 1.0, 1.0)
 	forma = Forma.VOANDO
 	voo_iniciado.emit()
@@ -289,8 +294,11 @@ func _iniciar_voo() -> void:
 	_explodir()
 	particulas_voo.emitting = true
 	rastro.emitting = false
+	brilho_halo.visible = true
 	brilho.visible = true
+	brilho_halo.scale = escala_halo * 0.18
 	brilho.scale = escala_brilho * 0.2
+	brilho_halo.modulate = Color(cor_brilho, 0.0)
 	brilho.modulate = Color(1.0, 1.0, 1.0, 0.0)
 	# A boneca "derrete" em luz (clareia, encolhe e some) enquanto o brilho cresce
 	var tw := create_tween().set_parallel(true)
@@ -304,7 +312,9 @@ func _iniciar_voo() -> void:
 		tw.tween_property(sprite, "scale", escala_sprite * 0.35, t * 0.8) \
 				.set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN)
 
+	tw.tween_property(brilho_halo, "scale", escala_halo, t).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	tw.tween_property(brilho, "scale", escala_brilho, t).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	tw.tween_property(brilho_halo, "modulate:a", 0.72, t * 0.55)
 	tw.tween_property(brilho, "modulate:a", 1.0, t * 0.5)
 	await tw.finished
 
@@ -411,8 +421,11 @@ func _encerrar_voo(forcar: bool) -> void:
 				.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 
 	var tg := create_tween()
-	tg.tween_property(brilho, "scale", escala_brilho * 2.6, t * 0.25).set_ease(Tween.EASE_OUT)
-	tg.tween_property(brilho, "scale", Vector2.ZERO, t * 0.6).set_ease(Tween.EASE_IN)
+	tg.tween_property(brilho_halo, "scale", escala_halo * 2.9, t * 0.25).set_ease(Tween.EASE_OUT)
+	tg.parallel().tween_property(brilho, "scale", escala_brilho * 2.3, t * 0.25).set_ease(Tween.EASE_OUT)
+	tg.tween_property(brilho_halo, "scale", Vector2.ZERO, t * 0.6).set_ease(Tween.EASE_IN)
+	tg.parallel().tween_property(brilho, "scale", Vector2.ZERO, t * 0.6).set_ease(Tween.EASE_IN)
+	tg.parallel().tween_property(brilho_halo, "modulate:a", 0.0, t * 0.6)
 	tg.parallel().tween_property(brilho, "modulate:a", 0.0, t * 0.6)
 	# Se há animação própria, o OPHELIA só volta a agir depois que ela termina
 
@@ -423,6 +436,7 @@ func _encerrar_voo(forcar: bool) -> void:
 	jogador.velocity = Vector2.ZERO
 	jogador.set_physics_process(true)
 	await tw.finished
+	brilho_halo.visible = false
 	brilho.visible = false
 	forma = Forma.NORMAL
 	voo_encerrado.emit()
@@ -548,24 +562,38 @@ func _medir_corpo() -> void:
 # Cria efeitos.
 func _criar_efeitos() -> void:
 
+	brilho_halo = Sprite2D.new()
+	brilho_halo.name = "BrilhoHalo"
+	brilho_halo.texture = _textura_brilho(TAM_TEXTURA, cor_brilho)
+	brilho_halo.material = _material_aditivo()
+	var esc_halo: float = (tamanho_brilho * 1.9) / float(TAM_TEXTURA)
+	escala_halo = Vector2(esc_halo, esc_halo)
+	brilho_halo.scale = escala_halo
+	brilho_halo.z_as_relative = false
+	brilho_halo.z_index = 50
+	brilho_halo.visible = false
+	add_child(brilho_halo)
+
 	brilho = Sprite2D.new()
 	brilho.name = "Brilho"
-	brilho.texture = _textura_brilho(TAM_TEXTURA, cor_brilho)
+	brilho.texture = _textura_estrela()
 	brilho.material = _material_aditivo()
-	var esc: float = tamanho_brilho / float(TAM_TEXTURA)
+	var tamanho_estrela: float = maxf(tamanho_brilho * 0.75, 28.0)
+	var esc: float = tamanho_estrela / float(maxf(brilho.texture.get_width(), 1))
 	escala_brilho = Vector2(esc, esc)
 	brilho.scale = escala_brilho
 	brilho.z_as_relative = false
-	brilho.z_index = 50
+	brilho.z_index = 51
 	brilho.visible = false
 	add_child(brilho)
-	particulas_voo = _criar_particulas("ParticulasVoo", 36, 1.0, 8.0, 40.0, 0.18, 0.5, 6.0, Vector2(0.0, -18.0))
+
+	particulas_voo = _criar_particulas("ParticulasVoo", 56, 1.2, 10.0, 52.0, 0.28, 0.95, 7.5, Vector2(0.0, -20.0))
 	add_child(particulas_voo)
-	explosao = _criar_particulas("Explosao", 48, 1.2, 40.0, 140.0, 0.15, 0.5, 6.0, Vector2(0.0, -30.0))
+	explosao = _criar_particulas("Explosao", 60, 1.25, 48.0, 160.0, 0.22, 0.8, 6.5, Vector2(0.0, -30.0))
 	explosao.one_shot = true
 	explosao.explosiveness = 1.0
 	add_child(explosao)
-	rastro = _criar_particulas("Resquicios", 22, 1.1, 4.0, 22.0, 0.12, 0.35, 5.0, Vector2(0.0, -14.0))
+	rastro = _criar_particulas("Resquicios", 40, 1.35, 6.0, 28.0, 0.2, 0.65, 6.5, Vector2(0.0, -18.0))
 	rastro_min = rastro.scale_amount_min
 	rastro_max = rastro.scale_amount_max
 	add_child(rastro)
@@ -593,14 +621,19 @@ func _atualizar_efeitos(delta: float) -> void:
 
 	var centro_global: Vector2 = jogador.to_global(centro_corpo)
 	var em_voo: bool = forma == Forma.VOANDO
-	brilho.global_position = centro_global + Vector2(0.0, sin(tempo * 3.0) * 5.0)
+	var deslocamento_brilho := Vector2(0.0, sin(tempo * 3.0) * 5.0)
+	brilho_halo.global_position = centro_global + deslocamento_brilho
+	brilho.global_position = centro_global + deslocamento_brilho
 	particulas_voo.global_position = centro_global
 	rastro.global_position = jogador.to_global(pes_corpo)
 
 	if em_voo:
 
 		var pulso: float = 1.0 + sin(tempo * 7.0) * pulso_brilho + sin(tempo * 11.3) * pulso_brilho * 0.5
+		var pulso_halo: float = 1.0 + sin(tempo * 5.2) * pulso_brilho * 0.35 + sin(tempo * 9.7) * pulso_brilho * 0.18
+		brilho_halo.scale = escala_halo * pulso_halo
 		brilho.scale = escala_brilho * pulso
+		brilho.rotation = sin(tempo * 1.5) * 0.06
 	# Resquícios depois de virar boneca: sobem dos pés enquanto ela anda ou está no ar e vão diminuindo
 
 	if forma == Forma.VOANDO or forma == Forma.ENTRANDO:
@@ -621,6 +654,13 @@ func _atualizar_efeitos(delta: float) -> void:
 func _textura_brilho(tamanho: int, cor: Color) -> GradientTexture2D:
 
 	return OpheliaEfeitosComuns.textura_radial(tamanho, cor)
+
+# Textura estrela
+# ---------------------
+# Retorna textura de cintilo em cruz, mais parecida com uma estrela mágica.
+func _textura_estrela() -> Texture2D:
+
+	return OpheliaEfeitosComuns.textura_cintilo()
 
 # Material aditivo
 # ---------------------

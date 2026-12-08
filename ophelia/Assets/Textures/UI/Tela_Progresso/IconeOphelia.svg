@@ -72,7 +72,7 @@
 <path d="M67.4194 33.71L67.6902 34.0004L67.9609 34.2909" stroke="#68B09C"/>
 </g>
 <defs>
-<filter id="filter0_n_742_6721" x="5.25" y="36.1699" width="68.5039" height="11.8281" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<filter id="filter0_n_742_6721" x="5.25" y="36.1699" width="68.5039" height="11.8271" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
 <feFlood flood-opacity="0" result="BackgroundImageFix"/>
 <feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
 <feTurbulence type="fractalNoise" baseFrequency="2 2" stitchTiles="stitch" numOctaves="3" result="noise" seed="4735" />
@@ -120,7 +120,7 @@
 <feMergeNode in="color1" />
 </feMerge>
 </filter>
-<filter id="filter3_n_742_6721" x="12.9688" y="0.955078" width="53.0723" height="13.4775" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<filter id="filter3_n_742_6721" x="12.9697" y="0.954102" width="53.0703" height="13.4785" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
 <feFlood flood-opacity="0" result="BackgroundImageFix"/>
 <feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
 <feTurbulence type="fractalNoise" baseFrequency="2 2" stitchTiles="stitch" numOctaves="3" result="noise" seed="4735" />
@@ -184,7 +184,7 @@
 <feMergeNode in="color1" />
 </feMerge>
 </filter>
-<filter id="filter7_n_742_6721" x="33.9434" y="11.0498" width="11.0312" height="6.3877" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<filter id="filter7_n_742_6721" x="33.9434" y="11.0498" width="11.0303" height="6.3877" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
 <feFlood flood-opacity="0" result="BackgroundImageFix"/>
 <feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
 <feTurbulence type="fractalNoise" baseFrequency="2 2" stitchTiles="stitch" numOctaves="3" result="noise" seed="4735" />
@@ -200,7 +200,7 @@
 <feMergeNode in="color1" />
 </feMerge>
 </filter>
-<filter id="filter8_n_742_6721" x="16.6855" y="4.94824" width="45.5508" height="31.2256" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<filter id="filter8_n_742_6721" x="16.6855" y="4.94824" width="45.5498" height="31.2246" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
 <feFlood flood-opacity="0" result="BackgroundImageFix"/>
 <feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
 <feTurbulence type="fractalNoise" baseFrequency="2 2" stitchTiles="stitch" numOctaves="3" result="noise" seed="4735" />
@@ -216,7 +216,7 @@
 <feMergeNode in="color1" />
 </feMerge>
 </filter>
-<filter id="filter9_n_742_6721" x="27.5176" y="7.84277" width="23.8887" height="23.248" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<filter id="filter9_n_742_6721" x="27.5176" y="7.84277" width="23.8896" height="23.248" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
 <feFlood flood-opacity="0" result="BackgroundImageFix"/>
 <feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
 <feTurbulence type="fractalNoise" baseFrequency="2 2" stitchTiles="stitch" numOctaves="3" result="noise" seed="9967" />

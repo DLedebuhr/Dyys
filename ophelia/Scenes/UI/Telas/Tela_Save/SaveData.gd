@@ -6,7 +6,7 @@ extends Resource
 @export var mundo_atual: int = 1
 @export var ocupado: bool = false
 @export var finalizado: bool = false
-@export var cena_atual: String = "res://Scenes/Levels/Tutorial/Tutorial.tscn"
+@export var cena_atual: String = "res://Scenes/Levels/Intro/Intro.tscn"
 @export var dados_jogo: Dictionary = {}
 
 func existe_save() -> bool:

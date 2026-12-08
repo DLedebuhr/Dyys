@@ -1,0 +1,225 @@
+[gd_scene format=3 uid="uid://c2ctsqbjst86t"]
+
+[ext_resource type="Texture2D" uid="uid://ccw1f6kis3nch" path="res://Assets/Textures/UI/Tela_Progresso/ElementoFundoProgresso.svg" id="1_opxi5"]
+[ext_resource type="PackedScene" uid="uid://bi2slnccoyxfs" path="res://Scenes/UI/Telas/Tela_Inventario/BotaoAcaoInventario.tscn" id="2_8yc4j"]
+[ext_resource type="Texture2D" uid="uid://cfk04mexot7dj" path="res://Assets/Textures/UI/Tela_Inventario/Elementos/EsquerdaA.svg" id="3_npm7u"]
+[ext_resource type="Texture2D" uid="uid://bw5yur882aod8" path="res://Assets/Textures/UI/Tela_Inventario/Elementos/EsquerdaB.svg" id="4_kwwpr"]
+[ext_resource type="Texture2D" uid="uid://bci12u2wvwmsi" path="res://Assets/Textures/UI/Tela_Inventario/Elementos/DireitaA.svg" id="5_y0t7o"]
+[ext_resource type="Texture2D" uid="uid://m85t35hx2t4v" path="res://Assets/Textures/UI/Tela_Inventario/Elementos/DireitaB.svg" id="6_f84ff"]
+[ext_resource type="Texture2D" uid="uid://cafjjtfyx4m7p" path="res://Assets/Textures/UI/Tela_Progresso/IconeMarcoPendente.svg" id="7_sieis"]
+[ext_resource type="Texture2D" uid="uid://ob36d85pq8w6" path="res://Assets/Textures/Interativeis/Frutas/FrutaA.png" id="9_mmdk5"]
+[ext_resource type="PackedScene" uid="uid://bk73doqo5ffv8" path="res://Scenes/UI/Telas/HUB/FundoCor.tscn" id="fundo_padrao_progresso"]
+[ext_resource type="Texture2D" uid="uid://b1cq2mh26n5r5" path="res://Assets/Textures/UI/Tela_Progresso/IconeOphelia.svg" id="icone_avatar"]
+[ext_resource type="Texture2D" uid="uid://dyw4vu6u3mc5" path="res://Assets/Textures/UI/Tela_Progresso/LinhaProgressoSemMarcadores.svg" id="linha_mapa"]
+[ext_resource type="Script" uid="uid://bjw4hkp5a51pn" path="res://Scenes/UI/Telas/Tela_Progresso/MapaProgresso.gd" id="mapa_progresso_script"]
+[ext_resource type="PackedScene" path="res://Scenes/UI/Telas/Tela_Progresso/MarcadorProgresso.tscn" id="marcador"]
+[ext_resource type="Script" uid="uid://cdu12135ljvra" path="res://Scenes/UI/Telas/Tela_Progresso/TelaProgresso.gd" id="script_progresso"]
+[ext_resource type="Shader" uid="uid://big5piha4m1ix" path="res://Scenes/UI/Telas/Tela_Progresso/RevelarLinha.gdshader" id="shader_revelar"]
+
+[sub_resource type="ShaderMaterial" id="mat_linha"]
+resource_local_to_scene = true
+shader = ExtResource("shader_revelar")
+shader_parameter/limite_x = 0.0
+
+[sub_resource type="Curve2D" id="curva_mapa"]
+_data = {
+"points": PackedVector2Array(-2.4800034, 0, 2.4800034, 0, 400, 784, -48.377815, -5.937149, 48.377815, 5.937149, 524, 272, -50.18857, 2.34256, 50.18857, -2.34256, 695, 809, -52.84601, 2.3425603, 52.84601, -2.3425603, 849, 351, -67.53113, 5.6678314, 67.53113, -5.6678314, 1022.5, 733.5, -67.84601, 0, 67.84601, 0, 1192, 438, -53.50345, 2.557106, 53.50345, -2.557106, 1351, 646, -52.84601, -14.121113, 52.84601, 14.121113, 1521, 518)
+}
+point_count = 8
+
+[node name="Control" type="Control" unique_id=1069394651]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("script_progresso")
+
+[node name="FundoCorPadrao" parent="." unique_id=805485823 instance=ExtResource("fundo_padrao_progresso")]
+layout_mode = 1
+mouse_filter = 2
+
+[node name="FundoCor" type="ColorRect" parent="." unique_id=318185023]
+visible = false
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -0.1
+anchor_top = -0.1
+anchor_right = 1.1
+anchor_bottom = 1.1
+mouse_filter = 2
+color = Color(0.055, 0.055, 0.11, 0.94)
+
+[node name="Fundo" type="TextureRect" parent="." unique_id=500742980]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("1_opxi5")
+
+[node name="Mapa" type="Control" parent="." unique_id=1768492102]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("mapa_progresso_script")
+
+[node name="LinhaBase" type="TextureRect" parent="Mapa" unique_id=246656437]
+modulate = Color(0.8, 0.8, 0.92, 0.42)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("linha_mapa")
+expand_mode = 1
+
+[node name="LinhaIluminada" type="TextureRect" parent="Mapa" unique_id=1271616356]
+material = SubResource("mat_linha")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("linha_mapa")
+expand_mode = 1
+
+[node name="Percurso" type="Path2D" parent="Mapa" unique_id=586767391]
+curve = SubResource("curva_mapa")
+
+[node name="Marcadores" type="Control" parent="Mapa" unique_id=1689101488]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Marcador0" parent="Mapa/Marcadores" unique_id=1680936376 instance=ExtResource("marcador")]
+layout_mode = 0
+offset_left = 376.0
+offset_top = 760.0
+offset_right = 424.0
+offset_bottom = 808.0
+focus_mode = 0
+texture_normal = ExtResource("9_mmdk5")
+texture_pressed = ExtResource("9_mmdk5")
+texture_hover = ExtResource("9_mmdk5")
+texture_disabled = ExtResource("9_mmdk5")
+icone_atual = ExtResource("icone_avatar")
+icone_concluido = ExtResource("9_mmdk5")
+estado_previa = 2
+
+[node name="Marcador1" parent="Mapa/Marcadores" unique_id=946841462 instance=ExtResource("marcador")]
+layout_mode = 0
+offset_left = 455.0
+offset_top = 339.0
+offset_right = 503.0
+offset_bottom = 387.0
+focus_mode = 0
+texture_pressed = ExtResource("7_sieis")
+texture_hover = ExtResource("7_sieis")
+indice_etapa = 1
+icone_atual = ExtResource("icone_avatar")
+
+[node name="Marcador2" parent="Mapa/Marcadores" unique_id=489642890 instance=ExtResource("marcador")]
+layout_mode = 0
+offset_left = 697.0
+offset_top = 745.0
+offset_right = 745.0
+offset_bottom = 793.0
+focus_mode = 0
+texture_pressed = ExtResource("7_sieis")
+texture_hover = ExtResource("7_sieis")
+indice_etapa = 2
+icone_atual = ExtResource("icone_avatar")
+
+[node name="Marcador3" parent="Mapa/Marcadores" unique_id=68336589 instance=ExtResource("marcador")]
+layout_mode = 0
+offset_left = 921.0
+offset_top = 564.0
+offset_right = 969.0
+offset_bottom = 612.0
+focus_mode = 0
+texture_pressed = ExtResource("7_sieis")
+texture_hover = ExtResource("7_sieis")
+indice_etapa = 3
+icone_atual = ExtResource("icone_avatar")
+
+[node name="Marcador4" parent="Mapa/Marcadores" unique_id=1799477178 instance=ExtResource("marcador")]
+layout_mode = 0
+offset_left = 1124.0
+offset_top = 456.0
+offset_right = 1172.0
+offset_bottom = 504.0
+focus_mode = 0
+texture_pressed = ExtResource("7_sieis")
+texture_hover = ExtResource("7_sieis")
+indice_etapa = 4
+icone_atual = ExtResource("icone_avatar")
+
+[node name="Marcador5" parent="Mapa/Marcadores" unique_id=683873779 instance=ExtResource("marcador")]
+layout_mode = 0
+offset_left = 1497.0
+offset_top = 494.0
+offset_right = 1545.0
+offset_bottom = 542.0
+focus_mode = 0
+texture_pressed = ExtResource("7_sieis")
+texture_hover = ExtResource("7_sieis")
+indice_etapa = 5
+icone_atual = ExtResource("icone_avatar")
+
+[node name="IconeOpheliaEmTransito" type="TextureRect" parent="Mapa" unique_id=504197386]
+layout_mode = 0
+offset_left = 363.0
+offset_top = 757.0
+offset_right = 443.0
+offset_bottom = 812.0
+mouse_filter = 2
+texture = ExtResource("icone_avatar")
+
+[node name="Navegacao" type="Control" parent="." unique_id=2115816980]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Inventario" parent="Navegacao" unique_id=2075776223 instance=ExtResource("2_8yc4j")]
+custom_minimum_size = Vector2(0, 0)
+layout_mode = 0
+offset_top = 460.0
+offset_right = 160.0
+offset_bottom = 620.0
+pivot_offset = Vector2(80, 80)
+texture_normal = ExtResource("3_npm7u")
+texture_hover = ExtResource("4_kwwpr")
+imagem_normal = ExtResource("3_npm7u")
+imagem_hover = ExtResource("4_kwwpr")
+
+[node name="Catalago" parent="Navegacao" unique_id=1922051141 instance=ExtResource("2_8yc4j")]
+custom_minimum_size = Vector2(0, 0)
+layout_mode = 0
+offset_left = 1760.0
+offset_top = 460.0
+offset_right = 1920.0
+offset_bottom = 620.0
+pivot_offset = Vector2(80, 80)
+texture_normal = ExtResource("5_y0t7o")
+texture_hover = ExtResource("6_f84ff")
+imagem_normal = ExtResource("5_y0t7o")
+imagem_hover = ExtResource("6_f84ff")

@@ -1,20 +1,27 @@
 [gd_scene format=3 uid="uid://c052x6e6h51bf"]
 
 [ext_resource type="PackedScene" uid="uid://cn288il5ik5ex" path="res://Ophelia/OPHELIA.tscn" id="1_lxekj"]
-[ext_resource type="PackedScene" path="res://Scenes/Cenarios/Backgrounds/VeraoHolografico/AzulRoxo/FundoVeraoAzulRoxo.tscn" id="1_vfgic"]
+[ext_resource type="PackedScene" uid="uid://cmc0hn7mw5isq" path="res://Scenes/Cenarios/Backgrounds/VeraoHolografico/AzulRoxo/FundoVeraoAzulRoxo.tscn" id="1_vfgic"]
 [ext_resource type="PackedScene" uid="uid://blnfiruyo4s28" path="res://addons/grid_display/grid_display_scene.tscn" id="2_vfgic"]
 [ext_resource type="PackedScene" path="res://Scenes/Cameras/CameraSuave.tscn" id="3_mfuuk"]
-[ext_resource type="PackedScene" path="res://Scenes/UI/Telas/Interfaces_Tutorial/InterfacesTutorial.tscn" id="3_waqsb"]
+[ext_resource type="PackedScene" uid="uid://ckbvdb0vgnks0" path="res://Scenes/UI/Telas/HUB/HUB.tscn" id="3_waqsb"]
 [ext_resource type="PackedScene" uid="uid://dfkpxtiife8df" path="res://Scenes/Levels/Tutorial/Janela/JanelaLuz.tscn" id="4_3s720"]
 [ext_resource type="Texture2D" uid="uid://daqd0q7og01p6" path="res://Assets/Textures/Levels/Tutorial/Cenario/ParedeJanela.svg" id="5_mfuuk"]
 [ext_resource type="Texture2D" uid="uid://dqsjtofw2o3is" path="res://Assets/Textures/Levels/Tutorial/Cenario/Chao.svg" id="5_p4y54"]
 [ext_resource type="Texture2D" uid="uid://ddowjkpof4ye6" path="res://Assets/Textures/Levels/Tutorial/Cenario/Parede.svg" id="5_y2jwb"]
+[ext_resource type="PackedScene" path="res://Scenes/Cenarios/Interativos/AreaTrocaCena/AreaTrocaCena.tscn" id="9_mfqlo"]
 [ext_resource type="Texture2D" uid="uid://bghhsvaqwqw1b" path="res://Assets/Textures/Levels/Tutorial/Cenario/BordaTotal.svg" id="9_ssa7f"]
 [ext_resource type="Texture2D" uid="uid://cmuyqg058m20u" path="res://Assets/Textures/Levels/Tutorial/Cenario/FundoBuraco.svg" id="10_r035r"]
-[ext_resource type="PackedScene" uid="uid://bm8kco2kcb3y2" path="res://Scenes/Cenarios/Plataformas/Flexivel/PlataformaFlexivel.tscn" id="11_ssa7f"]
+[ext_resource type="PackedScene" uid="uid://bm8kco2kcb3y2" path="res://Scenes/Levels/Verao/Plataformas/Flexivel/PlataformaFlexivel.tscn" id="11_ssa7f"]
 [ext_resource type="PackedScene" path="res://Scenes/Cameras/AreaDestaqueEnquadramento.tscn" id="12_r035r"]
 [ext_resource type="PackedScene" uid="uid://kqvun14pta7y" path="res://Scenes/Interactables/Frutas/GalhoFrutas.tscn" id="13_qdpck"]
 [ext_resource type="Texture2D" uid="uid://68ke4mvwl40s" path="res://Assets/Textures/Interativeis/Frutas/PontaGalho.svg" id="14_waqsb"]
+[ext_resource type="PackedScene" path="res://Scenes/Cenarios/Interativos/AreaRevelarTextura.tscn" id="16_nafox"]
+[ext_resource type="Texture2D" uid="uid://tcogcurs7jv7" path="res://Assets/Textures/Levels/Tutorial/Cenario/A.png" id="17_nvyui"]
+[ext_resource type="Texture2D" uid="uid://cysa171rqdp7m" path="res://Assets/Textures/Levels/Tutorial/Cenario/B.png" id="18_nvyui"]
+[ext_resource type="Texture2D" uid="uid://r6pfxgcckq5q" path="res://Assets/Textures/Levels/Tutorial/Cenario/C.png" id="19_bbj1t"]
+[ext_resource type="Texture2D" uid="uid://bp7qkgwkybqjb" path="res://Assets/Textures/Levels/Tutorial/Cenario/D.png" id="20_x12l7"]
+[ext_resource type="Texture2D" uid="uid://4wim1xuhl303" path="res://Assets/Textures/Levels/Tutorial/Cenario/F.png" id="21_1g1pe"]
 
 [sub_resource type="Gradient" id="Gradient_ivfkq"]
 colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1)
@@ -43,28 +50,46 @@ size = Vector2(530, 145)
 
 [node name="Tutorial" type="Node2D" unique_id=1913002924]
 
-[node name="FundoVeraoAzulRoxo" parent="." unique_id=1044464083 instance=ExtResource("1_vfgic")]
-process_priority = 200
-visible = false
-posicao_faixa_2 = 0.12
-posicao_faixa_3 = 1.0
-posicao_faixa_4 = 0.0
-posicao_faixa_5 = 0.735
-posicao_faixa_6 = 1.0
-holo_intensidade = 0.56
-holo_brilho_das_bordas = 1.09
-prisma_alcance = 1.65
-
 [node name="TextureRect" type="TextureRect" parent="." unique_id=1699734752]
 offset_top = 1257.0
 offset_right = 7855.0
 offset_bottom = 2268.0
 texture = SubResource("GradientTexture2D_ludo5")
 
+[node name="FundoVeraoAzulRoxo" parent="." unique_id=1059148712 instance=ExtResource("1_vfgic")]
+cor_faixa_5 = Color(0.12156863, 0.1254902, 0.22352941, 1)
+cor_faixa_6 = Color(0.12156863, 0.1254902, 0.22352941, 1)
+posicao_faixa_1 = 1.0
+posicao_faixa_2 = 0.025
+posicao_faixa_3 = 0.495
+posicao_faixa_4 = 1.0
+posicao_faixa_5 = 0.4
+cor_pincelada_2 = Color(0.12156863, 0.1254902, 0.22352941, 1)
+luz_tamanho = 0.31
+luz_difusao = 0.97
+luz_nucleo_visivel = 0.09
+luz_raios_intensidade = 0.26
+luz_raios_alcance = 1.1
+luz_pulsacao = 0.105
+luz_velocidade = 0.4
+holo_angulo = 8.0
+holo_arco_iris = 0.91
+holo_brilho_das_bordas = 1.6099999999999999
+holo_cor_a = Color(0.12156863, 0.1254902, 0.22352941, 1)
+holo_cor_d = Color(0.12156863, 0.1254902, 0.22352941, 1)
+prisma_intensidade = 0.63
+prisma_setores = 24.0
+prisma_suavidade = 0.44
+brilhos_tamanho = 0.44999999999999996
+brilhos_intensidade = 1.05
+brilhos_concentracao = 0.0
+brilhos_semente = 10
+frontais_cor_sombra = Color(0.12156863, 0.1254902, 0.22352941, 1)
+
 [node name="OPHELIA" parent="." unique_id=511665532 instance=ExtResource("1_lxekj")]
 position = Vector2(-139, 803)
 
-[node name="InterfacesTutorial" parent="." unique_id=1966753003 instance=ExtResource("3_waqsb")]
+[node name="HUD" parent="." unique_id=1966753003 instance=ExtResource("3_waqsb")]
 
 [node name="CameraSuave" parent="." unique_id=1458481086 instance=ExtResource("3_mfuuk")]
 limit_left = 0
@@ -91,8 +116,6 @@ position = Vector2(767, 973)
 largura = 340.0
 altura = 740.0
 espessura_barra = 1.0
-distancia_ate_o_chao = 247.0
-recuo_inicio = 37.0
 forca_sombra_caixilhos = 0.13
 paleta = SubResource("GradientTexture1D_tngyy")
 saturacao_vidro = 0.29
@@ -105,6 +128,10 @@ tamanho_brilho = 91.0
 [node name="ParedeJanela" type="Sprite2D" parent="Parede2" unique_id=637388474]
 position = Vector2(765, 690)
 texture = ExtResource("5_mfuuk")
+
+[node name="AreaTrocaCena" parent="Parede2" unique_id=1543300764 instance=ExtResource("9_mfqlo")]
+position = Vector2(6363, 1071)
+cena_destino = "uid://cgly85gl0dl12"
 
 [node name="Parede3" type="Sprite2D" parent="." unique_id=1275892576]
 position = Vector2(3926, 690)
@@ -208,18 +235,17 @@ position = Vector2(3440, 997)
 [node name="PlataformaFlexivel2" parent="." unique_id=1699060890 instance=ExtResource("11_ssa7f")]
 position = Vector2(3990, 1676)
 
+[node name="AreaDestaqueEnquadramento2" parent="." unique_id=1726938160 instance=ExtResource("12_r035r")]
+position = Vector2(3714, 1645)
+modo_zoom = 2
+tamanho_area = Vector2(3000, 800)
+suavidade = 8.0
+prioridade = 1
+
 [node name="AreaDestaqueEnquadramento" parent="." unique_id=2103603991 instance=ExtResource("12_r035r")]
-visible = false
 position = Vector2(3926, 690)
 tamanho_area = Vector2(10000, 1380)
-suavidade = 7.0
-
-[node name="AreaDestaqueEnquadramento2" parent="." unique_id=1726938160 instance=ExtResource("12_r035r")]
-visible = false
-position = Vector2(3702, 1601)
-modo_zoom = 2
-tamanho_area = Vector2(3000, 700)
-suavidade = 6.0
+suavidade = 8.0
 
 [node name="PlataformaFlexivel3" parent="." unique_id=843073492 instance=ExtResource("11_ssa7f")]
 position = Vector2(3647, 1536)
@@ -236,3 +262,35 @@ comprimento = 281.0
 largura_linha = 1.5
 textura_ponta = ExtResource("14_waqsb")
 tamanho_ponta = 12.0
+
+[node name="AreaRevelarTextura" parent="." unique_id=721720572 instance=ExtResource("16_nafox")]
+position = Vector2(755, 1122)
+textura = ExtResource("17_nvyui")
+imagem_deslocamento = Vector2(0, -100)
+
+[node name="AreaRevelarTextura2" parent="." unique_id=1483144000 instance=ExtResource("16_nafox")]
+position = Vector2(3437.9998, 909.00006)
+scale = Vector2(0.7, 0.7)
+textura = ExtResource("18_nvyui")
+imagem_deslocamento = Vector2(775, -700)
+
+[node name="AreaRevelarTextura3" parent="." unique_id=1824237769 instance=ExtResource("16_nafox")]
+position = Vector2(3912, 589)
+scale = Vector2(0.7, 0.7)
+area_tamanho = Vector2(800, 400)
+area_deslocamento = Vector2(0, 50)
+textura = ExtResource("19_bbj1t")
+imagem_deslocamento = Vector2(25, -240)
+
+[node name="AreaRevelarTextura4" parent="." unique_id=857930705 instance=ExtResource("16_nafox")]
+position = Vector2(4904, 1699)
+scale = Vector2(0.7, 0.7)
+textura = ExtResource("20_x12l7")
+imagem_deslocamento = Vector2(-600, -200)
+
+[node name="AreaRevelarTextura5" parent="." unique_id=1670817310 instance=ExtResource("16_nafox")]
+position = Vector2(7081, 1138)
+scale = Vector2(0.7, 0.7)
+area_tamanho = Vector2(800, 250)
+textura = ExtResource("21_1g1pe")
+imagem_deslocamento = Vector2(10, -600)

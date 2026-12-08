@@ -4,6 +4,7 @@ extends RefCounted
 ## Os métodos estáticos compartilham o slot ativo entre as cenas nesta execução.
 const PASTA := "user://partidas"
 const TUTORIAL := "res://Scenes/Levels/Tutorial/Tutorial.tscn"
+const INTRO := "res://Scenes/Levels/Intro/Intro.tscn"
 const ETAPAS := {"Tutorial": 0, "Verao": 1, "Outono": 2, "Inverno": 3, "Primavera": 4, "Final": 5, "Topo": 6}
 static var slot_ativo: int = -1
 static var partida: SaveData
@@ -57,7 +58,7 @@ static func selecionar_slot(indice: int) -> SaveData:
     if not partida.ocupado:
         partida.ocupado = true
         partida.progresso_fase = 0
-        partida.cena_atual = TUTORIAL
+        partida.cena_atual = INTRO
         partida.dados_jogo = {}
         gravar()
     carregamento_pendente = true

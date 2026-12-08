@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://nk1ym3lwf43q"]
+
+[ext_resource type="Script" uid="uid://cy634k31hksxu" path="res://Scenes/Levels/Verao/Plataformas/Fixa/PlataformaFixa.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://cgp0ah3l44sia" path="res://Assets/Textures/Scenario/Plataformas/Frame 61.svg" id="2_p2ftb"]
+
+[node name="PlataformaFixa" type="AnimatableBody2D" unique_id=717289702]
+collision_mask = 3
+script = ExtResource("1_script")
+
+[node name="Artes" type="Node2D" parent="." unique_id=1141847731]
+
+[node name="Conjunto_01" type="Node2D" parent="Artes" unique_id=1690023375]
+
+[node name="Imagem_01" type="Sprite2D" parent="Artes/Conjunto_01" unique_id=995100158]
+texture = ExtResource("2_p2ftb")
+
+[node name="VisualProvisorio" type="Polygon2D" parent="Artes/Conjunto_01" unique_id=1183946972]
+visible = false
+color = Color(0.458824, 0.694118, 0.784314, 1)
+polygon = PackedVector2Array(-110, -13, 110, -13, 110, 13, -110, 13)
+
+[node name="Conjunto_02" type="Node2D" parent="Artes" unique_id=682205963]
+visible = false
+position = Vector2(0, -28)
+
+[node name="Imagem_02" type="Sprite2D" parent="Artes/Conjunto_02" unique_id=308533590]
+visible = false
+
+[node name="Colisao_01" type="CollisionPolygon2D" parent="." unique_id=2145374147]
+position = Vector2(47.999985, 0)
+scale = Vector2(3.0170455, 1)
+polygon = PackedVector2Array(106.064026, 7.9999995, 101.09228, 7.9999995, 100.760826, 23.999998, -132.58002, 23.999998, -132.58002, 7.9999995, -138.21468, 7.9999995, -143.18642, -7.9999995, -143.51787, -23.999998, 111.367226, -22.999998, 111.69868, -8.999999)
+
+[node name="Colisao_02_Opcional" type="CollisionPolygon2D" parent="." unique_id=1222884102]
+visible = false
+polygon = PackedVector2Array(-50, -40, 50, -40, 50, -15, -50, -15)
+disabled = true
+
+[node name="SensorPouso" type="Area2D" parent="." unique_id=1578815988]
+collision_layer = 0
+collision_mask = 3
+
+[node name="ZonaSensor" type="CollisionPolygon2D" parent="SensorPouso" unique_id=1689380183]
+position = Vector2(2.0000305, -23)
+scale = Vector2(2.9374998, 1)
+polygon = PackedVector2Array(-130, -155, 130, -155, 130, 0, -130, 0)

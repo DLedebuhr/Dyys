@@ -6,7 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://dlgbjftmcnw74" path="res://Assets/Caixa/Frame 58.svg" id="3_n5tun"]
 [ext_resource type="PackedScene" uid="uid://cn288il5ik5ex" path="res://Ophelia/OPHELIA.tscn" id="3_v2tty"]
 [ext_resource type="PackedScene" uid="uid://bgr2cm7yllk3e" path="res://Scenes/Cameras/CameraJogador.tscn" id="4_co80e"]
-[ext_resource type="PackedScene" path="res://Scenes/Cenarios/Backgrounds/VeraoHolografico/Azul/FundoVeraoAzul.tscn" id="4_kn8jw"]
+[ext_resource type="PackedScene" uid="uid://0c3y4gj5t37j" path="res://Scenes/Cenarios/Backgrounds/VeraoHolografico/RoxoLaranja/FundoVeraoRoxoLaranja.tscn" id="4_stq3x"]
 [ext_resource type="PackedScene" uid="uid://ckbvdb0vgnks0" path="res://Scenes/UI/Telas/HUB/HUB.tscn" id="5_i0ak4"]
 [ext_resource type="PackedScene" uid="uid://t38mgiq6mgta" path="res://Scenes/Testes/ArmadilhaDano.tscn" id="6_34855"]
 [ext_resource type="PackedScene" path="res://Scenes/Cameras/CameraAjustavel.tscn" id="7_gadqy"]
@@ -17,6 +17,7 @@
 [ext_resource type="Texture2D" uid="uid://cg8rvgs2x2a4h" path="res://Assets/Textures/Interativeis/IconesHabilidades/IconeAtaqueA.svg" id="9_fos07"]
 [ext_resource type="Texture2D" uid="uid://csdtlchef1nhj" path="res://Assets/Textures/Interativeis/IconesHabilidades/IconeImpulso.svg" id="10_8xhb7"]
 [ext_resource type="Texture2D" uid="uid://d0g6fbkaessjp" path="res://Assets/Caixa/Frame 56.svg" id="10_72wyr"]
+[ext_resource type="PackedScene" path="res://Scenes/Cameras/CameraSuave.tscn" id="10_813vc"]
 [ext_resource type="Texture2D" uid="uid://b8c3edkn1hifi" path="res://Assets/Textures/Interativeis/IconesHabilidades/IconeAtaqueB.svg" id="11_n5tun"]
 [ext_resource type="Texture2D" uid="uid://doscy3i4c3a5p" path="res://Assets/Textures/Interativeis/IconesHabilidades/IconeDefesa.svg" id="12_gadqy"]
 [ext_resource type="Texture2D" uid="uid://c7685cafoaqva" path="res://Assets/Textures/Interativeis/IconesHabilidades/IconePlanar.svg" id="13_ebdy6"]
@@ -50,10 +51,17 @@
 [ext_resource type="PackedScene" uid="uid://b5dglycjgkxk4" path="res://Scenes/Interactables/Flowers/Dalia/Dalia.tscn" id="44_n5tun"]
 [ext_resource type="Texture2D" uid="uid://32js3oergjfa" path="res://Assets/Caixa/Frame 60.svg" id="48_ebdy6"]
 [ext_resource type="Texture2D" uid="uid://dkpmwecgya868" path="res://Assets/Textures/UI/HUB/Frame 63.svg" id="49_6sfki"]
-[ext_resource type="PackedScene" uid="uid://bm8kco2kcb3y2" path="res://Scenes/Cenarios/Plataformas/Flexivel/PlataformaFlexivel.tscn" id="50_cvww2"]
-[ext_resource type="PackedScene" uid="uid://rtt1bcjdlcel" path="res://Scenes/Cenarios/Armadilhas/Flechas/ArmadilhaPlataformaFlechas.tscn" id="51_ddjs7"]
-[ext_resource type="PackedScene" uid="uid://bob1jgftanobf" path="res://Scenes/Cenarios/Armadilhas/Espinhos/ArmadilhaPlataformaEspinhos.tscn" id="52_l3tbn"]
+[ext_resource type="PackedScene" uid="uid://bm8kco2kcb3y2" path="res://Scenes/Levels/Verao/Plataformas/Flexivel/PlataformaFlexivel.tscn" id="50_cvww2"]
+[ext_resource type="PackedScene" uid="uid://rtt1bcjdlcel" path="res://Scenes/Levels/Verao/Armadilhas/Flechas/ArmadilhaPlataformaFlechas.tscn" id="51_ddjs7"]
+[ext_resource type="PackedScene" uid="uid://bob1jgftanobf" path="res://Scenes/Levels/Verao/Armadilhas/Espinhos/ArmadilhaPlataformaEspinhos.tscn" id="52_l3tbn"]
 [ext_resource type="Texture2D" uid="uid://c31h7w7yuhs64" path="res://Assets/Caixa/Frame 95.png" id="54_kn8jw"]
+[ext_resource type="PackedScene" uid="uid://kn7fnei5datm" path="res://Scenes/Interactables/Seiva2/Seiva2.tscn" id="55_stq3x"]
+[ext_resource type="PackedScene" uid="uid://7lj2c18ptfdh" path="res://Scenes/Cenarios/VasosSuspensos/VasoSuspenso.tscn" id="56_50h3r"]
+[ext_resource type="Texture2D" uid="uid://cpsa5hagkwvec" path="res://Assets/Caixa/Frame 151.png" id="57_gkhft"]
+[ext_resource type="Texture2D" uid="uid://bjl7fwvocxjs0" path="res://Assets/Caixa/Frame 152.png" id="58_ioyxh"]
+[ext_resource type="PackedScene" path="res://Scenes/Cameras/AreaDestaqueEnquadramento.tscn" id="60_cn6fm"]
+[ext_resource type="Texture2D" uid="uid://twloqm7rc8x7" path="res://Assets/Caixa/Frame 153.png" id="60_wtfw7"]
+[ext_resource type="PackedScene" uid="uid://dfkpxtiife8df" path="res://Scenes/Levels/Tutorial/Janela/JanelaLuz.tscn" id="62_wtfw7"]
 
 [sub_resource type="RectangleShape2D" id="Chao"]
 size = Vector2(2500, 64)
@@ -602,8 +610,7 @@ offset_bottom = 1343.9999
 rotation = 1.565896
 scale = Vector2(0.30910724, 3.3563042)
 
-[node name="FundoVeraoAzul" parent="." unique_id=852279412 instance=ExtResource("4_kn8jw")]
-process_priority = 200
+[node name="FundoVeraoRoxoLaranja" parent="." unique_id=1412262129 instance=ExtResource("4_stq3x")]
 
 [node name="Portal" parent="." unique_id=1448505995 instance=ExtResource("2_v2c4o")]
 position = Vector2(3744, 896)
@@ -629,8 +636,11 @@ centralizar_no_ar = false
 centralizar_com_lenco = false
 
 [node name="CameraDinamica" parent="." unique_id=736766633 instance=ExtResource("8_ebdy6")]
+visible = false
 tipo = 0
-zoom_padrao = 0.6
+zoom_padrao = 0.7999999999999999
+
+[node name="CameraSuave" parent="." unique_id=2041407201 instance=ExtResource("10_813vc")]
 
 [node name="AreaDestaque" parent="." unique_id=319512494 instance=ExtResource("9_6sfki")]
 position = Vector2(3574, 96.999985)
@@ -1012,3 +1022,102 @@ texture = ExtResource("54_kn8jw")
 
 [node name="ArmadilhaPlataformaFlechas2" parent="." unique_id=286030628 instance=ExtResource("51_ddjs7")]
 position = Vector2(-6735, -599)
+
+[node name="Seiva2" parent="." unique_id=1960942660 instance=ExtResource("55_stq3x")]
+position = Vector2(-4994, 4699)
+volume_encher_db = 100.0
+
+[node name="VasoSuspenso" parent="." unique_id=1876554420 instance=ExtResource("56_50h3r")]
+position = Vector2(-910, 2219)
+scale = Vector2(0.6, 0.6)
+posicao_ponta_superior = Vector2(0, -14000)
+vento = 41.0
+
+[node name="VasoSuspenso2" parent="." unique_id=2003714759 instance=ExtResource("56_50h3r")]
+visible = false
+position = Vector2(-8339, 4124)
+folhagem = 1
+
+[node name="VasoSuspenso3" parent="." unique_id=1257341552 instance=ExtResource("56_50h3r")]
+position = Vector2(-1466, 2239)
+folhagem = 0
+
+[node name="VasoSuspenso4" parent="." unique_id=1987580840 instance=ExtResource("56_50h3r")]
+position = Vector2(138, 2221)
+folhagem = 2
+
+[node name="VasoSuspenso5" parent="." unique_id=750094762 instance=ExtResource("56_50h3r")]
+position = Vector2(665, 2198)
+folhagem = 3
+
+[node name="Frame151" type="Sprite2D" parent="." unique_id=841559487]
+position = Vector2(2166, 4237)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("57_gkhft")
+
+[node name="AreaDestaque2" parent="." unique_id=925668522 instance=ExtResource("9_6sfki")]
+visible = false
+position = Vector2(-19490, 8312)
+scale = Vector2(8.720744, 2.8282528)
+tamanho_area = Vector2(700, 800)
+
+[node name="AreaDestaque3" parent="." unique_id=206499705 instance=ExtResource("9_6sfki")]
+visible = false
+position = Vector2(2491.0002, 4319)
+scale = Vector2(8.720744, 2.8282528)
+tamanho_area = Vector2(800, 1200)
+
+[node name="AreaDestaqueEnquadramento" parent="." unique_id=1157806283 instance=ExtResource("60_cn6fm")]
+position = Vector2(-10223, 4758)
+tamanho_area = Vector2(7000, 2200)
+
+[node name="VasoSuspenso6" parent="." unique_id=598929853 instance=ExtResource("56_50h3r")]
+visible = false
+position = Vector2(-12063, 4157)
+folhagem = 1
+
+[node name="Frame153" type="Sprite2D" parent="." unique_id=2013007984]
+visible = false
+position = Vector2(-10169, 4363)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("60_wtfw7")
+
+[node name="Frame152" type="Sprite2D" parent="." unique_id=1760192650]
+position = Vector2(-10178, 4764)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("58_ioyxh")
+
+[node name="JanelaLuz" parent="." unique_id=9499717 instance=ExtResource("62_wtfw7")]
+visible = false
+position = Vector2(-12023, 5752)
+scale = Vector2(3, 3)
+angulo_graus = 10.5
+distancia_ate_o_chao = 20.0
+
+[node name="JanelaLuz2" parent="." unique_id=519435436 instance=ExtResource("62_wtfw7")]
+visible = false
+position = Vector2(-11093, 5736)
+scale = Vector2(3, 3)
+angulo_graus = 10.5
+distancia_ate_o_chao = 20.0
+
+[node name="JanelaLuz3" parent="." unique_id=438143576 instance=ExtResource("62_wtfw7")]
+visible = false
+position = Vector2(-10171, 5760)
+scale = Vector2(3, 3)
+angulo_graus = 10.5
+distancia_ate_o_chao = 20.0
+
+[node name="JanelaLuz4" parent="." unique_id=935124104 instance=ExtResource("62_wtfw7")]
+visible = false
+position = Vector2(-9249, 5760)
+scale = Vector2(3, 3)
+angulo_graus = 10.5
+distancia_ate_o_chao = 20.0
+
+[node name="JanelaLuz5" parent="." unique_id=781402926 instance=ExtResource("62_wtfw7")]
+visible = false
+position = Vector2(-8296, 5728)
+scale = Vector2(3, 3)
+angulo_graus = 10.5
+distancia_ate_o_chao = 20.0

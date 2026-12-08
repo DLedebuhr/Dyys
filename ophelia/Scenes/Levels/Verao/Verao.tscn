@@ -1,25 +1,51 @@
 [gd_scene format=3 uid="uid://cgly85gl0dl12"]
 
-[ext_resource type="PackedScene" path="res://Scenes/Cenarios/Backgrounds/VeraoHolografico/RoxoLaranja/FundoVeraoRoxoLaranja.tscn" id="1_0xeiq"]
+[ext_resource type="PackedScene" uid="uid://0c3y4gj5t37j" path="res://Scenes/Cenarios/Backgrounds/VeraoHolografico/RoxoLaranja/FundoVeraoRoxoLaranja.tscn" id="1_0xeiq"]
 [ext_resource type="PackedScene" uid="uid://cn288il5ik5ex" path="res://Ophelia/OPHELIA.tscn" id="1_fqn27"]
 [ext_resource type="PackedScene" uid="uid://blnfiruyo4s28" path="res://addons/grid_display/grid_display_scene.tscn" id="2_0xeiq"]
+[ext_resource type="PackedScene" uid="uid://eq3bc5tpswom" path="res://Scenes/Levels/Verao/Armadilhas/RaiosHolograficos/RaiosHolograficosTela.tscn" id="2_kswly"]
+[ext_resource type="PackedScene" path="res://Scenes/Cameras/CameraSuave.tscn" id="3_cawbv"]
 [ext_resource type="Texture2D" uid="uid://dfyjlehtjrd1j" path="res://Assets/Textures/Scenario/Ornamentos/Frame 69.svg" id="3_lllro"]
 [ext_resource type="PackedScene" path="res://Scenes/Interactables/Flowers/Cosmos/Cosmos.tscn" id="4_cawbv"]
-[ext_resource type="PackedScene" uid="uid://bgr2cm7yllk3e" path="res://Scenes/Cameras/CameraJogador.tscn" id="5_dwpam"]
+[ext_resource type="PackedScene" uid="uid://ckbvdb0vgnks0" path="res://Scenes/UI/Telas/HUB/HUB.tscn" id="4_dwpam"]
 [ext_resource type="PackedScene" uid="uid://clwbek1ios8o7" path="res://Scenes/Interactables/Flowers/Lavanda/Lavanda.tscn" id="6_yqbbk"]
+[ext_resource type="Texture2D" uid="uid://dv7tqlc35gi38" path="res://Assets/Textures/Levels/Verao/Cenario/Entrada.svg" id="7_lllro"]
+[ext_resource type="PackedScene" uid="uid://bm8kco2kcb3y2" path="res://Scenes/Levels/Verao/Plataformas/Flexivel/PlataformaFlexivel.tscn" id="11_yqbbk"]
+[ext_resource type="PackedScene" uid="uid://rtt1bcjdlcel" path="res://Scenes/Levels/Verao/Armadilhas/Flechas/ArmadilhaPlataformaFlechas.tscn" id="12_jrqlu"]
+[ext_resource type="PackedScene" uid="uid://bob1jgftanobf" path="res://Scenes/Levels/Verao/Armadilhas/Espinhos/ArmadilhaPlataformaEspinhos.tscn" id="12_ywyc7"]
+[ext_resource type="PackedScene" uid="uid://nk1ym3lwf43q" path="res://Scenes/Levels/Verao/Plataformas/Fixa/PlataformaFixa.tscn" id="13_lgmda"]
+[ext_resource type="PackedScene" path="res://Scenes/Cameras/AreaDestaqueEnquadramento.tscn" id="16_1jfho"]
+[ext_resource type="Texture2D" uid="uid://dplvgc6ibb6wd" path="res://Assets/Textures/Levels/Verao/Frame 48.svg" id="17_ddiny"]
+[ext_resource type="PackedScene" path="res://Scenes/Interactables/Ramos/Ramos.tscn" id="18_tln0q"]
+[ext_resource type="Texture2D" uid="uid://bnigrmtm4pvwp" path="res://Assets/Textures/Levels/Verao/Frame 49.svg" id="19_gi5p7"]
+[ext_resource type="PackedScene" uid="uid://tbteugjkacvq" path="res://Scenes/Interactables/Seiva/Seiva.tscn" id="20_hctia"]
+[ext_resource type="Texture2D" uid="uid://ccuse6nlet3ua" path="res://Assets/Textures/Levels/Intro/Chao.svg" id="21_nvjxw"]
+[ext_resource type="PackedScene" uid="uid://kqvun14pta7y" path="res://Scenes/Interactables/Frutas/GalhoFrutas.tscn" id="22_ogv0a"]
+[ext_resource type="PackedScene" uid="uid://b2c3cca0tbp3e" path="res://Scenes/Cenarios/Interativos/AreaMorte/AreaMorte.tscn" id="22_q0nxe"]
+[ext_resource type="Texture2D" uid="uid://68ke4mvwl40s" path="res://Assets/Textures/Interativeis/Frutas/PontaGalho.svg" id="23_s6w5o"]
+[ext_resource type="Texture2D" uid="uid://c12kl030gigwg" path="res://Assets/Textures/Interativeis/Seiva/PlantaDeco2/Frame 42.svg" id="23_xxk3m"]
+[ext_resource type="Texture2D" uid="uid://d1rcp63fns1hr" path="res://Assets/Textures/Interativeis/Seiva/PlantaDeco2/Frame 37.svg" id="24_v06js"]
+[ext_resource type="Script" uid="uid://dpm7okr50p8tt" path="res://Scenes/Interactables/Seiva/BalancoDecoracaoSeiva.gd" id="25_kswly"]
+[ext_resource type="Texture2D" uid="uid://buduraai7fs10" path="res://Assets/Textures/Interativeis/Seiva/PlantaDeco2/Frame 38.svg" id="26_5vdtt"]
+[ext_resource type="Texture2D" uid="uid://bvvgoyks4c25a" path="res://Assets/Textures/Interativeis/Seiva/PlantaDeco2/Frame 39.svg" id="27_nqb22"]
+[ext_resource type="Texture2D" uid="uid://sapppmv23y3n" path="res://Assets/Textures/Interativeis/Seiva/PlantaDeco2/Frame 40.svg" id="28_oxof0"]
+[ext_resource type="Texture2D" uid="uid://b13k5fho2wjyf" path="res://Assets/Textures/Interativeis/Seiva/PlantaDeco2/Frame 41.svg" id="29_pfllm"]
+[ext_resource type="Texture2D" uid="uid://b4j1dkyylwqnh" path="res://Assets/Textures/Scenario/Vasos/Frame 118.svg" id="30_v06js"]
+[ext_resource type="Texture2D" uid="uid://bnttu8yicqpnp" path="res://Assets/Textures/Scenario/Vasos/Frame 125.svg" id="31_kswly"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ludo5"]
+size = Vector2(331, 5453)
 
 [node name="Verao" type="Node2D" unique_id=1333931266]
 
-[node name="FundoVeraoRoxoLaranja" parent="." unique_id=1501784816 instance=ExtResource("1_0xeiq")]
-process_priority = 200
-holo_intensidade = 0.45
-prisma_intensidade = 0.54
-brilhos_quantidade = 50
-brilhos_tamanho = 0.44999999999999996
-brilhos_intensidade = 0.39
-brilhos_concentracao = 0.08
+[node name="FundoVeraoRoxoLaranja" parent="." unique_id=182369218 instance=ExtResource("1_0xeiq")]
+nuvens_direcao = -1.0
 
-[node name="OPHELIA" parent="." unique_id=511665532 instance=ExtResource("1_fqn27")]
+[node name="RaiosHolograficosTela" parent="." unique_id=1156705379 instance=ExtResource("2_kswly")]
+altura_mapa = 20000.0
+duracao_pulso_dano = 0.66
+expansao_pulso = 0.2
+luz_extra_pulso = 0.15
 
 [node name="GridDisplayScene" parent="." unique_id=1123092988 instance=ExtResource("2_0xeiq")]
 visible = false
@@ -29,9 +55,17 @@ border_color = Color(1, 1, 1, 0.60784316)
 vline_color = Color(1, 1, 1, 0.59607846)
 hline_color = Color(1, 1, 1, 0.5058824)
 
+[node name="CameraSuave" parent="." unique_id=200646582 instance=ExtResource("3_cawbv")]
+limit_left = 0
+limit_top = -4000
+limit_right = 13900
+limit_bottom = 0
+
+[node name="HUD" parent="." unique_id=497880551 instance=ExtResource("4_dwpam")]
+
 [node name="OrnamentoFlores" type="StaticBody2D" parent="." unique_id=1170832299]
 z_index = -5
-position = Vector2(4662, -2554)
+position = Vector2(6756, -1879)
 
 [node name="Ornamento" type="Sprite2D" parent="OrnamentoFlores" unique_id=1744425503]
 z_index = 6
@@ -55,19 +89,16 @@ points = PackedVector2Array(-1, -4821, -1, 132)
 width = 4.0
 
 [node name="Lavanda" parent="." unique_id=899507789 instance=ExtResource("6_yqbbk")]
+visible = false
 position = Vector2(4926, -2287)
 scale = Vector2(0.6, 0.6)
 
 [node name="Cosmos" parent="." unique_id=651300692 instance=ExtResource("4_cawbv")]
-position = Vector2(377, -2300)
-
-[node name="CameraJogador" parent="." unique_id=701648686 instance=ExtResource("5_dwpam")]
-zoom = Vector2(0.7, 0.7)
-drag_vertical_offset = -1.0
-drag_bottom_margin = 0.79
+position = Vector2(7017, -1615)
+segundos_regeneracao = 10.0
 
 [node name="OrnamentoFlores2" type="StaticBody2D" parent="." unique_id=277029667]
-position = Vector2(1761, -5121)
+position = Vector2(2336, -6814)
 scale = Vector2(1.3, 1.3)
 
 [node name="Ornamento" type="Sprite2D" parent="OrnamentoFlores2" unique_id=365708742]
@@ -91,8 +122,33 @@ position = Vector2(267, -990)
 points = PackedVector2Array(-1, -4821, -1, 132)
 width = 4.0
 
+[node name="OrnamentoFlores6" type="StaticBody2D" parent="." unique_id=1062479332]
+position = Vector2(8804, -13734)
+scale = Vector2(1.6899998, 1.6899998)
+
+[node name="Ornamento" type="Sprite2D" parent="OrnamentoFlores6" unique_id=1600863884]
+z_index = 1
+position = Vector2(266.39954, -220.5)
+texture = ExtResource("3_lllro")
+
+[node name="Inferior" type="CollisionPolygon2D" parent="OrnamentoFlores6" unique_id=770442691]
+position = Vector2(-85.600464, 263.5)
+scale = Vector2(0.9978951, 1)
+polygon = PackedVector2Array(705.485, -0.5, 705.485, 15.5, 721.519, 15.5, 737.552, 31.5, 737.552, 47.5, -32.068, 47.5, -32.068, 31.5, -16.034, 15.5, 0, 15.5, 0, -0.5)
+
+[node name="Superior" type="CollisionPolygon2D" parent="OrnamentoFlores6" unique_id=1060335706]
+position = Vector2(608.39954, -426.5)
+rotation = 3.1415927
+scale = Vector2(0.9978951, 1)
+polygon = PackedVector2Array(705.485, -0.5, 705.485, 15.5, 721.519, 15.5, 737.552, 31.5, 737.552, 47.5, -32.068, 47.5, -32.068, 31.5, -16.034, 15.5, 0, 15.5, 0, -0.5)
+
+[node name="Line" type="Line2D" parent="OrnamentoFlores6" unique_id=1577419867]
+position = Vector2(267, -990)
+points = PackedVector2Array(-1, -4821, -1, 132)
+width = 4.0
+
 [node name="OrnamentoFlores3" type="StaticBody2D" parent="." unique_id=247447239]
-position = Vector2(4540, -10755)
+position = Vector2(19862, -8036)
 
 [node name="Ornamento" type="Sprite2D" parent="OrnamentoFlores3" unique_id=1128560374]
 z_index = 10
@@ -116,7 +172,7 @@ points = PackedVector2Array(-1, -4821, -1, 132)
 width = 4.0
 
 [node name="OrnamentoFlores4" type="StaticBody2D" parent="." unique_id=1797957790]
-position = Vector2(8958, -4776)
+position = Vector2(11874, -4785)
 
 [node name="Ornamento" type="Sprite2D" parent="OrnamentoFlores4" unique_id=1012321019]
 z_index = 10
@@ -139,30 +195,304 @@ position = Vector2(267, -990)
 points = PackedVector2Array(-1, -4821, -1, 132)
 width = 4.0
 
-[node name="OrnamentoFlores5" type="StaticBody2D" parent="." unique_id=57439051]
-position = Vector2(10194, -8584)
+[node name="Lavanda2" parent="." unique_id=704072246 instance=ExtResource("6_yqbbk")]
+visible = false
+position = Vector2(2104, -4778)
+scale = Vector2(0.9, 0.9)
 
-[node name="Ornamento" type="Sprite2D" parent="OrnamentoFlores5" unique_id=1757387735]
+[node name="Entrada" type="Sprite2D" parent="." unique_id=1379468214]
+position = Vector2(1104, -691)
+texture = ExtResource("7_lllro")
+
+[node name="OPHELIA" parent="." unique_id=511665532 instance=ExtResource("1_fqn27")]
+position = Vector2(-117, -514)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1807258186]
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="StaticBody2D" unique_id=336232964]
+polygon = PackedVector2Array(-246, -182, 323, -182, 323, -136, 2454, -136, 2453, -64, 2363, -1, -246, -1)
+
+[node name="PlataformaFlexivel" parent="." unique_id=805970801 instance=ExtResource("11_yqbbk")]
+position = Vector2(2848, -291)
+
+[node name="PlataformaFlexivel2" parent="." unique_id=1609454021 instance=ExtResource("11_yqbbk")]
+position = Vector2(2164, 157)
+
+[node name="PlataformaFlexivel3" parent="." unique_id=790389746 instance=ExtResource("11_yqbbk")]
+position = Vector2(6083, -1905)
+
+[node name="PlataformaFlexivel4" parent="." unique_id=157352140 instance=ExtResource("11_yqbbk")]
+position = Vector2(1767, 172)
+
+[node name="ArmadilhaPlataformaFlechas" parent="." unique_id=286030628 instance=ExtResource("12_jrqlu")]
+position = Vector2(5088, -1618)
+
+[node name="ArmadilhaPlataformaFlechas2" parent="." unique_id=1155981290 instance=ExtResource("12_jrqlu")]
+position = Vector2(3763, -1086)
+
+[node name="PlataformaFlexivel5" parent="." unique_id=119482366 instance=ExtResource("11_yqbbk")]
+position = Vector2(4209, -781)
+
+[node name="PlataformaFlexivel6" parent="." unique_id=684023526 instance=ExtResource("11_yqbbk")]
+position = Vector2(4645, -966)
+
+[node name="PlataformaFlexivel9" parent="." unique_id=1031122007 instance=ExtResource("11_yqbbk")]
+position = Vector2(11142, -4456)
+
+[node name="AreaDestaqueEnquadramento" parent="." unique_id=273603137 instance=ExtResource("16_1jfho")]
+position = Vector2(7012, -2140)
+tamanho_area = Vector2(1600, 1600)
+
+[node name="ArmadilhaPlataformaEspinhos16" parent="." unique_id=274011627 instance=ExtResource("12_ywyc7")]
+position = Vector2(3366, -470)
+
+[node name="ArmadilhaPlataformaEspinhos17" parent="." unique_id=1726134372 instance=ExtResource("12_ywyc7")]
+position = Vector2(5582, -1339)
+
+[node name="ArmadilhaPlataformaEspinhos18" parent="." unique_id=1727935083 instance=ExtResource("12_ywyc7")]
+position = Vector2(5129, -2119)
+
+[node name="ArmadilhaPlataformaFlechas9" parent="." unique_id=640634229 instance=ExtResource("12_jrqlu")]
+position = Vector2(5671, -2374)
+
+[node name="PlataformaFixa12" parent="." unique_id=717289702 instance=ExtResource("13_lgmda")]
+position = Vector2(4321, -2111)
+
+[node name="Frame48" type="Sprite2D" parent="." unique_id=1550012506]
+position = Vector2(4210, -2179)
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("17_ddiny")
+
+[node name="Ramos" parent="." unique_id=1669699369 instance=ExtResource("18_tln0q")]
+position = Vector2(4205, -2134)
+scale = Vector2(0.3, 0.3)
+
+[node name="Frame49" type="Sprite2D" parent="." unique_id=1016204515]
 z_index = 10
-position = Vector2(266.39954, -220.5)
-texture = ExtResource("3_lllro")
+position = Vector2(4210, -2179)
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("19_gi5p7")
 
-[node name="Inferior" type="CollisionPolygon2D" parent="OrnamentoFlores5" unique_id=1770035786]
-position = Vector2(-85.600464, 263.5)
-scale = Vector2(0.9978951, 1)
-polygon = PackedVector2Array(705.485, -0.5, 705.485, 15.5, 721.519, 15.5, 737.552, 31.5, 737.552, 47.5, -32.068, 47.5, -32.068, 31.5, -16.034, 15.5, 0, 15.5, 0, -0.5)
+[node name="PlataformaFlexivel10" parent="." unique_id=836437516 instance=ExtResource("11_yqbbk")]
+position = Vector2(3622, -2207)
 
-[node name="Superior" type="CollisionPolygon2D" parent="OrnamentoFlores5" unique_id=84597689]
-position = Vector2(608.39954, -426.5)
-rotation = 3.1415927
-scale = Vector2(0.9978951, 1)
-polygon = PackedVector2Array(705.485, -0.5, 705.485, 15.5, 721.519, 15.5, 737.552, 31.5, 737.552, 47.5, -32.068, 47.5, -32.068, 31.5, -16.034, 15.5, 0, 15.5, 0, -0.5)
+[node name="PlataformaFlexivel11" parent="." unique_id=631262725 instance=ExtResource("11_yqbbk")]
+position = Vector2(2761, -2482)
 
-[node name="Line" type="Line2D" parent="OrnamentoFlores5" unique_id=1951769505]
-position = Vector2(267, -990)
+[node name="ArmadilhaPlataformaEspinhos19" parent="." unique_id=260775113 instance=ExtResource("12_ywyc7")]
+position = Vector2(3184, -2341)
+
+[node name="ArmadilhaPlataformaEspinhos20" parent="." unique_id=1018639280 instance=ExtResource("12_ywyc7")]
+position = Vector2(7786, -1683)
+
+[node name="ArmadilhaPlataformaEspinhos21" parent="." unique_id=744914850 instance=ExtResource("12_ywyc7")]
+position = Vector2(8278, -1811)
+
+[node name="PlataformaFlexivel12" parent="." unique_id=2117433884 instance=ExtResource("11_yqbbk")]
+position = Vector2(2267, -2960)
+
+[node name="Seiva" parent="." unique_id=2025399844 instance=ExtResource("20_hctia")]
+position = Vector2(10769, -1665)
+
+[node name="PlataformaFlexivel14" parent="." unique_id=1084486719 instance=ExtResource("11_yqbbk")]
+position = Vector2(9568, -1752)
+
+[node name="ArmadilhaPlataformaFlechas10" parent="." unique_id=1061566537 instance=ExtResource("12_jrqlu")]
+position = Vector2(8949, -2179)
+
+[node name="PlataformaFixa13" parent="." unique_id=682235397 instance=ExtResource("13_lgmda")]
+position = Vector2(7033, -334)
+
+[node name="Chao" type="Sprite2D" parent="." unique_id=1847596979]
+position = Vector2(11842, -71)
+texture = ExtResource("21_nvjxw")
+
+[node name="PlataformaFlexivel15" parent="." unique_id=425843808 instance=ExtResource("11_yqbbk")]
+position = Vector2(10180, -2308)
+
+[node name="PlataformaFlexivel16" parent="." unique_id=1754563047 instance=ExtResource("11_yqbbk")]
+position = Vector2(10987, -2556)
+
+[node name="PlataformaFlexivel17" parent="." unique_id=334594817 instance=ExtResource("11_yqbbk")]
+position = Vector2(11782, -2728)
+
+[node name="ArmadilhaPlataformaEspinhos24" parent="." unique_id=710011023 instance=ExtResource("12_ywyc7")]
+position = Vector2(13119, -838)
+
+[node name="ArmadilhaPlataformaEspinhos25" parent="." unique_id=1733284515 instance=ExtResource("12_ywyc7")]
+position = Vector2(13335, -1125)
+
+[node name="PlataformaFlexivel18" parent="." unique_id=1860937661 instance=ExtResource("11_yqbbk")]
+position = Vector2(14739, -3106)
+
+[node name="ArmadilhaPlataformaEspinhos26" parent="." unique_id=1596191064 instance=ExtResource("12_ywyc7")]
+position = Vector2(13120, -1421)
+
+[node name="ArmadilhaPlataformaEspinhos27" parent="." unique_id=684144622 instance=ExtResource("12_ywyc7")]
+position = Vector2(13333, -1713)
+
+[node name="ArmadilhaPlataformaEspinhos28" parent="." unique_id=728974505 instance=ExtResource("12_ywyc7")]
+position = Vector2(13121, -2012)
+
+[node name="ArmadilhaPlataformaEspinhos29" parent="." unique_id=1725761398 instance=ExtResource("12_ywyc7")]
+position = Vector2(13337, -2279)
+
+[node name="ArmadilhaPlataformaFlechas11" parent="." unique_id=1767054444 instance=ExtResource("12_jrqlu")]
+position = Vector2(12630, -2691)
+
+[node name="GalhoFrutas" parent="." unique_id=1250118422 instance=ExtResource("22_ogv0a")]
+position = Vector2(2209, -2932)
+quantidade_frutas = 3
+posicoes_frutas = Array[Vector2]([Vector2(0, -40), Vector2(0, -100), Vector2(0, -160)])
+estacao = 1
+comprimento = 400.0
+textura_ponta = ExtResource("23_s6w5o")
+
+[node name="GalhoFrutas2" parent="." unique_id=532141323 instance=ExtResource("22_ogv0a")]
+position = Vector2(2319, -2930)
+quantidade_frutas = 2
+posicoes_frutas = Array[Vector2]([Vector2(0, -40), Vector2(0, -100)])
+estacao = 1
+comprimento = 175.0
+textura_ponta = ExtResource("23_s6w5o")
+
+[node name="AreaDestaqueEnquadramento2" parent="." unique_id=83056103 instance=ExtResource("16_1jfho")]
+position = Vector2(11855, -904)
+tamanho_area = Vector2(2500, 1800)
+
+[node name="StaticBody2D2" type="StaticBody2D" parent="." unique_id=1012875564]
+position = Vector2(9949, 13)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="StaticBody2D2" unique_id=1618166588]
+position = Vector2(665.93335, -47)
+scale = Vector2(0.81527776, 1)
+polygon = PackedVector2Array(-1046.1885, -37, -1037.6016, -101, 4020.7969, -100, 4052.6875, -100, 4052.6875, -26, 4061.2734, 25, -908.8115, 33)
+
+[node name="StaticBody2D3" type="StaticBody2D" parent="." unique_id=124711811]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D3" unique_id=1460681723]
+position = Vector2(-417, -2765)
+shape = SubResource("RectangleShape2D_ludo5")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D3" unique_id=284703508]
+position = Vector2(14089, -2744)
+shape = SubResource("RectangleShape2D_ludo5")
+
+[node name="AreaMorte" parent="." unique_id=2143574181 instance=ExtResource("22_q0nxe")]
+position = Vector2(-2106, 504)
+
+[node name="Marker2D" type="Marker2D" parent="." unique_id=2023036925 groups=["PontoSeguroItens"]]
+position = Vector2(1753, -184)
+
+[node name="PlataformaFlexivel7" parent="." unique_id=721247237 instance=ExtResource("11_yqbbk")]
+position = Vector2(6265, -804)
+
+[node name="PlataformaFlexivel8" parent="." unique_id=525471113 instance=ExtResource("11_yqbbk")]
+position = Vector2(7742, -802)
+
+[node name="ArmadilhaPlataformaEspinhos22" parent="." unique_id=1362728495 instance=ExtResource("12_ywyc7")]
+position = Vector2(8304, -476)
+
+[node name="ArmadilhaPlataformaEspinhos23" parent="." unique_id=112999385 instance=ExtResource("12_ywyc7")]
+position = Vector2(9344, -212)
+
+[node name="ArmadilhaPlataformaEspinhos30" parent="." unique_id=697188739 instance=ExtResource("12_ywyc7")]
+position = Vector2(8822, -341)
+
+[node name="Deco2" type="Node2D" parent="." unique_id=402179785]
+position = Vector2(7795, -3708.0002)
+scale = Vector2(0.42, 0.42)
+
+[node name="Desenho" type="Node2D" parent="Deco2" unique_id=1474229321]
+position = Vector2(-13550.001, 6473.8096)
+
+[node name="Vaso" type="Sprite2D" parent="Deco2/Desenho" unique_id=367212165]
+z_index = -3
+z_as_relative = false
+position = Vector2(3.0517578e-05, 0)
+scale = Vector2(0.9999998, 0.9999998)
+texture = ExtResource("23_xxk3m")
+centered = false
+
+[node name="RamoSuperiorEsquerdo" type="Sprite2D" parent="Deco2/Desenho" unique_id=813523048]
+z_index = 6
+z_as_relative = false
+position = Vector2(558, 416)
+texture = ExtResource("24_v06js")
+centered = false
+offset = Vector2(-558, -416)
+script = ExtResource("25_kswly")
+velocidade = 0.68
+amplitude_graus = 1.8
+fase = 0.35
+
+[node name="RamoSuperiorDireito" type="Sprite2D" parent="Deco2/Desenho" unique_id=1174623868]
+z_index = 6
+z_as_relative = false
+position = Vector2(599, 387)
+texture = ExtResource("26_5vdtt")
+centered = false
+offset = Vector2(-599, -387)
+script = ExtResource("25_kswly")
+velocidade = 0.82
+amplitude_graus = 2.1
+fase = 1.8
+
+[node name="RamoDireito" type="Sprite2D" parent="Deco2/Desenho" unique_id=1180391069]
+z_index = 6
+z_as_relative = false
+position = Vector2(657, 296)
+texture = ExtResource("27_nqb22")
+centered = false
+offset = Vector2(-657, -296)
+script = ExtResource("25_kswly")
+velocidade = 0.93
+amplitude_graus = 1.4
+fase = 2.9
+
+[node name="RamoCentral" type="Sprite2D" parent="Deco2/Desenho" unique_id=705911573]
+z_index = 6
+z_as_relative = false
+position = Vector2(634, 388)
+texture = ExtResource("28_oxof0")
+centered = false
+offset = Vector2(-634, -388)
+script = ExtResource("25_kswly")
+velocidade = 0.75
+amplitude_graus = 2.2
+fase = 1.0
+
+[node name="RamoEsquerdo" type="Sprite2D" parent="Deco2/Desenho" unique_id=1687077566]
+z_index = 6
+z_as_relative = false
+position = Vector2(495, 375)
+texture = ExtResource("29_pfllm")
+centered = false
+offset = Vector2(-495, -375)
+script = ExtResource("25_kswly")
+velocidade = 0.88
+fase = 2.2
+
+[node name="Line" type="Line2D" parent="Deco2" unique_id=687110386]
+position = Vector2(-12983.334, 6304.763)
 points = PackedVector2Array(-1, -4821, -1, 132)
 width = 4.0
 
-[node name="Lavanda2" parent="." unique_id=704072246 instance=ExtResource("6_yqbbk")]
-position = Vector2(2104, -4778)
-scale = Vector2(0.9, 0.9)
+[node name="Line2" type="Line2D" parent="Deco2" unique_id=1429503145]
+position = Vector2(-12778.571, 6730.953)
+points = PackedVector2Array(-204.76172, -304.76147, -1, 132)
+width = 4.0
+
+[node name="Line3" type="Line2D" parent="Deco2" unique_id=228084070]
+position = Vector2(-12778.571, 6730.953)
+points = PackedVector2Array(-204.76172, -304.76147, -373.80957, 128.57153)
+width = 4.0
+
+[node name="Frame118" type="Sprite2D" parent="." unique_id=1225361883]
+position = Vector2(1353.0001, -1739.9999)
+scale = Vector2(0.42, 0.4152)
+texture = ExtResource("30_v06js")
+
+[node name="Frame125" type="Sprite2D" parent="." unique_id=1597440716]
+position = Vector2(-691, -5695)
+texture = ExtResource("31_kswly")

@@ -24,6 +24,8 @@ const ESTACOES: Array[StringName] = [&"Primavera", &"Verao", &"Outono", &"Invern
 @export var acao_usar_fruta: StringName = &"ControleUsarFruta"
 var vida_atual: float = 3.0
 var _invulnerabilidade: float = 0.0
+# Evita que uma armadilha mate novamente durante a volta ao checkpoint.
+var _protecao_renascimento: float = 0.0
 var _tempo_recuperacao: float = 0.0
 var _estoque: Dictionary = {}
 var _consumindo_fruta: bool = false
@@ -120,6 +122,12 @@ func receber_dano(quantidade: float, origem: Vector2 = Vector2.ZERO, defendendo:
 # Usado pelo congelamento do Inverno: ignora escudo e invulnerabilidade, mas segue o mesmo caminho
 # da morte comum (vida_alterada, dano_recebido, morreu -> CicloVida/checkpoint/chapéu).
 func matar(origem: Vector2 = Vector2.ZERO) -> bool:
+
+	# Somente durante o renascimento: depois disso, armadilhas letais
+	# continuam ignorando a invulnerabilidade normal.
+	if _protecao_renascimento > 0.0:
+
+		return false
 
 	if not esta_viva():
 
@@ -289,6 +297,7 @@ func aumentar_vida_maxima() -> bool:
 func restaurar() -> void:
 
 	vida_atual = float(vida_maxima)
+	_protecao_renascimento = maxf(invulnerabilidade_apos_dano, 1.5)
 	_invulnerabilidade = invulnerabilidade_apos_dano
 	_zerar_recuperacao()
 	vida_alterada.emit(vida_atual, vida_maxima)
@@ -308,6 +317,7 @@ func _zerar_recuperacao() -> void:
 func _avancar_tempo(delta: float) -> void:
 
 	_invulnerabilidade = maxf(0.0, _invulnerabilidade - delta)
+	_protecao_renascimento = maxf(0.0, _protecao_renascimento - delta)
 
 	if not recuperacao_automatica or not esta_viva() or vida_atual >= float(vida_maxima):
 

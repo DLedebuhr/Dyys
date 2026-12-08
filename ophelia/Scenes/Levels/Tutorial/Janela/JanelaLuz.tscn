@@ -5,6 +5,13 @@
 [ext_resource type="Shader" uid="uid://8hxfujqjdcsl" path="res://Scenes/Levels/Tutorial/Janela/FeixeLuz.gdshader" id="3_feixe"]
 [ext_resource type="Script" uid="uid://2mb0upfh2rvo" path="res://Scenes/Levels/Tutorial/Janela/JanelaLuzCamada.gd" id="4_camada"]
 
+[sub_resource type="Gradient" id="Gradient_2trvq"]
+offsets = PackedFloat32Array(0, 0.25, 0.5, 0.75, 1)
+colors = PackedColorArray(1, 0.93, 0.8, 1, 0.86, 0.8, 1, 1, 0.78, 1, 0.9, 1, 1, 0.82, 0.9, 1, 1, 0.93, 0.8, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_flso5"]
+gradient = SubResource("Gradient_2trvq")
+
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_vidro"]
 shader = ExtResource("2_vidro")
 shader_parameter/largura = 300.0
@@ -32,22 +39,15 @@ shader_parameter/cor_barra = Color(0.12, 0.12, 0.14, 1)
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_e83wg"]
 blend_mode = 1
 
-[sub_resource type="Gradient" id="Gradient_2trvq"]
-offsets = PackedFloat32Array(0, 0.25, 0.5, 0.75, 1)
-colors = PackedColorArray(1, 0.93, 0.8, 1, 0.86, 0.8, 1, 1, 0.78, 1, 0.9, 1, 1, 0.82, 0.9, 1, 1, 0.93, 0.8, 1)
-
-[sub_resource type="GradientTexture1D" id="GradientTexture1D_flso5"]
-gradient = SubResource("Gradient_2trvq")
-
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_feixe"]
 shader = ExtResource("3_feixe")
 shader_parameter/largura = 300.0
-shader_parameter/recuo = 28.0
+shader_parameter/recuo = 30.0
 shader_parameter/inclinacao = 0.33459531950207316
-shader_parameter/chao = 101.0
-shader_parameter/origem = Vector2(-240, -28)
+shader_parameter/chao = 247.0
+shader_parameter/origem = Vector2(-240, -30)
 shader_parameter/paleta = SubResource("GradientTexture1D_flso5")
-shader_parameter/intensidade = 0.5560733310743036
+shader_parameter/intensidade = 0.41490128394428843
 shader_parameter/saturacao = 0.45
 shader_parameter/velocidade = 1.0
 shader_parameter/colunas = 4
@@ -61,11 +61,11 @@ shader_parameter/maciez_borda = 26.0
 script = ExtResource("1_janela")
 desenhar_divisorias = false
 angulo_graus = 18.5
-distancia_ate_o_chao = 101.0
-recuo_inicio = 28.0
+recuo_inicio = 30.0
 intensidade = 0.42
 respiracao = 0.6
 brilho_no_chao = 0.0
+paleta = SubResource("GradientTexture1D_flso5")
 posicoes_brilhos = PackedVector2Array(0.23, 0.445, 0.74, 0.445, 0.23, 0.8, 0.74, 0.8)
 
 [node name="Vidro" type="ColorRect" parent="." unique_id=993508989]
@@ -90,9 +90,9 @@ modo = 1
 z_index = 3
 material = SubResource("ShaderMaterial_feixe")
 offset_left = -240.0
-offset_top = -28.0
-offset_right = 283.16278
-offset_bottom = 125.0
+offset_top = -30.0
+offset_right = 332.68292
+offset_bottom = 271.0
 mouse_filter = 2
 
 [node name="Motas" type="Node2D" parent="." unique_id=257536015]

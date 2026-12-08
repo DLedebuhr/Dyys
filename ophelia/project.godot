@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Ophelia"
-run/main_scene="uid://df1lm2pj205d7"
+run/main_scene="uid://ch6wdpexclpnt"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 

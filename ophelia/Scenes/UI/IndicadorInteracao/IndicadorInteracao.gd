@@ -12,12 +12,30 @@ var _jogador: CharacterBody2D
 var _alvo: Node2D
 var _espera: float = 0.0
 
+# Mensagem de conclusao da demo, no mesmo lugar dos avisos de interacao.
+@export_group("Demo")
+@export_range(1.0, 120.0, 0.5, "suffix:s") var espera_demo: float = 15.0
+@export_range(1.0, 30.0, 0.5, "suffix:s") var duracao_mensagem_demo: float = 6.0
+var _timer_demo: Timer
+var _timer_aviso: Timer
+var _aviso_demo_ativo: bool = false
+var _demo_ja_agendada: bool = false
+
 # Preparar o indicador
 # ---------------------
 # Mantém a mensagem independente da câmera e oculta ao iniciar.
 func _ready() -> void:
 
 	texto.hide()
+	add_to_group("indicador_mensagens_hub")
+	_timer_demo = Timer.new()
+	_timer_demo.one_shot = true
+	add_child(_timer_demo)
+	_timer_demo.timeout.connect(_exibir_demo_concluida)
+	_timer_aviso = Timer.new()
+	_timer_aviso.one_shot = true
+	add_child(_timer_aviso)
+	_timer_aviso.timeout.connect(_encerrar_aviso_demo)
 
 # Consultar os interativos próximos
 # ---------------------
@@ -46,6 +64,12 @@ func _atualizar_alvo() -> void:
 	if not is_instance_valid(_jogador):
 
 		_jogador = get_tree().get_first_node_in_group("jogador") as CharacterBody2D
+
+	# O aviso de demo tem prioridade visual, sem interromper as interacoes.
+	if _aviso_demo_ativo:
+		texto.text = "Demo concluída!"
+		texto.show()
+		return
 
 	_alvo = InteracaoProxima.escolher(_jogador)
 	texto.visible = is_instance_valid(_alvo) and not get_tree().paused
@@ -120,4 +144,21 @@ func _unhandled_input(event: InputEvent) -> void:
 
 		get_viewport().set_input_as_handled()
 
+	_atualizar_alvo()
+
+# Dispara uma unica vez apos a primeira encapsulacao bem-sucedida.
+func agendar_demo_concluida() -> void:
+	if _timer_demo == null or _demo_ja_agendada:
+		return
+	_demo_ja_agendada = true
+	_timer_demo.start(espera_demo)
+
+func _exibir_demo_concluida() -> void:
+	_aviso_demo_ativo = true
+	texto.text = "Demo concluída!"
+	texto.show()
+	_timer_aviso.start(duracao_mensagem_demo)
+
+func _encerrar_aviso_demo() -> void:
+	_aviso_demo_ativo = false
 	_atualizar_alvo()

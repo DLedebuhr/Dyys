@@ -77,14 +77,22 @@ func _draw() -> void:
 		var p: Vector2 = it["pos"] * tela
 		var r: float = it["tam"] * tamanho * (0.8 + 0.3 * pisca)
 		var cor: Color = Color(c.r, c.g, c.b, clampf(a, 0.0, 1.0))
-		# losango alongado na vertical (ponta fina), como os brilhos de cristal
-		draw_colored_polygon(PackedVector2Array([p + Vector2(0, -r), p + Vector2(r * 0.22, 0), p + Vector2(0, r), p + Vector2(-r * 0.22, 0)]), cor)
-		draw_colored_polygon(PackedVector2Array([p + Vector2(-r * 0.7, 0), p + Vector2(0, -r * 0.1), p + Vector2(r * 0.7, 0), p + Vector2(0, r * 0.1)]), Color(cor.r, cor.g, cor.b, cor.a * 0.7))
-
-		if it["traco"]:
-
-			var l: float = r * 6.0
-			var forte := Color(c.r, c.g, c.b, cor.a * 0.28)
-			var zero := Color(c.r, c.g, c.b, 0.0)
-			draw_primitive(PackedVector2Array([p + Vector2(-l, 0), p + Vector2(0, -0.8), p + Vector2(0, 0.8)]), PackedColorArray([zero, forte, forte]), PackedVector2Array())
-			draw_primitive(PackedVector2Array([p + Vector2(l, 0), p + Vector2(0, 0.8), p + Vector2(0, -0.8)]), PackedColorArray([zero, forte, forte]), PackedVector2Array())
+		# Estrela de quatro pontas proporcionais, com reentrancias suaves.
+		# Sem os longos tracos horizontais da versao anterior.
+		# O nucleo discreto mantem o brilho sem modificar cores nem intensidade.
+		var ponta_x: float = r * 0.88
+		var ponta_y: float = r
+		var cintura: float = r * 0.13
+		var estrela := PackedVector2Array([
+			p + Vector2(0.0, -ponta_y),
+			p + Vector2(cintura, -cintura),
+			p + Vector2(ponta_x, 0.0),
+			p + Vector2(cintura, cintura),
+			p + Vector2(0.0, ponta_y),
+			p + Vector2(-cintura, cintura),
+			p + Vector2(-ponta_x, 0.0),
+			p + Vector2(-cintura, -cintura),
+		])
+		draw_colored_polygon(estrela, cor)
+		# Centro luminoso pequeno, sem alongar as pontas.
+		draw_circle(p, r * 0.12, Color(c.r, c.g, c.b, cor.a * 0.5))

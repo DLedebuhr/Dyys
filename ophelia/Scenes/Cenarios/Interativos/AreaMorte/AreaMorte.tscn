@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://b2c3cca0tbp3e"]
+
+[ext_resource type="Script" uid="uid://dutduw5k8okd7" path="res://Scenes/Cenarios/Interativos/AreaMorte/AreaMorte.gd" id="1_area_morte"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_area_morte"]
+size = Vector2(21000, 500)
+
+[node name="AreaMorte" type="Area2D" unique_id=773712864]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_area_morte")
+
+[node name="Colisao" type="CollisionShape2D" parent="." unique_id=1410491755]
+shape = SubResource("RectangleShape2D_area_morte")

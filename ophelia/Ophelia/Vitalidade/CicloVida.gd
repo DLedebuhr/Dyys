@@ -10,7 +10,7 @@ const FLORES_QUEBRADAS = preload("res://Ophelia/Inventario/FloresQuebradas.gd")
 @export_range(1.0, 3600.0, 1.0) var prazo_recuperar_itens: float = 300.0 # GDD: 5 minutos
 @export_range(0.1, 600.0, 0.1) var prazo_recuperar_itens_debug: float = 30.0
 @export var grupo_pontos_seguros: StringName = &"PontoSeguroItens"
-@export_range(50.0, 2400.0, 10.0) var distancia_maxima_ponto_seguro: float = 1200.0
+@export_range(0.0, 100000.0, 100.0) var distancia_maxima_ponto_seguro: float = 0.0 # 0: qualquer distância; maior que zero: distância preferencial
 @export_range(20.0, 150.0, 1.0) var distancia_recolher_itens: float = 56.0
 var _corpo: CharacterBody2D
 var _inicio: Vector2
@@ -194,18 +194,29 @@ func _salvar_renascimento() -> void:
 	if persistencia != null and persistencia.has_method("salvar_agora"):
 		persistencia.call("salvar_agora")
 
-# Marcadores Marker2D no grupo PontoSeguroItens são colocados pelo level designer
-# em plataformas acessíveis. Sem marcador, usa o local inicial válido do nível.
+# Escolhe o marcador seguro mais próximo, mesmo que ele esteja longe da armadilha.
+# 0 no limite desativa o filtro de distância. Com limite > 0, prioriza
+# marcadores dentro dele, mas ainda usa o mais próximo se nenhum estiver perto.
 func _encontrar_ponto_seguro() -> Vector2:
 	var origem: Vector2 = _corpo.global_position
-	var candidato: Vector2 = _inicio
+	var candidato: Node2D = null
+	var mais_proximo: Node2D = null
 	var menor: float = INF
+	var menor_permitido: float = INF
 	for no in get_tree().get_nodes_in_group(grupo_pontos_seguros):
-		if not (no is Node2D):
+		if not (no is Node2D) or not no.is_inside_tree():
 			continue
-		var p: Vector2 = no.global_position
-		var distancia: float = origem.distance_to(p)
-		if distancia < menor and distancia <= distancia_maxima_ponto_seguro:
+		var marcador: Node2D = no as Node2D
+		var distancia: float = origem.distance_to(marcador.global_position)
+		if distancia < menor:
 			menor = distancia
-			candidato = p
-	return candidato
+			mais_proximo = marcador
+		if (distancia_maxima_ponto_seguro <= 0.0 or distancia <= distancia_maxima_ponto_seguro) and distancia < menor_permitido:
+			menor_permitido = distancia
+			candidato = marcador
+	if candidato == null:
+		candidato = mais_proximo
+	if candidato != null:
+		return candidato.global_position
+	push_warning("CicloVida: nenhum Marker2D no grupo '%s' encontrado na cena. Os itens recuperáveis aparecerão na posição inicial de Ophelia. Use a cena Ophelia/Checkpoint/PontoSeguroItens.tscn ou configure o grupo em um Marker2D." % String(grupo_pontos_seguros))
+	return _inicio

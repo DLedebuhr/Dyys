@@ -93,7 +93,7 @@ var reacoes = Reacoes.new()
 var animacao = Animacao.new()
 var interacoes = Interacoes.new()
 # Modificadores externos (multiplicadores de velocidade nomeados e correntes de vento do Inverno)
-const Modificadores = preload("res://Scenes/Cenarios/Inverno/Compartilhado/ModificadoresMovimento.gd")
+const Modificadores = preload("res://Ophelia/Componentes/ModificadoresMovimento.gd")
 var modificadores = Modificadores.new()
 @onready var entrada = %Entrada
 @onready var vitalidade = %Vitalidade

@@ -6,10 +6,11 @@
 [ext_resource type="Texture2D" uid="uid://doyprv1hwhhqp" path="res://Assets/Textures/Scenario/Plataformas/Frame 65.svg" id="4_1hyp3"]
 [ext_resource type="Texture2D" uid="uid://qlgdqorfg2jd" path="res://Assets/Textures/Scenario/Plataformas/Frame 66.svg" id="5_0scey"]
 [ext_resource type="Texture2D" uid="uid://ckmgr2re30kea" path="res://Assets/Textures/Scenario/Plataformas/Frame 67.svg" id="6_jjoog"]
-[ext_resource type="PackedScene" path="res://Scenes/Cenarios/Backgrounds/VeraoHolografico/Azul/FundoVeraoAzul.tscn" id="7_1hyp3"]
+[ext_resource type="PackedScene" uid="uid://cmc0hn7mw5isq" path="res://Scenes/Cenarios/Backgrounds/VeraoHolografico/AzulRoxo/FundoVeraoAzulRoxo.tscn" id="7_1hyp3"]
 [ext_resource type="PackedScene" uid="uid://cn288il5ik5ex" path="res://Ophelia/OPHELIA.tscn" id="7_2l57y"]
-[ext_resource type="PackedScene" path="res://Scenes/Cameras/CameraDinamica.tscn" id="8_7bt5t"]
-[ext_resource type="Texture2D" uid="uid://c31h7w7yuhs64" path="res://Assets/Caixa/Frame 95.png" id="11_1hyp3"]
+[ext_resource type="PackedScene" path="res://Scenes/Cameras/CameraSuave.tscn" id="8_7bt5t"]
+[ext_resource type="Texture2D" uid="uid://bl52pwo4mvvn4" path="res://Assets/Textures/Levels/Tutorial/Cenario/Coluna.svg" id="12_0scey"]
+[ext_resource type="PackedScene" path="res://Scenes/Cameras/AreaDestaqueEnquadramento.tscn" id="12_area_intro"]
 [ext_resource type="PackedScene" uid="uid://70fkh83irsbe" path="res://Scenes/Levels/Intro/Abertura/AberturaCinematica.tscn" id="99_abertura"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_riiij"]
@@ -705,18 +706,57 @@ sources/5 = SubResource("TileSetAtlasSource_1otya")
 visible = false
 tile_set = SubResource("TileSet_ludo5")
 
-[node name="FundoVeraoAzul" parent="." unique_id=1290373297 instance=ExtResource("7_1hyp3")]
-process_priority = 200
+[node name="FundoVeraoAzulRoxo" parent="." unique_id=1059148712 instance=ExtResource("7_1hyp3")]
+cor_faixa_5 = Color(0.12156863, 0.1254902, 0.22352941, 1)
+cor_faixa_6 = Color(0.12156863, 0.1254902, 0.22352941, 1)
+posicao_faixa_1 = 1.0
+posicao_faixa_2 = 0.025
+posicao_faixa_3 = 0.495
+posicao_faixa_4 = 1.0
+posicao_faixa_5 = 0.4
+cor_pincelada_2 = Color(0.12156863, 0.1254902, 0.22352941, 1)
+luz_tamanho = 0.31
+luz_difusao = 0.97
+luz_nucleo_visivel = 0.09
+luz_raios_intensidade = 0.26
+luz_raios_alcance = 1.1
+luz_pulsacao = 0.105
+luz_velocidade = 0.4
+holo_angulo = 8.0
+holo_arco_iris = 0.91
+holo_brilho_das_bordas = 1.6099999999999999
+holo_cor_a = Color(0.12156863, 0.1254902, 0.22352941, 1)
+holo_cor_d = Color(0.12156863, 0.1254902, 0.22352941, 1)
+prisma_intensidade = 0.63
+prisma_setores = 24.0
+prisma_suavidade = 0.44
+brilhos_tamanho = 0.44999999999999996
+brilhos_intensidade = 1.05
+brilhos_concentracao = 0.0
+brilhos_semente = 10
+frontais_cor_sombra = Color(0.12156863, 0.1254902, 0.22352941, 1)
 
 [node name="OPHELIA" parent="." unique_id=511665532 instance=ExtResource("7_2l57y")]
 
-[node name="CameraDinamica" parent="." unique_id=1364605714 instance=ExtResource("8_7bt5t")]
-tipo = 0
+[node name="CameraSuave" parent="." unique_id=1364605714 instance=ExtResource("8_7bt5t")]
+limit_left = 0
+limit_top = 0
+limit_right = 8800
+limit_bottom = 1700
+escala = 0.9
+
+[node name="DestaquePortalIntro" parent="." unique_id=1642573646 instance=ExtResource("12_area_intro")]
+position = Vector2(5561, 791)
+tamanho_area = Vector2(3000, 1500)
 
 [node name="AberturaCinematica" parent="." unique_id=711596499 instance=ExtResource("99_abertura")]
+scale = Vector2(0.8, 0.8)
 
-[node name="Frame95" type="Sprite2D" parent="." unique_id=2121029775]
+[node name="Coluna" type="Sprite2D" parent="." unique_id=1210847627]
+position = Vector2(4076, 2088)
+texture = ExtResource("12_0scey")
+
+[node name="Coluna2" type="Sprite2D" parent="." unique_id=1083563704]
 visible = false
-position = Vector2(7194, 1115.0626)
-scale = Vector2(0.3130826, 0.31804222)
-texture = ExtResource("11_1hyp3")
+position = Vector2(7321, 2476)
+texture = ExtResource("12_0scey")

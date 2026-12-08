@@ -1,0 +1,64 @@
+[gd_scene format=3 uid="uid://rtt1bcjdlcel"]
+
+[ext_resource type="Script" path="res://Scenes/Levels/Verao/Armadilhas/Flechas/ArmadilhaPlataformaFlechas.gd" id="1_m2l3s"]
+[ext_resource type="Texture2D" uid="uid://rj3iwhfovl8" path="res://Assets/Caixa/Frame 82.svg" id="2_ojl0c"]
+[ext_resource type="Texture2D" uid="uid://c1c3rmpmqg3qk" path="res://Assets/Caixa/Frame 84.svg" id="3_tw8to"]
+[ext_resource type="Texture2D" uid="uid://c1ntkohauearw" path="res://Assets/Caixa/Frame 83.svg" id="4_nwg8c"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sensor_baixo"]
+size = Vector2(230, 752)
+
+[node name="ArmadilhaPlataformaFlechas" type="StaticBody2D" unique_id=286030628]
+collision_mask = 0
+script = ExtResource("1_m2l3s")
+
+[node name="Artes" type="Node2D" parent="." unique_id=1009800910]
+
+[node name="PlataformaSuperior" type="Sprite2D" parent="Artes" unique_id=1818948766]
+position = Vector2(0, -69)
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("2_ojl0c")
+
+[node name="OrnamentoSuperior" type="Sprite2D" parent="Artes" unique_id=49378360]
+z_index = 7
+position = Vector2(0, -78)
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("3_tw8to")
+
+[node name="ColisaoSuperior" type="CollisionPolygon2D" parent="." unique_id=1013496465]
+position = Vector2(-1, 2)
+polygon = PackedVector2Array(126, -56, 126, -49, 117, -43, -115, -43, -124, -49, -124, -56)
+
+[node name="SensorInferior" type="Area2D" parent="." unique_id=2052401893]
+collision_layer = 0
+collision_mask = 3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SensorInferior" unique_id=1816047695]
+position = Vector2(0, 328)
+shape = SubResource("RectangleShape2D_sensor_baixo")
+
+[node name="PontosDisparo" type="Node2D" parent="." unique_id=1284933887]
+
+[node name="PontoDisparo_01" type="Marker2D" parent="PontosDisparo" unique_id=174110394]
+position = Vector2(-90, -36)
+
+[node name="PontoDisparo_02" type="Marker2D" parent="PontosDisparo" unique_id=922444586]
+position = Vector2(0, -36)
+
+[node name="PontoDisparo_03" type="Marker2D" parent="PontosDisparo" unique_id=1853910182]
+position = Vector2(90, -36)
+
+[node name="MarcadoresEntrada" type="Node2D" parent="." unique_id=1655313191]
+
+[node name="EntradaEsquerda" type="Marker2D" parent="MarcadoresEntrada" unique_id=1935393501]
+position = Vector2(-125, 328)
+
+[node name="EntradaDireita" type="Marker2D" parent="MarcadoresEntrada" unique_id=1084538784]
+position = Vector2(125, 328)
+
+[node name="Recursos" type="Node2D" parent="." unique_id=397730845]
+
+[node name="FlechaModelo" type="Sprite2D" parent="Recursos" unique_id=620168264]
+visible = false
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("4_nwg8c")

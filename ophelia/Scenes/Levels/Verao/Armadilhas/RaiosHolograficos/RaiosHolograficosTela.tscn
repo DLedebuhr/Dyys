@@ -1,0 +1,61 @@
+[gd_scene format=3 uid="uid://eq3bc5tpswom"]
+
+[ext_resource type="Shader" uid="uid://dmrg036km5g72" path="res://Scenes/Levels/Verao/Armadilhas/RaiosHolograficos/RaiosHolograficosTela.gdshader" id="1_shader"]
+[ext_resource type="Script" uid="uid://6f36oe6k6w0s" path="res://Scenes/Levels/Verao/Armadilhas/RaiosHolograficos/RaiosHolograficosTela.gd" id="2_script"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_n5p5v"]
+resource_local_to_scene = true
+shader = ExtResource("1_shader")
+shader_parameter/viewport_world_min = Vector2(0, 0)
+shader_parameter/viewport_world_size = Vector2(1920, 1080)
+shader_parameter/topo_centro_mundo = Vector2(10000, -14000)
+shader_parameter/largura_mapa = 20000.0
+shader_parameter/altura_mapa = 14000.0
+shader_parameter/quantidade = 96.0
+shader_parameter/largura_extra = 1.65
+shader_parameter/escala_largura_pixels = 900.0
+shader_parameter/intensidade = 2.5
+shader_parameter/raios_intensidade = 1.25
+shader_parameter/visibilidade_onda = 1.0
+shader_parameter/pulso_largura = 1.0
+shader_parameter/pulso_luz = 0.0
+shader_parameter/tempo_animacao = 0.0
+shader_parameter/velocidade = 0.35
+shader_parameter/cor_nucleo = Color(1, 1, 1, 1)
+shader_parameter/cor_halo = Color(0.99607843, 0.83137256, 0.5411765, 1)
+shader_parameter/cor_borda = Color(0.99607843, 0.6509804, 0.4, 1)
+
+[node name="RaiosHolograficosTela" type="Node2D" unique_id=1156705379]
+position = Vector2(10000, -14000)
+script = ExtResource("2_script")
+largura_mapa = 20000.0
+altura_mapa = 14000.0
+quantidade_colunas = 96
+raios_por_aparicao = 64
+jitter_horizontal = 80.0
+comprimento_minimo_normalizado = 0.48
+comprimento_maximo_normalizado = 0.82
+largura = 1.65
+escala_largura_pixels = 900.0
+brilho = 2.5
+intensidade_raios = 1.25
+entrada_suave = 3.0
+saida_suave = 2.0
+duracao_minima = 5.0
+duracao_maxima = 6.8
+duracao_pulso_dano = 0.42
+expansao_pulso = 0.07
+luz_extra_pulso = 0.055
+largura_area_dano = 0.85
+
+[node name="CamadaRaios" type="CanvasLayer" parent="."]
+layer = 100
+
+[node name="SobreposicaoRaios" type="ColorRect" parent="CamadaRaios" unique_id=1986985271]
+material = SubResource("ShaderMaterial_n5p5v")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2

@@ -1,6 +1,6 @@
 extends Node2D
-## Cena de teste do fundo de Inverno. Teclas: 1 = céu azul, 2 = céu azul com roxo, N = liga/desliga a neve, L = liga/desliga a estrela.
-## Uma silhueta de personagem no centro mostra a neve de PERTO passando acima dela (a camada mais transparente).
+## Cena de teste do fundo de Inverno. Teclas: 1 = paleta padrão, 2 = profunda, 3 = clara,
+## N = liga/desliga a neve, L = liga/desliga a estrela, A = liga/desliga a aurora.
 
 @onready var fundo: FundoInverno = $FundoInverno
 @onready var rotulo: Label = $Interface/Rotulo
@@ -18,24 +18,35 @@ func _unhandled_input(evento: InputEvent) -> void:
 	match evento.keycode:
 
 		KEY_1:
-
-			fundo.paleta = FundoInverno.PaletaInverno.AZUL
+			fundo.paleta_fundo = FundoInverno.PaletaFundoInverno.PADRAO
 
 		KEY_2:
+			fundo.paleta_fundo = FundoInverno.PaletaFundoInverno.PROFUNDA
 
-			fundo.paleta = FundoInverno.PaletaInverno.AZUL_COM_ROXO
+		KEY_3:
+			fundo.paleta_fundo = FundoInverno.PaletaFundoInverno.CLARA
 
 		KEY_N:
-
 			fundo.neve_ativa = not fundo.neve_ativa
 
 		KEY_L:
-
 			fundo.estrela_ativa = not fundo.estrela_ativa
+
+		KEY_A:
+			fundo.aurora_ativa = not fundo.aurora_ativa
 
 	_atualizar_rotulo()
 
+func _nome_paleta() -> String:
+
+	match fundo.paleta_fundo:
+		FundoInverno.PaletaFundoInverno.PROFUNDA:
+			return "profunda"
+		FundoInverno.PaletaFundoInverno.CLARA:
+			return "clara"
+		_:
+			return "padrão"
+
 func _atualizar_rotulo() -> void:
 
-	var nome: String = "azul com roxo" if fundo.paleta == FundoInverno.PaletaInverno.AZUL_COM_ROXO else "azul"
-	rotulo.text = "Fundo de Inverno (noite) - céu %s   |   1: azul   2: azul com roxo   N: neve %s   L: estrela %s" % [nome, "ligada" if fundo.neve_ativa else "desligada", "ligada" if fundo.estrela_ativa else "desligada"]
+	rotulo.text = "Fundo de Inverno - paleta %s   |   1: padrão   2: profunda   3: clara   A: aurora %s   N: neve %s   L: estrela %s" % [_nome_paleta(), "ligada" if fundo.aurora_ativa else "desligada", "ligada" if fundo.neve_ativa else "desligada", "ligada" if fundo.estrela_ativa else "desligada"]

@@ -1,0 +1,58 @@
+[gd_scene format=3 uid="uid://7lj2c18ptfdh"]
+
+[ext_resource type="Script" uid="uid://b24tqitg1lrs4" path="res://Scenes/Cenarios/VasosSuspensos/VasoSuspenso.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://doju46ccejxwn" path="res://Assets/Textures/Scenario/Vasos/Frame 150.svg" id="2_05rks"]
+[ext_resource type="Texture2D" uid="uid://do06xdh7q6d22" path="res://Assets/Textures/Scenario/Vasos/Frame 146.svg" id="2_kccw2"]
+[ext_resource type="Texture2D" uid="uid://bw4ciqfbiq6pq" path="res://Assets/Textures/Scenario/Vasos/Frame 141.svg" id="3_c51bo"]
+[ext_resource type="Texture2D" uid="uid://tq8ibii8b50" path="res://Assets/Textures/Scenario/Vasos/Frame 148.svg" id="4_xgl5u"]
+[ext_resource type="Texture2D" uid="uid://t6h7fx54wmcl" path="res://Assets/Textures/Scenario/Vasos/Frame 149.svg" id="5_0xvv5"]
+[ext_resource type="Texture2D" uid="uid://k05yppb5wh5j" path="res://Assets/Textures/Scenario/Vasos/Frame 138.svg" id="6_180lb"]
+[ext_resource type="Texture2D" uid="uid://b0g0p7jrs8cym" path="res://Assets/Textures/Scenario/Vasos/Frame 139.svg" id="7_hif50"]
+[ext_resource type="Texture2D" uid="uid://djn16ibqa11l2" path="res://Assets/Textures/Scenario/Vasos/Frame 140.svg" id="8_x85yd"]
+[ext_resource type="Texture2D" uid="uid://drsvp3jrnkqi3" path="res://Assets/Textures/Scenario/Vasos/Frame 142.svg" id="10_one2r"]
+
+[node name="VasoSuspenso" type="Node2D" unique_id=1876554420]
+script = ExtResource("1_script")
+folhagem = 4
+vaso_verao = ExtResource("2_05rks")
+vaso_outono = ExtResource("2_kccw2")
+vaso_inverno = ExtResource("4_xgl5u")
+vaso_primavera = ExtResource("5_0xvv5")
+folhagem_1 = ExtResource("6_180lb")
+folhagem_2 = ExtResource("7_hif50")
+folhagem_3 = ExtResource("8_x85yd")
+folhagem_4 = ExtResource("3_c51bo")
+folhagem_5 = ExtResource("10_one2r")
+
+[node name="FixacaoTeto" type="Marker2D" parent="." unique_id=1900998354]
+position = Vector2(0, -350)
+
+[node name="Corda" type="Line2D" parent="." unique_id=798801705]
+z_index = -1
+position = Vector2(0, -78.11731)
+scale = Vector2(1, 0.7793296)
+points = PackedVector2Array(0, -350, 0, 0)
+width = 4.0
+antialiased = true
+
+[node name="CorpoPendente" type="AnimatableBody2D" parent="." unique_id=1025156564]
+collision_mask = 0
+
+[node name="EncaixeVaso" type="Marker2D" parent="CorpoPendente" unique_id=796688144]
+
+[node name="ColisaoVaso" type="CollisionPolygon2D" parent="CorpoPendente" unique_id=727135545]
+polygon = PackedVector2Array(-69.999985, 273, -37.999985, 312, 39.000015, 312, 75.000015, 267, 93.00001, 226, 99.00001, 178, -99.99999, 178, -91.99999, 229)
+
+[node name="Vaso" type="Sprite2D" parent="CorpoPendente" unique_id=1186491734]
+position = Vector2(0, 389.12)
+scale = Vector2(0.38, 0.38)
+texture = ExtResource("2_05rks")
+
+[node name="MovimentoFolhas" type="Node2D" parent="CorpoPendente" unique_id=1951366737]
+position = Vector2(0, 140.6)
+
+[node name="Folhas" type="Sprite2D" parent="CorpoPendente/MovimentoFolhas" unique_id=1605314437]
+z_index = 6
+position = Vector2(0, 248.52)
+scale = Vector2(0.38, 0.38)
+texture = ExtResource("10_one2r")

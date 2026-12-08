@@ -1,0 +1,21 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://Scenes/Levels/Inverno/Mecanicas/Ventos/ItemVentoPlantado.gd" id="1_script"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_toque"]
+radius = 28.0
+
+[node name="ItemVentoPlantado" type="Node2D"]
+script = ExtResource("1_script")
+
+[node name="Artes" type="Node2D" parent="."]
+
+[node name="Imagem" type="Sprite2D" parent="Artes"]
+
+[node name="AreaToque" type="Area2D" parent="."]
+collision_layer = 16
+collision_mask = 0
+monitoring = false
+
+[node name="Zona" type="CollisionShape2D" parent="AreaToque"]
+shape = SubResource("CircleShape2D_toque")

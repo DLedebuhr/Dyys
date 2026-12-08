@@ -44,7 +44,7 @@ extends Node2D
 		lado = v
 		_aplicar()
 ## Distância (px) da base da janela até a linha do chão.
-@export_range(20.0, 1500.0, 1.0) var distancia_ate_o_chao: float = 260.0:
+@export_range(20.0, 1500.0, 1.0) var distancia_ate_o_chao: float = 247.0:
 	set(v):
 		distancia_ate_o_chao = v
 		_aplicar()

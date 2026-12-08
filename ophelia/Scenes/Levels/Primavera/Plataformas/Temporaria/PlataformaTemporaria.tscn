@@ -1,0 +1,38 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://Scenes/Levels/Primavera/Plataformas/Temporaria/PlataformaTemporaria.gd" id="1_script"]
+
+[node name="PlataformaTemporaria" type="AnimatableBody2D"]
+collision_layer = 1
+collision_mask = 3
+sync_to_physics = true
+script = ExtResource("1_script")
+
+[node name="Artes" type="Node2D" parent="."]
+
+[node name="Conjunto_01" type="Node2D" parent="Artes"]
+
+[node name="Imagem_01" type="Sprite2D" parent="Artes/Conjunto_01"]
+
+[node name="VisualProvisorio" type="Polygon2D" parent="Artes/Conjunto_01"]
+color = Color(0.733333, 0.635294, 0.901961, 1.000000)
+polygon = PackedVector2Array(-110, -13, 110, -13, 110, 13, -110, 13)
+
+[node name="Conjunto_02" type="Node2D" parent="Artes"]
+position = Vector2(0, -28)
+
+[node name="Imagem_02" type="Sprite2D" parent="Artes/Conjunto_02"]
+
+[node name="Colisao_01" type="CollisionPolygon2D" parent="."]
+polygon = PackedVector2Array(-110, -13, 110, -13, 110, 13, -110, 13)
+
+[node name="Colisao_02_Opcional" type="CollisionPolygon2D" parent="."]
+disabled = true
+polygon = PackedVector2Array(-50, -40, 50, -40, 50, -15, -50, -15)
+
+[node name="SensorPouso" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 3
+
+[node name="ZonaSensor" type="CollisionPolygon2D" parent="SensorPouso"]
+polygon = PackedVector2Array(-130, -155, 130, -155, 130, 0, -130, 0)

@@ -1,0 +1,23 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="PackedScene" path="res://Scenes/UI/Telas/Tela_Inventario/TelaInventario.tscn" id="1_inventario"]
+[ext_resource type="PackedScene" path="res://Scenes/UI/IndicadorInteracao/IndicadorInteracao.tscn" id="2_interacao"]
+[ext_resource type="Script" path="res://Scenes/UI/Telas/HUB/HUDOphelia.gd" id="3_controle_menu"]
+[ext_resource type="PackedScene" path="res://Scenes/UI/Telas/Tela_Menu/TelaMenu.tscn" id="4_menu"]
+
+[node name="InterfacesJogoSemHUD" type="CanvasLayer"]
+layer = 10
+process_mode = 3
+script = ExtResource("3_controle_menu")
+
+[node name="IndicadorInteracao" parent="." instance=ExtResource("2_interacao")]
+
+[node name="TelaInventario" parent="." instance=ExtResource("1_inventario")]
+
+[node name="MenuInterno" type="CanvasLayer" parent="."]
+layer = 60
+process_mode = 3
+
+[node name="TelaMenu" parent="MenuInterno" instance=ExtResource("4_menu")]
+visible = false
+process_mode = 3

@@ -1,0 +1,15 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://Scenes/Levels/Inverno/Mecanicas/Plataformas/PlataformaGeloEscorregadia.gd" id="1_script"]
+
+[node name="PlataformaGeloEscorregadia" type="StaticBody2D"]
+collision_layer = 1
+collision_mask = 0
+script = ExtResource("1_script")
+
+[node name="Artes" type="Node2D" parent="."]
+
+[node name="Imagem_01" type="Sprite2D" parent="Artes"]
+
+[node name="Colisao_01" type="CollisionPolygon2D" parent="."]
+polygon = PackedVector2Array(-300, -15, 300, -15, 300, 15, -300, 15)

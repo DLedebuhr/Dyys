@@ -1,0 +1,15 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://Scenes/UI/Telas/Tela_Progresso/MarcadorProgresso.gd" id="1"]
+[ext_resource type="Texture2D" path="res://Assets/Textures/UI/Tela_Progresso/IconeMarcoPendente.svg" id="2"]
+
+[node name="MarcadorProgresso" type="TextureButton"]
+custom_minimum_size = Vector2(48, 48)
+offset_right = 48.0
+offset_bottom = 48.0
+mouse_filter = 2
+ignore_texture_size = true
+stretch_mode = 5
+texture_normal = ExtResource("2")
+texture_disabled = ExtResource("2")
+script = ExtResource("1")

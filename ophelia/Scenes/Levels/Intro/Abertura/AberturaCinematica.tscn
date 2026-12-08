@@ -1,13 +1,15 @@
 [gd_scene format=3 uid="uid://70fkh83irsbe"]
 
 [ext_resource type="PackedScene" path="res://Scenes/Levels/Intro/Abertura/PlataformasAbertura.tscn" id="1_plat"]
-[ext_resource type="Texture2D" uid="uid://byvkat8qyxlgx" path="res://Assets/Caixa/Frame 73.svg" id="1_v8cy2"]
 [ext_resource type="Script" uid="uid://7gaqo2a00wxo" path="res://Scenes/Levels/Intro/Abertura/TrajetoriaVoo.gd" id="2_traj"]
 [ext_resource type="Script" uid="uid://cge52yvujc6lk" path="res://Scenes/Levels/Intro/Abertura/SequenciadorPlataformas.gd" id="3_seq"]
-[ext_resource type="PackedScene" path="res://Scenes/Interactables/Portal/PortalAbertura.tscn" id="4_portal"]
+[ext_resource type="PackedScene" uid="uid://ctxft75pyfn5b" path="res://Scenes/Interactables/Portal/PortalAbertura.tscn" id="4_portal"]
+[ext_resource type="Texture2D" uid="uid://ccid0o4afk01c" path="res://Assets/Textures/Levels/Intro/Frame 98.svg" id="5_5ujp7"]
 [ext_resource type="Script" uid="uid://cbw32vg7ouhn8" path="res://Scenes/Levels/Intro/Abertura/PontoCinematica.gd" id="5_ponto"]
+[ext_resource type="Texture2D" uid="uid://55ju2u036gl2" path="res://Assets/Textures/Levels/Intro/Frame 99.svg" id="6_01dxx"]
 [ext_resource type="Script" uid="uid://32c57dpok645" path="res://Scenes/Levels/Intro/Abertura/EfeitoRouboCentelha.gd" id="6_efeito"]
 [ext_resource type="Script" uid="uid://ncg30xljuv1f" path="res://Scenes/Levels/Intro/Abertura/ControladorAbertura.gd" id="7_ctrl"]
+[ext_resource type="Texture2D" uid="uid://ccuse6nlet3ua" path="res://Assets/Textures/Levels/Intro/Chao.svg" id="9_6m8mg"]
 
 [sub_resource type="Curve2D" id="Curve2D_voo"]
 _data = {
@@ -16,11 +18,6 @@ _data = {
 point_count = 9
 
 [node name="AberturaCinematica" type="Node2D" unique_id=834819241]
-
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1481475744]
-position = Vector2(7200, 1272)
-scale = Vector2(0.7, 0.7)
-texture = ExtResource("1_v8cy2")
 
 [node name="PlataformasAbertura" parent="." unique_id=1162350486 instance=ExtResource("1_plat")]
 
@@ -32,26 +29,25 @@ script = ExtResource("2_traj")
 script = ExtResource("3_seq")
 
 [node name="2_CaminharAteOPortal" type="Marker2D" parent="SequenciadorPlataformas" unique_id=1138327539]
-position = Vector2(6772, 1797)
+position = Vector2(6939, 1797)
 script = ExtResource("5_ponto")
 tempo_limite = 30.0
 velocidade_caminhada = 0.55
 
+[node name="Frame98" type="Sprite2D" parent="." unique_id=2134179044]
+z_index = -10
+position = Vector2(7897, 1501)
+texture = ExtResource("5_5ujp7")
+
+[node name="Frame99" type="Sprite2D" parent="." unique_id=297016243]
+z_index = -10
+position = Vector2(6502, 1501)
+texture = ExtResource("6_01dxx")
+
 [node name="PortalAbertura" parent="." unique_id=2035167438 instance=ExtResource("4_portal")]
 position = Vector2(7200, 1797)
-z_fundo_entrada = -10
-z_interior_entrada = -9
-z_jogador_entrando = -7
-z_gambiarra_entrada = -3
-z_mascara_entrada = -2
-z_adorno_entrada = -1
-centro_estrela_na_mascara = Vector2(190, 548)
-duracao_acender = 1.8
 brilho_acordada = 0.55
-duracao_pulso = 0.5
-duracao_pulso_absorcao = 0.6
 duracao_apagar = 1.6
-particulas = 26
 duracao = 1.4
 
 [node name="PontoAtravessarPortal" type="Marker2D" parent="." unique_id=1123756592]
@@ -70,3 +66,7 @@ sequenciador = NodePath("../SequenciadorPlataformas")
 portal = NodePath("../PortalAbertura")
 efeito = NodePath("../EfeitoRouboCentelha")
 ponto_atravessar = NodePath("../PontoAtravessarPortal")
+
+[node name="Chao" type="Sprite2D" parent="." unique_id=575610558]
+position = Vector2(6756, 1864)
+texture = ExtResource("9_6m8mg")

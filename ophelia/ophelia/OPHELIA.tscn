@@ -526,6 +526,7 @@ clear_margin = 40.0
 visible = false
 z_index = -1
 script = ExtResource("6_pl81g")
+cor = Color(0.039215688, 0.039215688, 0.101960786, 0)
 
 [node name="FitaTras" type="Line2D" parent="Visual" unique_id=289066063]
 unique_name_in_owner = true
@@ -677,3 +678,4 @@ position = Vector2(0, 43)
 
 [node name="Inventario" type="Node" parent="." unique_id=325575374]
 script = ExtResource("78_7y0e4")
+validade_flores_segundos = 20.0

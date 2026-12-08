@@ -606,14 +606,17 @@ func _atualizar_efeitos(delta: float) -> void:
 # Desativa colisores.
 func _desativar_colisores() -> void:
 
+	# Pode ser chamado durante body_entered/area_entered (morte por armadilha).
+	# Alterar Area2D enquanto o PhysicsServer2D processa sinais causa erro;
+	# adiar as mudanças até o fim do quadro de física.
 	if area_ataque:
 
-		area_ataque.monitoring = false
+		area_ataque.set_deferred("monitoring", false)
 
 	if area_defesa:
 
-		area_defesa.monitoring = false
-		area_defesa.monitorable = false
+		area_defesa.set_deferred("monitoring", false)
+		area_defesa.set_deferred("monitorable", false)
 
 # Calcular offset gola
 # ---------------------

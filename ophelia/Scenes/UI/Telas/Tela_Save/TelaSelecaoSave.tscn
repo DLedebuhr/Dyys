@@ -59,9 +59,9 @@ stretch_mode = 6
 [node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1428343459]
 layout_mode = 0
 offset_left = 173.0
-offset_top = 438.0
+offset_top = 451.0
 offset_right = 1745.0
-offset_bottom = 938.0
+offset_bottom = 951.0
 theme_override_constants/separation = 124
 
 [node name="SlotSave" parent="HBoxContainer" unique_id=1278307530 instance=ExtResource("3")]

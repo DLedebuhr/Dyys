@@ -1,0 +1,27 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scenes/Levels/Outono/Armadilhas/Bolotas/BolotaExplosiva.gd" id="1_bolota"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_bolota"]
+radius = 30.0
+
+[node name="BolotaExplosiva" type="Area2D"]
+collision_layer = 2048
+collision_mask = 0
+monitoring = false
+script = ExtResource("1_bolota")
+
+[node name="Visual" type="Node2D" parent="."]
+
+[node name="Provisorio" type="Polygon2D" parent="Visual"]
+color = Color(0.55, 0.33, 0.12, 1)
+polygon = PackedVector2Array(0, -34, 20, -28, 30, -10, 30, 12, 18, 30, 0, 36, -18, 30, -30, 12, -30, -10, -20, -28)
+
+[node name="Chapeu" type="Polygon2D" parent="Visual/Provisorio"]
+color = Color(0.32, 0.2, 0.09, 1)
+polygon = PackedVector2Array(-26, -22, -16, -36, 0, -42, 16, -36, 26, -22, 12, -16, 0, -14, -12, -16)
+
+[node name="Sprite2D" type="Sprite2D" parent="Visual"]
+
+[node name="Forma" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_bolota")
